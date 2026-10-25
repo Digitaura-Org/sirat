@@ -1,0 +1,1132 @@
+{
+  "nav": {
+    "home": "Home",
+    "learn": "Learn Islam",
+    "timeline": "Timeline",
+    "kids": "Kids Zone",
+    "animations": "Animations",
+    "quran": "Quran & Hadith",
+    "scholars": "Scholars",
+    "blog": "Blog",
+    "books": "Books",
+    "adhkar": "Adhkar",
+    "hijriCalendar": "Hijri Calendar",
+    "tasbih": "Tasbih",
+    "ramadan": "Ramadan",
+    "zakat": "Zakat",
+    "tajweed": "Tajweed",
+    "mosques": "Mosques",
+    "forum": "Forum",
+    "dailyChallenges": "Daily Challenges",
+    "historyMap": "History Map",
+    "pathOfKnowledge": "Path of Knowledge",
+    "more": "More",
+    "quickNav": "Go to page",
+    "closeMenu": "Close menu"
+  },
+  "hero": {
+    "badge": "Islamic Education Platform",
+    "title": "Walk the Path of",
+    "titleHighlight": "Knowledge",
+    "arabicVerse": "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ",
+    "subtitle": "Explore authentic Islamic knowledge from the dawn of Islam to today. Interactive learning for every age, every heart.",
+    "startLearning": "Start Learning",
+    "kidsZone": "Kids Zone"
+  },
+  "sections": {
+    "exploreTitle": "Explore & Learn",
+    "exploreSubtitle": "Comprehensive Islamic education organized for clarity and depth.",
+    "learnIslam": "Learn Islam",
+    "learnIslamDesc": "Structured courses on the pillars of Islam, Iman, Fiqh, Seerah and Islamic ethics.",
+    "timeline": "Islamic Timeline",
+    "timelineDesc": "Explore history from pre-Islam through the Prophet's life to the modern Islamic world.",
+    "kidsZone": "Kids Zone",
+    "kidsZoneDesc": "Fun, interactive learning with animated stories, quizzes and games for young Muslims.",
+    "animations": "Stories & Animation",
+    "animationsDesc": "Beautifully animated Islamic stories of Prophets, companions and historical events.",
+    "quran": "Quran & Hadith",
+    "quranDesc": "Read, search and explore the Quran and authentic Hadith collections by topic.",
+    "scholars": "Scholars & Companions",
+    "scholarsDesc": "Discover the lives and contributions of great Islamic scholars and Sahabah.",
+    "explore": "Explore"
+  },
+  "kids": {
+    "forYoungMinds": "For Young Minds",
+    "title": "Kids Learning Zone",
+    "description": "Animated stories of Prophets and Companions, interactive quizzes, and fun educational games designed to make Islamic learning joyful for children.",
+    "enterKidsZone": "Enter Kids Zone",
+    "funAndLearning": "Fun & Learning",
+    "heroTitle": "Kids Learning Zone",
+    "heroSubtitle": "A safe, joyful space for young Muslims to learn about Islam through animated stories, games, and interactive activities!",
+    "chooseAdventure": "Choose Your Adventure!",
+    "testKnowledge": "Test Your Knowledge",
+    "quizTitle": "Islamic Quizzes",
+    "quizSubtitle": "Pick a topic and see how much you know!",
+    "backToKids": "Back to Kids Zone",
+    "openQuizzesPage": "Open full quizzes page",
+    "prophetStories": "Prophet Stories",
+    "prophetStoriesDesc": "Animated tales of Prophets Adam, Nuh, Ibrahim, Musa, Isa, and Muhammad ﷺ.",
+    "companionStories": "Companion Stories",
+    "companionStoriesDesc": "Learn about Abu Bakr, Umar, Khadijah, Aisha, and other beloved Sahabah.",
+    "islamicQuizzes": "Islamic Quizzes",
+    "islamicQuizzesDesc": "Fun quizzes to test your knowledge about Islam, the Quran, and Islamic history.",
+    "miniGames": "Mini Games",
+    "miniGamesDesc": "Match the pillars, find the Surah, and other educational games.",
+    "learnArabic": "Learn Arabic Letters",
+    "learnArabicDesc": "Interactive lessons to learn Arabic alphabet with sounds and writing practice.",
+    "duaAdhkar": "Du'a & Adhkar",
+    "duaAdhkarDesc": "Daily supplications with audio, translation and fun illustrations.",
+    "videos": "12 Videos",
+    "stories": "8 Stories",
+    "quizzes": "20 Quizzes",
+    "gamesBadge": "6 Games",
+    "letters": "28 Letters",
+    "duas": "15 Du'as",
+    "prophetStoriesData": [
+      { "name": "Prophet Adam (آدم)", "summary": "The first human and prophet, created by Allah from clay. He was taught the names of all things and was placed in Paradise before being sent to Earth." },
+      { "name": "Prophet Nuh (نوح)", "summary": "Called his people to worship Allah for 950 years. He built the Ark by Allah's command and was saved from the great flood with the believers." },
+      { "name": "Prophet Ibrahim (إبراهيم)", "summary": "The friend of Allah (Khalilullah). He destroyed the idols, was thrown into fire but Allah saved him, and he built the Ka'bah with his son Ismail." },
+      { "name": "Prophet Musa (موسى)", "summary": "Spoke directly with Allah (Kalimullah). He confronted Pharaoh, parted the Red Sea, and received the Torah on Mount Sinai." },
+      { "name": "Prophet Isa (عيسى)", "summary": "Born miraculously to Maryam. He spoke as a baby, healed the sick by Allah's permission, and was raised to the heavens." },
+      { "name": "Prophet Muhammad ﷺ", "summary": "The final messenger of Allah, the Seal of the Prophets. Born in Makkah, he received the Quran and established the Muslim community in Madinah." }
+    ],
+    "companionStoriesData": [
+      { "name": "Abu Bakr As-Siddiq", "summary": "The first man to accept Islam and the closest companion of the Prophet ﷺ. He was known for his unwavering faith and generosity." },
+      { "name": "Umar ibn Al-Khattab", "summary": "Known as Al-Farooq (the one who distinguishes truth from falsehood). He was a just and strong leader who expanded the Muslim state." },
+      { "name": "Uthman ibn Affan", "summary": "Known as Dhun-Nurain (possessor of two lights). He compiled the Quran into one standard book and was known for his shyness and generosity." },
+      { "name": "Ali ibn Abi Talib", "summary": "The cousin and son-in-law of the Prophet ﷺ. Known as the 'Gate of Knowledge' and a brave warrior." },
+      { "name": "Khadijah bint Khuwaylid", "summary": "The first wife of the Prophet ﷺ and the first person to accept Islam. She supported him with her wealth and unwavering love." },
+      { "name": "Aisha bint Abu Bakr", "summary": "A great scholar of Islam who narrated over 2,000 hadiths. She was known for her intelligence and deep knowledge of Islamic law." },
+      { "name": "Bilal ibn Rabah", "summary": "The first muezzin of Islam. He endured severe torture for his faith but never gave up, saying 'Ahad, Ahad' (One, One)." },
+      { "name": "Salman Al-Farisi", "summary": "A Persian companion who traveled far seeking truth. He suggested digging the trench in the Battle of the Trench." }
+    ],
+    "arabicLettersData": [
+      { "letter": "أ", "name": "Alif", "word": "أسد (Lion)" },
+      { "letter": "ب", "name": "Ba", "word": "بطة (Duck)" },
+      { "letter": "ت", "name": "Ta", "word": "تفاح (Apple)" },
+      { "letter": "ث", "name": "Tha", "word": "ثعلب (Fox)" },
+      { "letter": "ج", "name": "Jim", "word": "جمل (Camel)" },
+      { "letter": "ح", "name": "Ha", "word": "حصان (Horse)" },
+      { "letter": "خ", "name": "Kha", "word": "خروف (Sheep)" },
+      { "letter": "د", "name": "Dal", "word": "دب (Bear)" },
+      { "letter": "ذ", "name": "Dhal", "word": "ذئب (Wolf)" },
+      { "letter": "ر", "name": "Ra", "word": "رمان (Pomegranate)" },
+      { "letter": "ز", "name": "Zay", "word": "زرافة (Giraffe)" },
+      { "letter": "س", "name": "Sin", "word": "سمكة (Fish)" },
+      { "letter": "ش", "name": "Shin", "word": "شمس (Sun)" },
+      { "letter": "ص", "name": "Sad", "word": "صقر (Falcon)" },
+      { "letter": "ض", "name": "Dad", "word": "ضفدع (Frog)" },
+      { "letter": "ط", "name": "Taa", "word": "طائر (Bird)" },
+      { "letter": "ظ", "name": "Dhaa", "word": "ظبي (Gazelle)" },
+      { "letter": "ع", "name": "Ain", "word": "عنب (Grapes)" },
+      { "letter": "غ", "name": "Ghain", "word": "غزال (Deer)" },
+      { "letter": "ف", "name": "Fa", "word": "فيل (Elephant)" },
+      { "letter": "ق", "name": "Qaf", "word": "قمر (Moon)" },
+      { "letter": "ك", "name": "Kaf", "word": "كتاب (Book)" },
+      { "letter": "ل", "name": "Lam", "word": "ليمون (Lemon)" },
+      { "letter": "م", "name": "Mim", "word": "مسجد (Mosque)" },
+      { "letter": "ن", "name": "Nun", "word": "نجمة (Star)" },
+      { "letter": "هـ", "name": "Ha", "word": "هلال (Crescent)" },
+      { "letter": "و", "name": "Waw", "word": "وردة (Rose)" },
+      { "letter": "ي", "name": "Ya", "word": "يد (Hand)" }
+    ],
+    "duasData": [
+      { "title": "Before Eating", "arabic": "بِسْمِ اللَّهِ", "translation": "In the name of Allah." },
+      { "title": "After Eating", "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ", "translation": "All praise is for Allah who fed me this and provided it for me without any effort or power on my part." },
+      { "title": "Before Sleeping", "arabic": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", "translation": "In Your name, O Allah, I die and I live." },
+      { "title": "Upon Waking Up", "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", "translation": "All praise is for Allah who gave us life after causing us to die, and to Him is the resurrection." },
+      { "title": "Entering the Mosque", "arabic": "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ", "translation": "O Allah, open for me the gates of Your mercy." },
+      { "title": "Leaving the Mosque", "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ", "translation": "O Allah, I ask You from Your bounty." },
+      { "title": "Entering the Home", "arabic": "بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا", "translation": "In the name of Allah we enter, in the name of Allah we leave, and upon Allah our Lord we place our trust." },
+      { "title": "Before Wudu", "arabic": "بِسْمِ اللَّهِ", "translation": "In the name of Allah." },
+      { "title": "After Wudu", "arabic": "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ", "translation": "I bear witness that there is no god but Allah alone with no partner, and I bear witness that Muhammad is His servant and messenger." },
+      { "title": "Morning Dhikr", "arabic": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ", "translation": "We have entered the morning and the dominion belongs to Allah, and all praise is for Allah." },
+      { "title": "Evening Dhikr", "arabic": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ", "translation": "We have entered the evening and the dominion belongs to Allah, and all praise is for Allah." },
+      { "title": "When in Difficulty", "arabic": "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ", "translation": "There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers." }
+    ],
+    "seeMore": "See More",
+    "seeLess": "See Less",
+    "exampleWord": "Example",
+    "games": {
+      "backToGames": "Back to Games",
+      "playAgain": "Play Again",
+      "excellent": "Excellent!",
+      "goodTry": "Good Try!",
+      "correct": "correct",
+      "correctAnswer": "Correct! ✓",
+      "answer": "Answer",
+      "next": "Next",
+      "seeResults": "See Results",
+      "matchPillars": {
+        "title": "Match the Pillars",
+        "desc": "Match each pillar of Islam with its description.",
+        "instruction": "Select a pillar on the left, then match it with the correct description on the right.",
+        "complete": "You matched all the pillars correctly!",
+        "pairs": [
+          { "pillar": "Shahada", "description": "Declaration of faith" },
+          { "pillar": "Salah", "description": "Five daily prayers" },
+          { "pillar": "Zakat", "description": "Giving charity to the poor" },
+          { "pillar": "Sawm", "description": "Fasting in Ramadan" },
+          { "pillar": "Hajj", "description": "Pilgrimage to Makkah" }
+        ]
+      },
+      "wordScramble": {
+        "title": "Word Scramble",
+        "desc": "Unscramble Islamic words and terms.",
+        "instruction": "Rearrange the letters to form the correct Islamic word.",
+        "placeholder": "Type your answer...",
+        "words": [
+          { "word": "Quran", "hint": "The holy book of Islam" },
+          { "word": "Salah", "hint": "Muslims do this five times a day" },
+          { "word": "Makkah", "hint": "The holiest city in Islam" },
+          { "word": "Ramadan", "hint": "The month of fasting" },
+          { "word": "Masjid", "hint": "A place of worship for Muslims" },
+          { "word": "Zakat", "hint": "Obligatory charity in Islam" }
+        ]
+      },
+      "surahOrder": {
+        "title": "Surah Challenge",
+        "desc": "Test your knowledge of Quran surahs.",
+        "questions": [
+          { "question": "Which is the first Surah?", "options": ["Al-Baqarah", "Al-Fatiha", "Al-Ikhlas", "An-Nas"], "correct": 1 },
+          { "question": "Which is the longest Surah?", "options": ["Al-Imran", "An-Nisa", "Al-Baqarah", "Al-Maidah"], "correct": 2 },
+          { "question": "Which Surah is called 'The Heart of the Quran'?", "options": ["Al-Mulk", "Yasin", "Ar-Rahman", "Al-Kahf"], "correct": 1 },
+          { "question": "Which is the last Surah?", "options": ["Al-Falaq", "An-Nas", "Al-Ikhlas", "Al-Kawthar"], "correct": 1 },
+          { "question": "Which Surah mentions the story of the cave?", "options": ["Al-Kahf", "Al-Fil", "Al-Alaq", "Al-Qadr"], "correct": 0 }
+        ]
+      }
+    },
+    "quiz": {
+      "questionsLabel": "questions",
+      "score": "Score",
+      "youScored": "You scored",
+      "amazing": "Amazing!",
+      "goodJob": "Good Job!",
+      "keepLearning": "Keep Learning!",
+      "tryAnother": "Try Another Quiz",
+      "seeResults": "See Results",
+      "nextQuestion": "Next Question",
+      "list": [
+        {
+          "title": "Pillars of Islam",
+          "questions": [
+            { "question": "How many pillars of Islam are there?", "options": ["3", "4", "5", "6"], "correct": 2, "explanation": "There are 5 pillars: Shahada, Salah, Zakat, Sawm, and Hajj." },
+            { "question": "What is the first pillar of Islam?", "options": ["Salah", "Shahada", "Zakat", "Hajj"], "correct": 1, "explanation": "Shahada (Declaration of Faith) is the first pillar." },
+            { "question": "How many times a day do Muslims pray?", "options": ["3", "4", "5", "7"], "correct": 2, "explanation": "Muslims pray 5 times: Fajr, Dhuhr, Asr, Maghrib, and Isha." },
+            { "question": "In which month do Muslims fast?", "options": ["Shawwal", "Rajab", "Ramadan", "Dhul Hijjah"], "correct": 2, "explanation": "Muslims fast during the month of Ramadan." },
+            { "question": "Where do Muslims go for Hajj?", "options": ["Madinah", "Jerusalem", "Makkah", "Cairo"], "correct": 2, "explanation": "Hajj is the pilgrimage to Makkah (Mecca)." }
+          ]
+        },
+        {
+          "title": "Prophets in Islam",
+          "questions": [
+            { "question": "Who was the first prophet in Islam?", "options": ["Nuh (AS)", "Adam (AS)", "Ibrahim (AS)", "Musa (AS)"], "correct": 1, "explanation": "Adam (AS) was the first prophet and the first human." },
+            { "question": "Who built the Ark?", "options": ["Ibrahim (AS)", "Musa (AS)", "Nuh (AS)", "Sulaiman (AS)"], "correct": 2, "explanation": "Prophet Nuh (Noah) built the Ark by Allah's command." },
+            { "question": "Who is known as Khalilullah (Friend of Allah)?", "options": ["Musa (AS)", "Isa (AS)", "Ibrahim (AS)", "Dawud (AS)"], "correct": 2, "explanation": "Ibrahim (Abraham) is known as Khalilullah." },
+            { "question": "Who is the last prophet in Islam?", "options": ["Isa (AS)", "Musa (AS)", "Muhammad ﷺ", "Ibrahim (AS)"], "correct": 2, "explanation": "Prophet Muhammad ﷺ is the last and final prophet." },
+            { "question": "Which prophet could talk to animals?", "options": ["Dawud (AS)", "Sulaiman (AS)", "Yusuf (AS)", "Yunus (AS)"], "correct": 1, "explanation": "Prophet Sulaiman (Solomon) could communicate with animals." }
+          ]
+        },
+        {
+          "title": "The Holy Quran",
+          "questions": [
+            { "question": "How many Surahs are in the Quran?", "options": ["100", "114", "120", "99"], "correct": 1, "explanation": "The Quran has 114 Surahs (chapters)." },
+            { "question": "What is the first Surah of the Quran?", "options": ["Al-Baqarah", "Al-Ikhlas", "Al-Fatiha", "An-Nas"], "correct": 2, "explanation": "Al-Fatiha (The Opening) is the first Surah." },
+            { "question": "In which cave did Prophet Muhammad ﷺ receive the first revelation?", "options": ["Cave Thawr", "Cave Hira", "Cave Kahf", "Cave Sur"], "correct": 1, "explanation": "The first revelation came in Cave Hira on Mount Nur." },
+            { "question": "What is the longest Surah in the Quran?", "options": ["Al-Imran", "An-Nisa", "Al-Baqarah", "Al-Maidah"], "correct": 2, "explanation": "Al-Baqarah (The Cow) is the longest Surah with 286 verses." },
+            { "question": "What does 'Quran' mean?", "options": ["The Book", "The Recitation", "The Light", "The Truth"], "correct": 1, "explanation": "Quran means 'The Recitation' in Arabic." }
+          ]
+        }
+      ]
+    }
+  },
+  "dailyKnowledge": {
+    "title": "Daily Islamic Knowledge",
+    "hadithCategory": "Hadith",
+    "duaCategory": "Du'a",
+    "reminderCategory": "Reminder"
+  },
+  "prayerTimes": {
+    "title": "Prayer Times",
+    "refresh": "Refresh prayer times",
+    "nextPrayer": "Next prayer"
+  },
+  "verseOfDay": {
+    "title": "Verse of the Day",
+    "arabic": "آية اليوم",
+    "refresh": "Refresh verse"
+  },
+  "qibla": {
+    "title": "Qibla Direction",
+    "arabic": "اتجاه القبلة",
+    "calculating": "Calculating direction...",
+    "locating": "Locating..."
+  },
+  "learn": {
+    "title": "Learn Islam",
+    "subtitle": "Structured courses covering the essentials of Islamic knowledge, from foundations to deeper understanding.",
+    "pillarsIslam": "Pillars of Islam",
+    "pillarsIslamDesc": "Shahada, Salah, Zakat, Sawm, and Hajj — the five foundational acts of worship.",
+    "pillarsIman": "Pillars of Iman",
+    "pillarsImanDesc": "Belief in Allah, Angels, Books, Prophets, the Day of Judgment, and Qadr.",
+    "fiqh": "Fiqh Basics",
+    "fiqhDesc": "Understanding Islamic jurisprudence — Taharah, Salah rules, and daily rulings.",
+    "seerah": "Seerah",
+    "seerahDesc": "The life of Prophet Muhammad ﷺ — from birth in Makkah to the final sermon.",
+    "ethics": "Islamic Ethics",
+    "ethicsDesc": "Akhlaq and Adab — Islamic character, manners, and moral conduct.",
+    "tafsir": "Tafsir Essentials",
+    "tafsirDesc": "Introduction to Quranic commentary and understanding the divine message.",
+    "lessons": "lessons",
+    "start": "Start",
+    "backToModules": "Back to Modules",
+    "lessonOf": "of",
+    "keyPoints": "Key Points",
+    "quranReference": "Quran Reference",
+    "hadithReference": "Hadith Reference",
+    "nextLesson": "Next Lesson",
+    "prevLesson": "Previous",
+    "completed": "Completed",
+    "pillarsIslamLessons": [
+      {
+        "title": "Shahada — Declaration of Faith",
+        "content": "The Shahada is the first and most fundamental pillar of Islam. It is the declaration: 'Ash-hadu an la ilaha illa Allah, wa ash-hadu anna Muhammadan rasul Allah' — I bear witness that there is no god but Allah, and I bear witness that Muhammad is the Messenger of Allah. This declaration is the gateway to Islam and must be said with sincere conviction.",
+        "arabic": "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ",
+        "keyPoints": ["Belief in the Oneness of Allah (Tawhid)", "Acceptance of Muhammad ﷺ as the final Prophet", "Must be declared with sincere belief in the heart", "The foundation upon which all other pillars rest"],
+        "reference": "Quran 3:18 — Allah bears witness that there is no deity except Him."
+      },
+      {
+        "title": "Salah — The Five Daily Prayers",
+        "content": "Salah is the second pillar of Islam and the most important act of worship after the Shahada. Muslims pray five times daily: Fajr (dawn), Dhuhr (noon), Asr (afternoon), Maghrib (sunset), and Isha (night). Prayer establishes a direct connection between the worshipper and Allah, providing spiritual discipline and reminding believers of their purpose.",
+        "arabic": "إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا",
+        "keyPoints": ["Five prayers: Fajr, Dhuhr, Asr, Maghrib, Isha", "Requires ritual purification (Wudu)", "Performed facing the Qibla (Ka'bah in Makkah)", "Includes standing, bowing, prostrating, and sitting"],
+        "reference": "Quran 4:103 — Indeed, prayer has been decreed upon the believers at specified times."
+      },
+      {
+        "title": "Zakat — Obligatory Charity",
+        "content": "Zakat is the third pillar of Islam, requiring Muslims who meet a minimum threshold of wealth (Nisab) to give 2.5% of their savings annually to those in need. It purifies one's wealth, reduces inequality, and fosters compassion. Zakat is distributed to eight categories of recipients mentioned in the Quran.",
+        "arabic": "وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ",
+        "keyPoints": ["2.5% of savings above the Nisab threshold", "Purifies wealth and soul from greed", "Eight eligible categories of recipients", "Distinct from voluntary charity (Sadaqah)"],
+        "reference": "Quran 2:43 — And establish prayer and give Zakat."
+      },
+      {
+        "title": "Sawm — Fasting in Ramadan",
+        "content": "Sawm, or fasting during the month of Ramadan, is the fourth pillar of Islam. Muslims abstain from food, drink, and other physical needs from dawn (Fajr) to sunset (Maghrib). Fasting teaches self-discipline, empathy for the hungry, and gratitude for Allah's blessings. It is also a time of increased prayer, Quran recitation, and spiritual reflection.",
+        "arabic": "يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ",
+        "keyPoints": ["Fasting from dawn to sunset during Ramadan", "Abstaining from food, drink, and bad behavior", "Laylat al-Qadr — the Night of Power", "Eid al-Fitr celebrates the end of Ramadan"],
+        "reference": "Quran 2:183 — O you who believe, fasting is prescribed for you as it was prescribed for those before you."
+      },
+      {
+        "title": "Hajj — Pilgrimage to Makkah",
+        "content": "Hajj is the fifth pillar of Islam, a pilgrimage to Makkah that every Muslim must undertake at least once in their lifetime if they are physically and financially able. It takes place during the Islamic month of Dhul Hijjah and involves rituals commemorating the actions of Prophet Ibrahim and his family, including Tawaf around the Ka'bah and standing at Arafat.",
+        "arabic": "وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلًا",
+        "keyPoints": ["Once in a lifetime for those who are able", "Performed during Dhul Hijjah (12th Islamic month)", "Key rituals: Tawaf, Sa'i, standing at Arafat", "Eid al-Adha marks the completion of Hajj"],
+        "reference": "Quran 3:97 — Pilgrimage to the House is a duty owed to Allah by all who are able."
+      }
+    ],
+    "pillarsImanLessons": [
+      {
+        "title": "Belief in Allah",
+        "content": "The first and most important article of faith is belief in Allah — the One true God, the Creator, Sustainer, and Sovereign of all existence. This belief encompasses Tawhid (monotheism): the Oneness of Allah in His Lordship, worship, and names and attributes. Allah has no partners, no equals, and nothing resembles Him.",
+        "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ",
+        "keyPoints": ["Tawhid ar-Rububiyyah: Oneness of Lordship", "Tawhid al-Uluhiyyah: Oneness of Worship", "Tawhid al-Asma wa-Sifat: Oneness of Names & Attributes", "Allah has 99 beautiful names (Al-Asma al-Husna)"],
+        "reference": "Quran 112:1-4 — Say: He is Allah, the One. Allah, the Eternal Refuge."
+      },
+      {
+        "title": "Belief in the Angels",
+        "content": "Muslims believe in angels (Mala'ikah) — beings created by Allah from light. They have no free will and carry out Allah's commands perfectly. Key angels include Jibril (Gabriel) who delivered revelation, Mikail who manages sustenance and rain, Israfil who will blow the trumpet on the Day of Judgment, and Azrael the angel of death.",
+        "arabic": "الْحَمْدُ لِلَّهِ فَاطِرِ السَّمَاوَاتِ وَالْأَرْضِ جَاعِلِ الْمَلَائِكَةِ رُسُلًا",
+        "keyPoints": ["Created from light, obey Allah without question", "Jibril — Angel of Revelation", "Kiraman Katibin — the recording angels", "Angels are present in daily life and worship"],
+        "reference": "Quran 35:1 — Praise be to Allah, Creator of the heavens and earth, who made the angels messengers."
+      },
+      {
+        "title": "Belief in the Divine Books",
+        "content": "Muslims believe in all the scriptures revealed by Allah to His prophets. These include the Suhuf (Scrolls) of Ibrahim, the Tawrah (Torah) given to Musa, the Zabur (Psalms) given to Dawud, the Injil (Gospel) given to Isa, and the Quran given to Muhammad ﷺ. The Quran is the final revelation and is preserved in its original form.",
+        "arabic": "نَزَّلَ عَلَيْكَ الْكِتَابَ بِالْحَقِّ مُصَدِّقًا لِّمَا بَيْنَ يَدَيْهِ",
+        "keyPoints": ["Suhuf of Ibrahim, Tawrah, Zabur, Injil, Quran", "The Quran is the final and preserved revelation", "Previous scriptures confirmed by the Quran", "The Quran is a guide for all of humanity"],
+        "reference": "Quran 3:3 — He has sent down upon you the Book in truth, confirming what was before it."
+      },
+      {
+        "title": "Belief in the Prophets",
+        "content": "Muslims believe in all prophets sent by Allah, from Adam to Muhammad ﷺ. There are 25 prophets mentioned by name in the Quran, though many more were sent throughout history. All prophets delivered the same core message: worship Allah alone. Muhammad ﷺ is the Seal of the Prophets — the last messenger.",
+        "arabic": "آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ",
+        "keyPoints": ["25 prophets named in the Quran", "All prophets taught Tawhid (monotheism)", "Muhammad ﷺ is the final prophet", "Prophets are human role models chosen by Allah"],
+        "reference": "Quran 2:285 — The Messenger has believed in what was revealed to him from his Lord, and so have the believers."
+      },
+      {
+        "title": "Belief in the Day of Judgment",
+        "content": "Belief in the Last Day (Yawm al-Qiyamah) is a fundamental article of faith. On this day, all creation will be resurrected, and every person will stand before Allah to be judged for their deeds. The righteous will enter Paradise (Jannah), while the wrongdoers will face Hellfire (Jahannam). This belief motivates Muslims to live righteously.",
+        "arabic": "كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ ثُمَّ إِلَيْنَا تُرْجَعُونَ",
+        "keyPoints": ["All will be resurrected and held accountable", "Deeds are recorded and weighed on a scale", "The Sirat (bridge) over Hellfire", "Paradise (Jannah) and Hellfire (Jahannam)"],
+        "reference": "Quran 29:57 — Every soul will taste death. Then to Us will you be returned."
+      },
+      {
+        "title": "Belief in Qadr — Divine Decree",
+        "content": "Qadr (Divine Decree) means belief that everything happens by Allah's will and knowledge. Allah knows the past, present, and future. He has written all that will occur. Nothing happens without His permission. This belief does not negate free will — humans are given choice and are accountable for their decisions.",
+        "arabic": "إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ",
+        "keyPoints": ["Allah's knowledge encompasses everything", "Everything is written in Al-Lawh Al-Mahfuz", "Humans have free will within Allah's decree", "Accepting Qadr brings peace and patience"],
+        "reference": "Quran 54:49 — Indeed, all things We created with predestination."
+      }
+    ],
+    "fiqhLessons": [
+      {
+        "title": "Taharah — Ritual Purification",
+        "content": "Taharah (purification) is a prerequisite for many acts of worship in Islam, especially Salah. It includes Wudu (ablution) for minor purification, Ghusl (full bath) for major purification, and Tayammum (dry ablution) when water is unavailable. Cleanliness of body, clothes, and prayer area is essential.",
+        "arabic": "إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ",
+        "keyPoints": ["Wudu: washing face, arms, wiping head, washing feet", "Ghusl: required after certain states of impurity", "Tayammum: using clean earth when water is unavailable", "Cleanliness is half of faith (hadith)"],
+        "reference": "Quran 2:222 — Indeed, Allah loves those who repent and loves those who purify themselves."
+      },
+      {
+        "title": "Rules of Salah",
+        "content": "Salah has specific conditions (Shurut), pillars (Arkan), obligatory acts (Wajibat), and recommended acts (Sunan). The conditions include being Muslim, sane, having reached puberty, performing Wudu, facing the Qibla, and praying at the right time. The pillars include standing, reciting Al-Fatiha, bowing, and prostrating.",
+        "arabic": "وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ",
+        "keyPoints": ["Conditions: purity, facing Qibla, proper timing", "Pillars: standing, Fatiha, Ruku, Sujud", "Obligatory: first Tashahhud, saying Salam", "Sunnah acts add beauty and reward to prayer"],
+        "reference": "Quran 2:43 — And establish prayer and give Zakat and bow with those who bow."
+      },
+      {
+        "title": "Types of Prayer",
+        "content": "Beyond the five obligatory prayers, Islam prescribes several additional prayers. Sunnah Mu'akkadah are strongly recommended prayers before/after obligatory ones. Witr is prayed after Isha. Tahajjud (night prayer) is highly virtuous. Jumu'ah (Friday prayer) replaces Dhuhr. Eid prayers, Janazah (funeral), and Istikhara (guidance) prayers are also important.",
+        "arabic": "وَمِنَ اللَّيْلِ فَتَهَجَّدْ بِهِ نَافِلَةً لَّكَ",
+        "keyPoints": ["Sunnah prayers: Rawatib before/after Fard", "Witr: odd-numbered prayer after Isha", "Tahajjud: voluntary night prayer", "Jumu'ah, Eid, Janazah, and Istikhara prayers"],
+        "reference": "Quran 17:79 — And from the night, pray with it as additional worship for you."
+      },
+      {
+        "title": "Fasting Rules",
+        "content": "Fasting in Ramadan requires abstaining from food, drink, and sinful behavior from Fajr to Maghrib. The fast begins with Suhoor (pre-dawn meal) and ends with Iftar (breaking the fast). Those exempt include travelers, the sick, pregnant women, and the elderly. Voluntary fasts on Mondays, Thursdays, and the white days are also recommended.",
+        "arabic": "فَمَن شَهِدَ مِنكُمُ الشَّهْرَ فَلْيَصُمْهُ",
+        "keyPoints": ["Suhoor and Iftar: pre-dawn and breaking meals", "Exemptions: illness, travel, pregnancy", "Things that break the fast", "Voluntary fasting days and their rewards"],
+        "reference": "Quran 2:185 — So whoever sights the month, let him fast it."
+      },
+      {
+        "title": "Halal and Haram in Daily Life",
+        "content": "Islam provides clear guidance on what is permissible (Halal) and prohibited (Haram) in daily life. This covers food and drink (pork, alcohol are forbidden), financial transactions (interest/riba is prohibited), clothing, social interactions, and entertainment. The goal is to live a pure, balanced life pleasing to Allah.",
+        "arabic": "يَا أَيُّهَا النَّاسُ كُلُوا مِمَّا فِي الْأَرْضِ حَلَالًا طَيِّبًا",
+        "keyPoints": ["Halal food: properly slaughtered, no pork/alcohol", "Riba (interest/usury) is strictly forbidden", "Modest clothing for men and women", "Honest business dealings and fair trade"],
+        "reference": "Quran 2:168 — O mankind, eat from whatever is on earth that is lawful and good."
+      }
+    ],
+    "seerahLessons": [
+      {
+        "title": "Birth and Early Life",
+        "content": "Prophet Muhammad ﷺ was born in Makkah in 570 CE, in the Year of the Elephant. His father Abdullah died before his birth, and his mother Aminah passed away when he was six. He was nursed by Halimah As-Sa'diyyah and raised by his grandfather Abdul Muttalib, then his uncle Abu Talib. He was known as 'Al-Amin' (the trustworthy).",
+        "arabic": "لَقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ",
+        "keyPoints": ["Born 570 CE in Makkah — Year of the Elephant", "Orphaned young, raised by grandfather then uncle", "Known as Al-Amin (trustworthy) and As-Sadiq (truthful)", "Married Khadijah bint Khuwaylid at age 25"],
+        "reference": "Quran 33:21 — There has certainly been for you in the Messenger of Allah an excellent pattern."
+      },
+      {
+        "title": "The First Revelation",
+        "content": "At age 40, while meditating in Cave Hira on Mount Nur, Muhammad ﷺ received the first revelation through Angel Jibril. The first words revealed were 'Iqra' (Read/Recite) from Surah Al-Alaq. He returned home trembling, and Khadijah comforted him. She took him to her cousin Waraqah ibn Nawfal, who confirmed he was a prophet.",
+        "arabic": "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ",
+        "keyPoints": ["First revelation in Cave Hira, Mount Nur", "Angel Jibril commanded: 'Iqra!' (Read!)", "Khadijah was the first to believe", "Waraqah confirmed the prophethood"],
+        "reference": "Quran 96:1 — Read in the name of your Lord who created."
+      },
+      {
+        "title": "Persecution in Makkah",
+        "content": "The early Muslims faced severe persecution from the Quraysh. Bilal was tortured by Umayyah ibn Khalaf. The Prophet's family was boycotted for three years. Some Muslims migrated to Abyssinia seeking protection from the just Christian king Negus. Despite hardship, the message of Islam continued to spread quietly.",
+        "arabic": "أَحَسِبَ النَّاسُ أَن يُتْرَكُوا أَن يَقُولُوا آمَنَّا وَهُمْ لَا يُفْتَنُونَ",
+        "keyPoints": ["Torture of early converts like Bilal and Yasir's family", "Three-year boycott of Banu Hashim", "First migration to Abyssinia (Ethiopia)", "The Year of Sorrow: deaths of Khadijah and Abu Talib"],
+        "reference": "Quran 29:2 — Do people think they will be left alone because they say 'We believe' without being tested?"
+      },
+      {
+        "title": "The Hijrah to Madinah",
+        "content": "In 622 CE, the Prophet ﷺ and Abu Bakr migrated from Makkah to Madinah (then Yathrib). This Hijrah marks the beginning of the Islamic calendar. In Madinah, the Prophet built the first mosque, established the Constitution of Madinah, and created bonds of brotherhood between the Muhajirun (migrants) and Ansar (helpers).",
+        "arabic": "إِلَّا تَنصُرُوهُ فَقَدْ نَصَرَهُ اللَّهُ",
+        "keyPoints": ["622 CE — beginning of the Islamic calendar", "Hiding in Cave Thawr during the journey", "Building of Masjid Quba and Masjid An-Nabawi", "Constitution of Madinah: first Islamic governance"],
+        "reference": "Quran 9:40 — If you do not aid him, Allah has already aided him."
+      },
+      {
+        "title": "Key Battles",
+        "content": "The Muslim community faced several critical battles. Badr (624 CE) was the first major victory with 313 Muslims against 1,000 Quraysh. Uhud (625 CE) taught lessons about obedience. The Battle of the Trench (627 CE) saw Madinah defended by a trench suggested by Salman Al-Farisi. Each battle shaped the growing Muslim community.",
+        "arabic": "وَلَقَدْ نَصَرَكُمُ اللَّهُ بِبَدْرٍ وَأَنتُمْ أَذِلَّةٌ",
+        "keyPoints": ["Badr (624 CE): 313 vs 1000 — miraculous victory", "Uhud (625 CE): lesson in following commands", "Battle of the Trench (627 CE): defensive strategy", "Treaty of Hudaybiyyah: a strategic peace"],
+        "reference": "Quran 3:123 — And already had Allah given you victory at Badr while you were few."
+      },
+      {
+        "title": "Conquest of Makkah & Farewell",
+        "content": "In 630 CE, the Prophet ﷺ entered Makkah peacefully with 10,000 companions. He forgave the people of Makkah and cleansed the Ka'bah of idols. In 632 CE, during his Farewell Pilgrimage, he delivered his famous Farewell Sermon at Mount Arafat, emphasizing equality, rights, and the completion of the faith. He passed away shortly after.",
+        "arabic": "الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ وَأَتْمَمْتُ عَلَيْكُمْ نِعْمَتِي",
+        "keyPoints": ["Peaceful conquest of Makkah in 630 CE", "General amnesty: 'Go, you are free'", "Farewell Sermon: equality and human rights", "Quran 5:3 revealed: 'Today I have perfected your religion'"],
+        "reference": "Quran 5:3 — This day I have perfected for you your religion and completed My favor upon you."
+      }
+    ],
+    "ethicsLessons": [
+      {
+        "title": "Truthfulness (As-Sidq)",
+        "content": "Truthfulness is one of the highest moral virtues in Islam. The Prophet ﷺ was known as As-Sadiq (the Truthful) even before prophethood. Islam teaches that truthfulness leads to righteousness and ultimately to Paradise, while lying leads to wickedness and Hellfire. A Muslim strives to be truthful in speech, action, and intention.",
+        "arabic": "يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَكُونُوا مَعَ الصَّادِقِينَ",
+        "keyPoints": ["The Prophet ﷺ was called As-Sadiq Al-Amin", "Truthfulness leads to righteousness (Birr)", "Lying is a sign of hypocrisy", "Be truthful even when it is difficult"],
+        "reference": "Quran 9:119 — O you who believe, fear Allah and be with those who are true."
+      },
+      {
+        "title": "Kindness to Parents (Birr al-Walidayn)",
+        "content": "Islam places enormous emphasis on honoring and being kind to parents. Allah mentions kindness to parents right after worshipping Him alone. The Quran instructs us not to say even 'uff' (a word of annoyance) to them. The mother is given special honor — the Prophet ﷺ said Paradise lies at the feet of mothers.",
+        "arabic": "وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا",
+        "keyPoints": ["Ranked right after worship of Allah", "Do not say 'uff' to them (Quran 17:23)", "Mother has three times the right over the father", "Du'a: 'Lord, have mercy on them as they raised me'"],
+        "reference": "Quran 17:23 — Your Lord has decreed that you worship none but Him and be good to parents."
+      },
+      {
+        "title": "Patience (As-Sabr)",
+        "content": "Patience (Sabr) is a cornerstone of Islamic character. It encompasses patience in worship, patience during hardship, and patience in refraining from sin. The Quran mentions Sabr over 90 times. Those who are patient receive unlimited reward from Allah and are guided to His path.",
+        "arabic": "وَاصْبِرْ وَمَا صَبْرُكَ إِلَّا بِاللَّهِ",
+        "keyPoints": ["Three types: in worship, during trials, from sin", "Mentioned over 90 times in the Quran", "Patient believers receive reward without measure", "Paired with prayer as a means of seeking help"],
+        "reference": "Quran 16:127 — And be patient, and your patience is not but through Allah."
+      },
+      {
+        "title": "Generosity and Charity",
+        "content": "Generosity is a defining trait of a believer. The Prophet ﷺ was the most generous of people, especially during Ramadan. Islam teaches that wealth is a trust from Allah, and spending in His way purifies the soul. Even a smile, a kind word, or removing harm from the road is considered charity (Sadaqah).",
+        "arabic": "مَّثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنبَتَتْ سَبْعَ سَنَابِلَ",
+        "keyPoints": ["The Prophet ﷺ was the most generous person", "Wealth is a trust (Amanah) from Allah", "Even a smile is charity", "Spending in Allah's cause multiplies reward 700-fold"],
+        "reference": "Quran 2:261 — The example of those who spend in the way of Allah is like a seed that grows seven ears."
+      },
+      {
+        "title": "Justice and Fairness (Al-Adl)",
+        "content": "Justice is a central value in Islam. Muslims are commanded to be just even if it goes against their own interests or family. The Prophet ﷺ said: 'The just will be on pulpits of light on the Day of Judgment.' Islam prohibits all forms of oppression (Dhulm) and commands standing up for the rights of others.",
+        "arabic": "يَا أَيُّهَا الَّذِينَ آمَنُوا كُونُوا قَوَّامِينَ بِالْقِسْطِ",
+        "keyPoints": ["Be just even against yourself or family", "Justice for all regardless of religion or status", "Oppression (Dhulm) is forbidden", "The just will be nearest to Allah on Judgment Day"],
+        "reference": "Quran 4:135 — O you who believe, be persistently standing firm in justice."
+      }
+    ],
+    "tafsirLessons": [
+      {
+        "title": "Introduction to Tafsir",
+        "content": "Tafsir is the science of explaining and interpreting the Quran. It aims to understand the meanings of Allah's words as they were intended. The primary sources of Tafsir are: the Quran itself (verses explaining other verses), the Sunnah of the Prophet ﷺ, the understanding of the Sahaba, and the Arabic language.",
+        "arabic": "كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِّيَدَّبَّرُوا آيَاتِهِ",
+        "keyPoints": ["Tafsir means to explain, clarify, and interpret", "Sources: Quran, Sunnah, Sahaba, Arabic language", "Famous Mufassirun: Ibn Kathir, At-Tabari, Al-Qurtubi", "Difference between Tafsir and Ta'wil"],
+        "reference": "Quran 38:29 — A blessed Book We have revealed to you, that they might reflect upon its verses."
+      },
+      {
+        "title": "Tafsir of Surah Al-Fatiha",
+        "content": "Al-Fatiha (The Opening) is the greatest Surah of the Quran. It is recited in every unit of prayer. It contains praise of Allah, acknowledgment of His sovereignty, a declaration of worship, and a prayer for guidance. The Prophet ﷺ said: 'There is no Salah without Al-Fatiha.' It summarizes the entire message of the Quran.",
+        "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+        "keyPoints": ["Called Umm al-Kitab (Mother of the Book)", "7 verses that summarize the Quran's message", "Divided between Allah and His servant (Hadith Qudsi)", "Must be recited in every Rak'ah of prayer"],
+        "reference": "Hadith — The Prophet ﷺ said: 'No prayer is valid without recitation of Al-Fatiha.'"
+      },
+      {
+        "title": "Tafsir of Surah Al-Ikhlas",
+        "content": "Surah Al-Ikhlas (Sincerity) defines pure monotheism in just four verses. It declares Allah as One, the Eternal Refuge upon whom all depend. He begets not nor was begotten, and there is nothing comparable to Him. The Prophet ﷺ said this Surah equals one-third of the Quran in meaning.",
+        "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
+        "keyPoints": ["Equals one-third of the Quran in meaning", "Defines Tawhid (pure monotheism)", "Refutes all forms of polytheism", "Four verses summarizing Allah's nature"],
+        "reference": "Hadith — The Prophet ﷺ said: 'It equals one-third of the Quran.'"
+      },
+      {
+        "title": "Tafsir of Ayat al-Kursi",
+        "content": "Ayat al-Kursi (Quran 2:255) is the greatest verse of the Quran. It describes Allah's power, knowledge, and sovereignty over all creation. His Kursi (Footstool) extends over the heavens and the earth. Reciting it after every prayer and before sleeping provides protection. It affirms that nothing in the universe escapes Allah's knowledge.",
+        "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",
+        "keyPoints": ["Greatest verse in the Quran", "Describes Allah's eternal nature and sovereignty", "Reciting it grants protection", "No one intercedes with Allah except by His permission"],
+        "reference": "Quran 2:255 — Allah — there is no deity except Him, the Ever-Living, the Sustainer of existence."
+      }
+    ],
+    "takeQuiz": "Take Quiz",
+    "bookmark": "Bookmark",
+    "bookmarked": "Bookmarked",
+    "bookmarks": "Bookmarks",
+    "noBookmarks": "No bookmarked lessons yet. Tap the bookmark icon on any lesson to save it here.",
+    "viewBookmarks": "View Bookmarks",
+    "quizIntro": "Test your understanding of this module before completing it.",
+    "quizQuestion": "Question",
+    "quizComplete": "Quiz Complete!",
+    "quizPassed": "You passed! Module marked as complete.",
+    "quizFailed": "You need 70% to pass. Review the lessons and try again.",
+    "quizRetry": "Retry Quiz",
+    "quizScore": "Score",
+    "moduleQuizzes": {
+      "pillarsIslam": [
+        { "question": "What is the first pillar of Islam?", "options": ["Salah", "Shahada", "Zakat", "Hajj"], "correct": 1 },
+        { "question": "How many times a day do Muslims pray?", "options": ["3", "4", "5", "7"], "correct": 2 },
+        { "question": "What percentage of savings is given as Zakat?", "options": ["1%", "2.5%", "5%", "10%"], "correct": 1 },
+        { "question": "In which month do Muslims fast?", "options": ["Shawwal", "Rajab", "Ramadan", "Muharram"], "correct": 2 },
+        { "question": "What is Hajj?", "options": ["Daily prayer", "Charity", "Fasting", "Pilgrimage to Makkah"], "correct": 3 }
+      ],
+      "pillarsIman": [
+        { "question": "How many articles of faith are there in Islam?", "options": ["4", "5", "6", "7"], "correct": 2 },
+        { "question": "What are angels created from?", "options": ["Fire", "Clay", "Light", "Water"], "correct": 2 },
+        { "question": "Which angel delivered the Quran?", "options": ["Mikail", "Israfil", "Jibril", "Azrael"], "correct": 2 },
+        { "question": "What is Qadr?", "options": ["Charity", "Divine Decree", "Prayer", "Fasting"], "correct": 1 },
+        { "question": "How many prophets are named in the Quran?", "options": ["10", "20", "25", "30"], "correct": 2 }
+      ],
+      "fiqh": [
+        { "question": "What is Wudu?", "options": ["Full bath", "Ablution", "Dry purification", "Prayer"], "correct": 1 },
+        { "question": "What is Tayammum used for?", "options": ["Cooking", "When water is unavailable", "After eating", "Before sleeping"], "correct": 1 },
+        { "question": "What breaks the fast?", "options": ["Sleeping", "Eating intentionally", "Praying", "Reading Quran"], "correct": 1 },
+        { "question": "What is Riba?", "options": ["Charity", "Interest/usury", "Trade", "Gift"], "correct": 1 },
+        { "question": "Which prayer replaces Dhuhr on Friday?", "options": ["Eid", "Jumu'ah", "Tahajjud", "Witr"], "correct": 1 }
+      ],
+      "seerah": [
+        { "question": "In which year was the Prophet ﷺ born?", "options": ["550 CE", "570 CE", "590 CE", "610 CE"], "correct": 1 },
+        { "question": "Where did the first revelation occur?", "options": ["Masjid Al-Haram", "Cave Hira", "Cave Thawr", "Madinah"], "correct": 1 },
+        { "question": "Who was the first person to accept Islam?", "options": ["Abu Bakr", "Ali", "Khadijah", "Umar"], "correct": 2 },
+        { "question": "What does Hijrah mark?", "options": ["Birth of Prophet", "Start of Islamic calendar", "Conquest of Makkah", "First revelation"], "correct": 1 },
+        { "question": "How many Muslims fought at Badr?", "options": ["100", "213", "313", "500"], "correct": 2 }
+      ],
+      "ethics": [
+        { "question": "What was the Prophet ﷺ known as before prophethood?", "options": ["Al-Amin", "Al-Mujtahid", "Al-Mujahid", "Al-Hakim"], "correct": 0 },
+        { "question": "Kindness to parents is ranked after what?", "options": ["Charity", "Worship of Allah", "Fasting", "Hajj"], "correct": 1 },
+        { "question": "How many times is Sabr mentioned in the Quran?", "options": ["Over 50", "Over 70", "Over 90", "Over 100"], "correct": 2 },
+        { "question": "Even a _____ is considered charity in Islam.", "options": ["Thought", "Smile", "Dream", "Wish"], "correct": 1 },
+        { "question": "What does Dhulm mean?", "options": ["Justice", "Patience", "Oppression", "Generosity"], "correct": 2 }
+      ],
+      "tafsir": [
+        { "question": "What does Tafsir mean?", "options": ["Recitation", "Translation", "Explanation of Quran", "Memorization"], "correct": 2 },
+        { "question": "Al-Fatiha is also called what?", "options": ["Al-Baqarah", "Umm al-Kitab", "Al-Furqan", "An-Nur"], "correct": 1 },
+        { "question": "Surah Al-Ikhlas equals what portion of the Quran?", "options": ["Half", "One-third", "One-fourth", "One-fifth"], "correct": 1 },
+        { "question": "Which is the greatest verse in the Quran?", "options": ["First verse of Al-Baqarah", "Ayat al-Kursi", "Last verse of Al-Baqarah", "First verse of Yasin"], "correct": 1 }
+      ]
+    }
+  },
+  "timeline": {
+    "title": "Islamic History Timeline",
+    "subtitle": "Journey through 1400+ years of Islamic civilization, from the deserts of Arabia to the modern world.",
+    "preIslamic": "Pre-Islamic Arabia",
+    "preIslamicYear": "Before 570 CE",
+    "preIslamicDesc": "The Jahiliyyah period — Arabia before the revelation, tribal society, and the religious landscape.",
+    "preIslamicEvents": ["Tribal warfare and poetry", "Ka'bah and Abrahamic legacy", "Trade routes and Makkah's significance"],
+    "prophetLife": "Life of Prophet Muhammad ﷺ",
+    "prophetLifeYear": "570 – 632 CE",
+    "prophetLifeDesc": "From birth in Makkah to the establishment of the first Muslim community in Madinah.",
+    "prophetLifeEvents": ["First revelation at Cave Hira", "Hijrah to Madinah", "Conquest of Makkah", "Farewell Sermon"],
+    "khulafa": "Khulafa Rashidun",
+    "khulafaYear": "632 – 661 CE",
+    "khulafaDesc": "The Rightly Guided Caliphs — Abu Bakr, Umar, Uthman, and Ali (رضي الله عنهم).",
+    "khulafaEvents": ["Compilation of the Quran", "Expansion across Persia and Byzantium", "Establishment of Islamic governance"],
+    "umayyad": "Umayyad & Abbasid Caliphates",
+    "umayyadYear": "661 – 1258 CE",
+    "umayyadDesc": "The golden age of Islamic civilization — science, art, architecture, and scholarship flourished.",
+    "umayyadEvents": ["House of Wisdom in Baghdad", "Advances in mathematics and medicine", "Islamic art and architecture"],
+    "ottoman": "Ottoman Empire & Beyond",
+    "ottomanYear": "1299 – 1922 CE",
+    "ottomanDesc": "One of the longest-lasting empires, bridging the medieval and modern Islamic world.",
+    "ottomanEvents": ["Conquest of Constantinople", "Architectural masterpieces", "Decline and modern reform movements"],
+    "modern": "Modern Islamic World",
+    "modernYear": "1922 – Present",
+    "modernDesc": "The post-colonial era, revival movements, and Islam in the contemporary global context.",
+    "modernEvents": ["Independence movements", "Islamic scholarship revival", "Muslims in the modern world"]
+  },
+  "animation": {
+    "title": "Animation Library",
+    "subtitle": "Explore animated Islamic stories, lessons, and nasheeds for all ages.",
+    "all": "All",
+    "prophetStories": "Prophet Stories",
+    "companions": "Companions",
+    "quranStories": "Quran Stories",
+    "islamicHistory": "Islamic History",
+    "kidsNasheed": "Kids Nasheed",
+    "dailyLessons": "Daily Lessons",
+    "noVideos": "No videos found in this category.",
+    "views": "views"
+  },
+  "quranPage": {
+    "title": "Quran & Hadith",
+    "subtitle": "Explore the divine words and prophetic traditions.",
+    "quranTab": "Read Quran",
+    "hadithTab": "Hadith",
+    "surahListTab": "Surah Index",
+    "savedTab": "Saved Ayahs",
+    "loadingSurah": "Loading Surah...",
+    "hadithCount": "hadith",
+    "hadithLoading": "Loading hadiths…",
+    "hadithLoadError": "Could not load hadiths. Please try again.",
+    "hadithNoResults": "No hadiths found for this search.",
+    "hadithSearchPlaceholder": "Search hadiths (e.g. intention, prayer)…",
+    "hadithSelectBook": "Select book / chapter",
+    "hadithBook": "Book",
+    "hadithSearchResults": "{{count}} results for “{{query}}”",
+    "hadithClearSearch": "Back to chapters",
+    "noSavedAyahs": "No saved ayahs yet",
+    "noSavedAyahsHint": "Tap the bookmark icon on any ayah to save it here.",
+    "savedAyahs": "saved ayahs",
+    "clearAll": "Clear all",
+    "juzTab": "Juz Index",
+    "juzLabel": "Juz",
+    "juzDescription": "Browse the Quran by its 30 parts (Juz/Para). Click any part to see the surahs it contains.",
+    "ayahs": "Ayahs",
+    "searchJuz": "Search by Juz number or name...",
+    "wordByWord": "Word by Word",
+    "continueReading": "Continue Reading",
+    "lastRead": "Last read",
+    "searchTab": "Search",
+    "searchPlaceholder": "Search in Arabic or English...",
+    "searchBtn": "Search",
+    "searchAuto": "Auto-detect",
+    "searchHint": "Try \"mercy\", \"الرحمن\", or \"paradise\".",
+    "searching": "Searching the Quran...",
+    "noResults": "No results found",
+    "noResultsHint": "Try a different keyword or check your spelling.",
+    "resultsFound": "verses found"
+  },
+  "scholarsPage": {
+    "title": "Islamic Scholars",
+    "subtitle": "Discover the great scholars who shaped Islamic knowledge and civilization.",
+    "keyContributions": "Key Contributions"
+  },
+  "blogPage": {
+    "title": "Islamic Knowledge Blog",
+    "subtitle": "Articles on Islamic history, culture, education and contemporary issues.",
+    "headerVerse": "And say, 'My Lord, increase me in knowledge.'",
+    "posts": [
+      { "id": "golden-age", "title": "The Golden Age of Islamic Science", "excerpt": "How Muslim scholars preserved and advanced human knowledge during the medieval period.", "category": "History", "date": "Mar 5, 2026", "readTime": "8 min" },
+      { "id": "five-pillars", "title": "Understanding the Five Pillars", "excerpt": "A comprehensive guide to the foundational obligations every Muslim should know.", "category": "Basics", "date": "Mar 3, 2026", "readTime": "5 min" },
+      { "id": "women-scholars", "title": "Women Scholars in Islamic History", "excerpt": "Celebrating the often-overlooked female scholars who shaped Islamic knowledge.", "category": "Scholars", "date": "Feb 28, 2026", "readTime": "7 min" },
+      { "id": "architecture", "title": "Islamic Architecture: A Visual Journey", "excerpt": "From the Dome of the Rock to the Alhambra — exploring Islamic architectural heritage.", "category": "Culture", "date": "Feb 25, 2026", "readTime": "6 min" },
+      { "id": "teaching-children", "title": "Teaching Islam to Children Effectively", "excerpt": "Practical tips for parents and educators to make Islamic learning engaging for kids.", "category": "Education", "date": "Feb 20, 2026", "readTime": "4 min" },
+      { "id": "trade-ethics", "title": "The Ethics of Trade in Islam", "excerpt": "Exploring Islamic principles of fairness, honesty and ethics in commerce.", "category": "Ethics", "date": "Feb 18, 2026", "readTime": "5 min" }
+    ]
+  },
+  "footer": {
+    "verse": "\"Only those fear Allah, from among His servants, who have knowledge.\" — Quran 35:28",
+    "description": "Authentic Islamic knowledge for all ages. Learn, explore, and grow in faith through interactive education.",
+    "learn": "Learn",
+    "explore": "Explore",
+    "kids": "Kids",
+    "pillarsOfIslam": "Pillars of Islam",
+    "seerah": "Seerah",
+    "islamicHistory": "Islamic History",
+    "fiqhBasics": "Fiqh Basics",
+    "quran": "Quran",
+    "hadith": "Hadith",
+    "scholars": "Scholars",
+    "blog": "Blog",
+    "kidsZone": "Kids Zone",
+    "islamicStories": "Islamic Stories",
+    "quizzes": "Quizzes",
+    "animations": "Animations",
+    "copyright": "© 2026 Sirat. All rights reserved.",
+    "madeWith": "Made with",
+    "forUmmah": "for the Ummah"
+  },
+  "adhkar": {
+    "title": "Daily Adhkar & Duas",
+    "subtitle": "Morning and evening remembrances and situational supplications from the Sunnah.",
+    "headerVerse": "And remember Allah often that you may succeed.",
+    "morning": "Morning Adhkar",
+    "evening": "Evening Adhkar",
+    "situational": "Duas",
+    "completed": "completed",
+    "reset": "Reset",
+    "allComplete": "All adhkar completed! May Allah accept.",
+    "done": "Done",
+    "items": [
+      { "id": "m1", "category": "morning", "arabic": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ", "transliteration": "Asbahna wa asbahal-mulku lillah, walhamdu lillah, la ilaha illallahu wahdahu la shareeka lah", "translation": "We have entered the morning and the dominion belongs to Allah. Praise is to Allah. None has the right to be worshipped but Allah alone, with no partner.", "repeat": 1, "reference": "Muslim 2723" },
+      { "id": "m2", "category": "morning", "arabic": "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ", "transliteration": "Allahumma bika asbahna wa bika amsayna wa bika nahya wa bika namutu wa ilaykan-nushur", "translation": "O Allah, by You we enter the morning, by You we enter the evening, by You we live, by You we die, and to You is the resurrection.", "repeat": 1, "reference": "At-Tirmidhi 3391" },
+      { "id": "m3", "category": "morning", "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", "transliteration": "SubhanAllahi wa bihamdihi", "translation": "Glory is to Allah and praise is to Him.", "repeat": 100, "reference": "Muslim 2692" },
+      { "id": "m4", "category": "morning", "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ", "transliteration": "La ilaha illallahu wahdahu la shareeka lah, lahul-mulku wa lahul-hamdu wa huwa 'ala kulli shay'in qadeer", "translation": "None has the right to be worshipped but Allah alone, with no partner. His is the dominion and His is the praise, and He is Able to do all things.", "repeat": 10, "reference": "Bukhari 6403" },
+      { "id": "m5", "category": "morning", "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", "transliteration": "A'udhu bikalimatillahit-tammati min sharri ma khalaq", "translation": "I seek refuge in the perfect words of Allah from the evil of what He has created.", "repeat": 3, "reference": "Muslim 2708" },
+      { "id": "m6", "category": "morning", "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", "transliteration": "Bismillahil-ladhi la yadurru ma'as-mihi shay'un fil-ardi wa la fis-sama'i wa huwas-Sami'ul-'Alim", "translation": "In the name of Allah, with whose name nothing can harm on earth or in heaven, and He is the All-Hearing, the All-Knowing.", "repeat": 3, "reference": "Abu Dawud 5088" },
+      { "id": "m7", "category": "morning", "arabic": "اللَّهُمَّ عَافِنِي فِي بَدَنِي اللَّهُمَّ عَافِنِي فِي سَمْعِي اللَّهُمَّ عَافِنِي فِي بَصَرِي", "transliteration": "Allahumma 'afini fi badani, Allahumma 'afini fi sam'i, Allahumma 'afini fi basari", "translation": "O Allah, grant me health in my body. O Allah, grant me health in my hearing. O Allah, grant me health in my sight.", "repeat": 3, "reference": "Abu Dawud 5090" },
+      { "id": "m8", "category": "morning", "arabic": "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ", "transliteration": "Hasbiyallahu la ilaha illa huwa, 'alayhi tawakkaltu, wa huwa Rabbul-'Arshil-'Adheem", "translation": "Allah is sufficient for me. There is no god but He. I have placed my trust in Him, and He is Lord of the Majestic Throne.", "repeat": 7, "reference": "Abu Dawud 5081" },
+      { "id": "e1", "category": "evening", "arabic": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ", "transliteration": "Amsayna wa amsal-mulku lillah, walhamdu lillah, la ilaha illallahu wahdahu la shareeka lah", "translation": "We have entered the evening and the dominion belongs to Allah. Praise is to Allah. None has the right to be worshipped but Allah alone.", "repeat": 1, "reference": "Muslim 2723" },
+      { "id": "e2", "category": "evening", "arabic": "اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ", "transliteration": "Allahumma bika amsayna wa bika asbahna wa bika nahya wa bika namutu wa ilaykal-maseer", "translation": "O Allah, by You we enter the evening, by You we enter the morning, by You we live, by You we die, and to You is the return.", "repeat": 1, "reference": "At-Tirmidhi 3391" },
+      { "id": "e3", "category": "evening", "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", "transliteration": "SubhanAllahi wa bihamdihi", "translation": "Glory is to Allah and praise is to Him.", "repeat": 100, "reference": "Muslim 2692" },
+      { "id": "e4", "category": "evening", "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", "transliteration": "A'udhu bikalimatillahit-tammati min sharri ma khalaq", "translation": "I seek refuge in the perfect words of Allah from the evil of what He has created.", "repeat": 3, "reference": "Muslim 2708" },
+      { "id": "e5", "category": "evening", "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", "transliteration": "Bismillahil-ladhi la yadurru ma'as-mihi shay'un fil-ardi wa la fis-sama'i wa huwas-Sami'ul-'Alim", "translation": "In the name of Allah, with whose name nothing can harm on earth or in heaven, and He is the All-Hearing, the All-Knowing.", "repeat": 3, "reference": "Abu Dawud 5088" },
+      { "id": "e6", "category": "evening", "arabic": "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ", "transliteration": "Hasbiyallahu la ilaha illa huwa, 'alayhi tawakkaltu, wa huwa Rabbul-'Arshil-'Adheem", "translation": "Allah is sufficient for me. There is no god but He. I have placed my trust in Him, and He is Lord of the Majestic Throne.", "repeat": 7, "reference": "Abu Dawud 5081" },
+      { "id": "s1", "category": "situational", "arabic": "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", "transliteration": "Bismillahi tawakkaltu 'alallahi wa la hawla wa la quwwata illa billah", "translation": "In the name of Allah, I place my trust in Allah, and there is no might nor power except with Allah.", "repeat": 1, "reference": "Abu Dawud 5095" },
+      { "id": "s2", "category": "situational", "arabic": "رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ", "transliteration": "Rabbighfir li wa tub 'alayya innaka antat-Tawwabur-Raheem", "translation": "My Lord, forgive me and accept my repentance. You are the Acceptor of Repentance, the Most Merciful.", "repeat": 1, "reference": "At-Tirmidhi 3434" },
+      { "id": "s3", "category": "situational", "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ", "transliteration": "Allahumma inni a'udhu bika minal-hammi wal-hazan", "translation": "O Allah, I seek refuge in You from worry and grief.", "repeat": 1, "reference": "Bukhari 6369" },
+      { "id": "s4", "category": "situational", "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", "transliteration": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar", "translation": "Our Lord, give us good in this world and in the Hereafter, and protect us from the punishment of the Fire.", "repeat": 1, "reference": "Quran 2:201" },
+      { "id": "s5", "category": "situational", "arabic": "اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي", "transliteration": "Allahummahdini wa saddidni", "translation": "O Allah, guide me and keep me on the right path.", "repeat": 1, "reference": "Muslim 2725" },
+      { "id": "s6", "category": "situational", "arabic": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ", "transliteration": "Subhanal-ladhi sakh-khara lana hadha wa ma kunna lahu muqrinin", "translation": "Glory to Him who has subjected this to us, and we could never have it by our efforts.", "repeat": 1, "reference": "Quran 43:13 — Dua for travel" }
+    ]
+  },
+  "hijriCalendar": {
+    "title": "Islamic Calendar",
+    "subtitle": "Hijri calendar with important Islamic dates and events.",
+    "today": "Today's Hijri Date",
+    "events": "Events This Month",
+    "noEvents": "No special events this month.",
+    "importantDates": "Important Islamic Dates"
+  },
+  "tasbih": {
+    "title": "Tasbih Counter",
+    "subtitle": "Digital dhikr counter with customizable targets and session history.",
+    "headerVerse": "And glorify your Lord with praise.",
+    "tap": "Tap",
+    "reset": "Reset",
+    "target": "Target",
+    "targetReached": "Target reached! Alhamdulillah!",
+    "history": "History",
+    "clearHistory": "Clear All",
+    "noHistory": "No sessions recorded yet.",
+    "vibration": "Vibration",
+    "presets": {
+      "subhanallah": { "label": "SubhanAllah", "translation": "Glory be to Allah" },
+      "alhamdulillah": { "label": "Alhamdulillah", "translation": "All praise is due to Allah" },
+      "allahuakbar": { "label": "Allahu Akbar", "translation": "Allah is the Greatest" },
+      "lailaha": { "label": "La ilaha illallah", "translation": "There is no god but Allah" },
+      "astaghfirullah": { "label": "Astaghfirullah", "translation": "I seek forgiveness from Allah" },
+      "subhanallahwabihamdihi": { "label": "SubhanAllahi wa bihamdihi", "translation": "Glory and praise be to Allah" },
+      "hawqala": { "label": "La hawla wa la quwwata illa billah", "translation": "There is no power nor strength except with Allah" },
+      "salawat": { "label": "Allahumma salli 'ala Muhammad", "translation": "O Allah, send blessings upon Muhammad" }
+    }
+  },
+  "ramadan": {
+    "title": "Ramadan Tracker",
+    "subtitle": "Track your fasting, Quran reading goals, and worship throughout the blessed month.",
+    "daysFasted": "Days Fasted",
+    "quranPages": "Quran Pages",
+    "taraweehNights": "Taraweeh Nights",
+    "quranGoal": "Quran Goal",
+    "pagesPerDay": "pages/day",
+    "quranProgress": "Quran Reading Progress",
+    "dailyGoal": "Daily goal",
+    "pages": "pages",
+    "dayLog": "Daily Log",
+    "resetAll": "Reset All",
+    "day": "Day",
+    "fasted": "Fasted",
+    "suhoor": "Suhoor",
+    "iftar": "Iftar",
+    "taraweeh": "Taraweeh",
+    "quranPagesToday": "Quran Pages Today",
+    "suhoorTips": "Suhoor Tips",
+    "iftarTips": "Iftar Tips",
+    "tip1": "Eat complex carbs like oats and whole wheat bread for lasting energy",
+    "tip2": "Drink plenty of water to stay hydrated throughout the day",
+    "tip3": "Include protein-rich foods like eggs, yogurt, or beans",
+    "tip4": "Break your fast with dates and water, following the Sunnah",
+    "tip5": "Avoid overeating — eat slowly and in moderation",
+    "tip6": "Include fruits, vegetables, and soup for balanced nutrition"
+  },
+  "zakat": {
+    "title": "Zakat Calculator",
+    "subtitle": "Calculate your obligatory zakat on savings, gold, silver, and investments.",
+    "nisabInfo": "What is Nisab?",
+    "nisabDesc": "Nisab is the minimum wealth threshold for zakat obligation. It equals {{goldGrams}}g of gold or {{silverGrams}}g of silver.",
+    "goldNisab": "Gold Nisab",
+    "silverNisab": "Silver Nisab",
+    "assets": "Your Assets",
+    "reset": "Reset",
+    "cashSavings": "Cash & Savings",
+    "bankBalance": "Bank Balance",
+    "goldValue": "Gold Value",
+    "silverValue": "Silver Value",
+    "investments": "Stocks & Investments",
+    "businessAssets": "Business Assets",
+    "deductions": "Deductions",
+    "debtsOwed": "Debts Owed",
+    "immediateExpenses": "Immediate Expenses",
+    "result": "Zakat Calculation",
+    "totalAssets": "Total Assets",
+    "netWealth": "Net Wealth",
+    "zakatDue": "Your Zakat Due (2.5%)",
+    "belowNisab": "Your wealth is below the Nisab threshold. Zakat is not obligatory.",
+    "nisabThreshold": "Current Nisab",
+    "disclaimer": "This is an approximate calculation. Please consult a qualified scholar for precise zakat rulings based on your situation."
+  },
+  "tajweed": {
+    "title": "Tajweed Rules Guide",
+    "subtitle": "Master Quran recitation with interactive rules, examples, and audio pronunciation.",
+    "allRules": "All Rules",
+    "examples": "Examples with Audio",
+    "listen": "Listen to pronunciation",
+    "disclaimer": "Audio uses device speech synthesis. For best Tajweed learning, study with a qualified Quran teacher."
+  },
+  "mosque": {
+    "title": "Mosque Finder",
+    "subtitle": "Find nearby mosques based on your location.",
+    "relocate": "My Location",
+    "radius": "Radius",
+    "searching": "Searching...",
+    "found": "mosques found",
+    "nearbyMosques": "Nearby Mosques",
+    "noMosques": "No mosques found in this area. Try increasing the radius.",
+    "directions": "Directions",
+    "youAreHere": "You are here",
+    "unknownMosque": "Mosque",
+    "fetchError": "Failed to fetch mosques. Please try again.",
+    "noGeolocation": "Geolocation is not supported by your browser.",
+    "locationDenied": "Location access denied. Showing default location."
+  },
+  "forumPage": {
+    "title": "Islamic Discussion Forum",
+    "subtitle": "Ask questions, share knowledge, and learn together",
+    "arabicVerse": "وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ",
+    "searchPlaceholder": "Search questions, tags...",
+    "allCategories": "All Categories",
+    "all": "All",
+    "mostRecent": "Most Recent",
+    "mostPopular": "Most Popular",
+    "askQuestion": "Ask Question",
+    "askNewQuestion": "Ask a New Question",
+    "questionTitle": "Question title",
+    "questionPlaceholder": "Describe your question in detail...",
+    "tagsPlaceholder": "Tags (comma separated)",
+    "postQuestion": "Post Question",
+    "answer": "answer",
+    "answers": "answers",
+    "noQuestions": "No questions found. Be the first to ask!",
+    "writeAnswer": "Write your answer...",
+    "categories": {
+      "fiqh": "Fiqh (Jurisprudence)",
+      "aqeedah": "Aqeedah (Creed)",
+      "tafsir": "Tafsir (Exegesis)",
+      "hadith": "Hadith Sciences",
+      "seerah": "Seerah (Biography)",
+      "general": "General Discussion"
+    },
+    "samplePosts": [
+      {
+        "id": "1",
+        "title": "What is the ruling on combining prayers while traveling?",
+        "body": "I frequently travel for work and want to know the conditions under which combining prayers (Jam') is permissible according to the four schools of thought.",
+        "category": "fiqh",
+        "tags": ["prayer", "travel", "madhab"],
+        "author": "SeekingKnowledge",
+        "date": "2026-03-07",
+        "upvotes": 12,
+        "answers": [
+          { "id": "a1", "body": "According to the Hanafi school, combining prayers is generally not permitted except at Arafah and Muzdalifah during Hajj. However, the Shafi'i, Maliki, and Hanbali schools allow combining Dhuhr with Asr, and Maghrib with Isha while traveling a distance that qualifies as safar (approximately 80km+).", "author": "FiqhStudent", "date": "2026-03-07", "upvotes": 8 },
+          { "id": "a2", "body": "It's important to note that the concession of combining prayers is meant to ease hardship. The traveler should still try to pray each prayer in its time when possible.", "author": "IslamicScholar", "date": "2026-03-08", "upvotes": 5 }
+        ]
+      },
+      {
+        "id": "2",
+        "title": "Understanding the concept of Tawakkul (trust in Allah)",
+        "body": "How do we balance tawakkul with taking practical steps in our daily lives? Can someone explain the correct understanding?",
+        "category": "aqeedah",
+        "tags": ["tawakkul", "iman", "daily-life"],
+        "author": "HeartSeeker",
+        "date": "2026-03-06",
+        "upvotes": 18,
+        "answers": [
+          { "id": "a3", "body": "The Prophet ﷺ said: 'Tie your camel, then put your trust in Allah.' This hadith beautifully illustrates the balance — we take the means (asbab) while our hearts rely fully on Allah for the outcome.", "author": "HadithLover", "date": "2026-03-06", "upvotes": 15 }
+        ]
+      },
+      {
+        "id": "3",
+        "title": "Best approach to memorize Quran as an adult?",
+        "body": "I'm 35 and want to start memorizing the Quran. What methods and schedules do scholars recommend for adults?",
+        "category": "general",
+        "tags": ["quran", "memorization", "hifz"],
+        "author": "NewBeginnings",
+        "date": "2026-03-05",
+        "upvotes": 25,
+        "answers": []
+      }
+    ]
+  },
+  "dailyChallengePage": {
+    "title": "Daily Islamic Challenges",
+    "subtitle": "Grow your knowledge and faith every day",
+    "arabicVerse": "وَسَارِعُوا إِلَىٰ مَغْفِرَةٍ مِّن رَّبِّكُمْ",
+    "streak": "Streak",
+    "points": "Points",
+    "today": "Today",
+    "badges": "Badges",
+    "todaysProgress": "Today's Progress",
+    "days": "days",
+    "pts": "pts",
+    "quiz": "quiz",
+    "action": "action",
+    "reflection": "reflection",
+    "submitAnswer": "Submit Answer",
+    "markComplete": "Mark Complete",
+    "incorrect": "Incorrect. The correct answer is:",
+    "badgeUnlocked": "Badge Unlocked!",
+    "awesome": "Awesome!",
+    "badgeLabels": {
+      "first_step": "First Step",
+      "on_fire": "On Fire",
+      "dedicated": "Dedicated",
+      "scholar": "Young Scholar",
+      "master": "Knowledge Master"
+    },
+    "badgeDescriptions": {
+      "first_step": "Complete your first challenge",
+      "on_fire": "3-day streak",
+      "dedicated": "7-day streak",
+      "scholar": "Earn 200 points",
+      "master": "Earn 500 points"
+    },
+    "challenges": {
+      "0": [
+        { "id": "s1", "title": "Surah Al-Kahf", "description": "Read or listen to Surah Al-Kahf", "type": "action", "points": 30, "icon": "book" },
+        { "id": "s2", "title": "Prophet Quiz", "description": "Which prophet was swallowed by a whale?", "type": "quiz", "points": 20, "icon": "star", "question": "Which prophet was swallowed by a whale?", "options": ["Prophet Musa", "Prophet Yunus", "Prophet Nuh", "Prophet Ibrahim"], "correctAnswer": 1 },
+        { "id": "s3", "title": "Daily Reflection", "description": "Reflect on one blessing and say Alhamdulillah", "type": "reflection", "points": 10, "icon": "heart" }
+      ],
+      "1": [
+        { "id": "m1", "title": "Morning Adhkar", "description": "Complete your morning remembrance", "type": "action", "points": 25, "icon": "heart" },
+        { "id": "m2", "title": "Pillar of Islam", "description": "Name all five pillars of Islam", "type": "quiz", "points": 20, "icon": "star", "question": "Which is NOT a pillar of Islam?", "options": ["Shahada", "Salah", "Jihad", "Hajj"], "correctAnswer": 2 },
+        { "id": "m3", "title": "Learn a Hadith", "description": "Read one hadith from Sahih Bukhari and share it", "type": "action", "points": 15, "icon": "book" }
+      ],
+      "2": [
+        { "id": "t1", "title": "Charity Challenge", "description": "Give sadaqah today, even if it's a smile", "type": "action", "points": 30, "icon": "heart" },
+        { "id": "t2", "title": "Quran Quiz", "description": "How many surahs are in the Quran?", "type": "quiz", "points": 20, "icon": "book", "question": "How many surahs are in the Quran?", "options": ["110", "112", "114", "116"], "correctAnswer": 2 },
+        { "id": "t3", "title": "Dua Practice", "description": "Learn a new dua and memorize it", "type": "action", "points": 15, "icon": "target" }
+      ],
+      "3": [
+        { "id": "w1", "title": "Sunnah Fasting", "description": "Fast today following the Sunnah of Monday/Thursday fasting", "type": "action", "points": 40, "icon": "star" },
+        { "id": "w2", "title": "Islamic History", "description": "In which year did the Hijrah occur?", "type": "quiz", "points": 20, "icon": "book", "question": "In which year CE did the Hijrah to Madinah occur?", "options": ["610 CE", "622 CE", "630 CE", "632 CE"], "correctAnswer": 1 },
+        { "id": "w3", "title": "Kind Word", "description": "Say something kind to a family member or friend", "type": "reflection", "points": 10, "icon": "heart" }
+      ],
+      "4": [
+        { "id": "th1", "title": "Sunnah Fasting", "description": "Fast today following the Sunnah of Monday/Thursday fasting", "type": "action", "points": 40, "icon": "star" },
+        { "id": "th2", "title": "Names of Allah", "description": "Which name means 'The Most Merciful'?", "type": "quiz", "points": 20, "icon": "star", "question": "Which name of Allah means 'The Most Merciful'?", "options": ["Al-Malik", "Ar-Rahman", "Al-Hakeem", "As-Samad"], "correctAnswer": 1 },
+        { "id": "th3", "title": "Istighfar", "description": "Say Astaghfirullah 100 times", "type": "action", "points": 15, "icon": "heart" }
+      ],
+      "5": [
+        { "id": "f1", "title": "Jumu'ah Preparation", "description": "Take a bath, wear clean clothes, and go early for Jumu'ah", "type": "action", "points": 35, "icon": "star" },
+        { "id": "f2", "title": "Surah Knowledge", "description": "Which surah is called 'The Heart of the Quran'?", "type": "quiz", "points": 20, "icon": "book", "question": "Which surah is called 'The Heart of the Quran'?", "options": ["Al-Fatiha", "Ya-Sin", "Al-Mulk", "Ar-Rahman"], "correctAnswer": 1 },
+        { "id": "f3", "title": "Send Salawat", "description": "Send abundant salawat upon the Prophet ﷺ", "type": "action", "points": 15, "icon": "heart" }
+      ],
+      "6": [
+        { "id": "sa1", "title": "Family Time", "description": "Spend quality time teaching Islam to a younger family member", "type": "action", "points": 25, "icon": "heart" },
+        { "id": "sa2", "title": "Companions Quiz", "description": "Who was the first Caliph after Prophet Muhammad ﷺ?", "type": "quiz", "points": 20, "icon": "star", "question": "Who was the first Caliph?", "options": ["Umar ibn al-Khattab", "Abu Bakr as-Siddiq", "Uthman ibn Affan", "Ali ibn Abi Talib"], "correctAnswer": 1 },
+        { "id": "sa3", "title": "Weekend Review", "description": "Review what you learned this week and plan for next week", "type": "reflection", "points": 15, "icon": "target" }
+      ]
+    }
+  },
+  "historyMapPage": {
+    "title": "Islamic History Map",
+    "subtitle": "Explore how Islam spread across the world through the centuries",
+    "arabicVerse": "وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ",
+    "selectEra": "Select an Era",
+    "eras": {
+      "birth": {
+        "period": "Birth of Islam",
+        "year": "610–632 CE",
+        "description": "The Prophet Muhammad ﷺ receives revelation in Makkah and establishes the first Muslim community in Madinah.",
+        "regions": [
+          { "name": "Makkah", "note": "Birthplace of the Prophet ﷺ and site of first revelation" },
+          { "name": "Madinah", "note": "City of the Prophet ﷺ — first Islamic state" },
+          { "name": "Ta'if", "note": "Early da'wah mission" }
+        ]
+      },
+      "rashidun": {
+        "period": "Rashidun Caliphate",
+        "year": "632–661 CE",
+        "description": "Under the four rightly-guided Caliphs, Islam spreads rapidly across Arabia, the Levant, Persia, and North Africa.",
+        "regions": [
+          { "name": "Damascus", "note": "Conquered under Khalid ibn al-Walid" },
+          { "name": "Jerusalem", "note": "Peacefully opened by Umar ibn al-Khattab" },
+          { "name": "Egypt", "note": "Conquered by Amr ibn al-As" },
+          { "name": "Persia (Ctesiphon)", "note": "Fall of the Sassanid Empire" },
+          { "name": "Madinah", "note": "Capital of the Rashidun Caliphate" }
+        ]
+      },
+      "umayyad": {
+        "period": "Umayyad Caliphate",
+        "year": "661–750 CE",
+        "description": "The Umayyads expand the caliphate from Spain to Central Asia, making it the largest empire the world had seen.",
+        "regions": [
+          { "name": "Damascus", "note": "Capital of the Umayyad Caliphate" },
+          { "name": "Córdoba", "note": "Heart of Al-Andalus (Islamic Spain)" },
+          { "name": "Samarkand", "note": "Eastern frontier of expansion" },
+          { "name": "Kairouan", "note": "Major city in North Africa" },
+          { "name": "Sindh", "note": "Muhammad bin Qasim's expedition to India" }
+        ]
+      },
+      "abbasid": {
+        "period": "Abbasid Golden Age",
+        "year": "750–1258 CE",
+        "description": "Baghdad becomes the world's center of learning. Muslim scholars advance science, medicine, mathematics, and philosophy.",
+        "regions": [
+          { "name": "Baghdad", "note": "Capital — House of Wisdom (Bayt al-Hikmah)" },
+          { "name": "Cairo", "note": "Al-Azhar University founded (970 CE)" },
+          { "name": "Córdoba", "note": "Library of Córdoba — 400,000+ manuscripts" },
+          { "name": "Bukhara", "note": "Home of Imam al-Bukhari" },
+          { "name": "Fez", "note": "University of al-Qarawiyyin (859 CE)" }
+        ]
+      },
+      "ottoman": {
+        "period": "Ottoman Empire",
+        "year": "1299–1922 CE",
+        "description": "The Ottoman Empire unites much of the Muslim world, spanning three continents and lasting over six centuries.",
+        "regions": [
+          { "name": "Istanbul", "note": "Constantinople conquered 1453 — capital" },
+          { "name": "Makkah", "note": "Custodianship of the Holy Cities" },
+          { "name": "Cairo", "note": "Major Ottoman province" },
+          { "name": "Baghdad", "note": "Mesopotamian province" },
+          { "name": "Sarajevo", "note": "Islam in the Balkans" },
+          { "name": "Tunis", "note": "North African province" }
+        ]
+      },
+      "modern": {
+        "period": "Modern Muslim World",
+        "year": "1922–Present",
+        "description": "Islam today spans every continent with 1.8+ billion followers, diverse cultures, and vibrant communities worldwide.",
+        "regions": [
+          { "name": "Makkah", "note": "Annual Hajj — 2+ million pilgrims" },
+          { "name": "Jakarta", "note": "World's largest Muslim-majority country" },
+          { "name": "Istanbul", "note": "Bridge between East and West" },
+          { "name": "Kuala Lumpur", "note": "Southeast Asian Islamic center" },
+          { "name": "London", "note": "Growing Muslim diaspora" },
+          { "name": "New York", "note": "Diverse Muslim communities" }
+        ]
+      }
+    }
+  },
+  "admin": {
+    "title": "Sirat Admin",
+    "subtitle": "Manage frontend content",
+    "dashboard": "Dashboard",
+    "dashboardSubtitle": "Manage all content that appears on the Sirat frontend.",
+    "settings": "Site Settings",
+    "settingsSubtitle": "Brand, hero, and footer content shown on the public site.",
+    "viewSite": "View site",
+    "logout": "Logout",
+    "loading": "Loading…",
+    "loadingAdmin": "Loading admin…",
+    "username": "Username",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "welcomeBack": "Welcome back",
+    "loginFailed": "Login failed",
+    "defaultCreds": "Default: admin / admin123",
+    "addNew": "Add new",
+    "noItems": "No items yet. Click “Add new” to create one.",
+    "unknownCollection": "Unknown collection.",
+    "category": "Category",
+    "edit": "Edit",
+    "create": "Create",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving…",
+    "updated": "Updated",
+    "created": "Created",
+    "deleted": "Deleted",
+    "saveFailed": "Save failed",
+    "deleteFailed": "Delete failed",
+    "loadFailed": "Failed to load",
+    "deleteConfirm": "Delete this item?",
+    "select": "Select…",
+    "featured": "Featured",
+    "brand": "Brand",
+    "brandName": "Brand name",
+    "tagline": "Tagline",
+    "hero": "Hero",
+    "footer": "Footer",
+    "badge": "Badge",
+    "titleField": "Title",
+    "titleHighlight": "Title highlight",
+    "arabicVerse": "Arabic verse",
+    "subtitleField": "Subtitle",
+    "description": "Description",
+    "saveSettings": "Save settings",
+    "settingsSaved": "Settings saved",
+    "settingsLoadFailed": "Failed to load settings",
+    "closeMenu": "Close menu",
+    "answers": "Answers",
+    "addAnswer": "Add answer",
+    "noAnswers": "No answers yet.",
+    "answerBodyEn": "Answer (English)",
+    "answerBodyAr": "Answer (Arabic)",
+    "answerAuthorEn": "Author (English)",
+    "answerAuthorAr": "Author (Arabic)",
+    "answerDate": "Date",
+    "answerUpvotes": "Upvotes",
+    "removeAnswer": "Remove",
+    "answersCount": "{{count}} answers",
+    "collections": {
+      "scholars": { "label": "Scholars", "description": "Islamic scholars shown on the Scholars page" },
+      "blogPosts": { "label": "Blog Posts", "description": "Articles on the Blog page" },
+      "books": { "label": "Books", "description": "Islamic books library" },
+      "videos": { "label": "Animations / Videos", "description": "Videos on the Animations page" },
+      "adhkar": { "label": "Adhkar", "description": "Morning, evening, and situational remembrances" },
+      "dailyKnowledge": { "label": "Daily Knowledge", "description": "Homepage daily knowledge cards" },
+      "islamicEvents": { "label": "Hijri Events", "description": "Important dates on the Hijri calendar" },
+      "tasbihPresets": { "label": "Tasbih Presets", "description": "Dhikr presets for the digital tasbih" },
+      "forumPosts": { "label": "Forum", "description": "Questions and discussions on the Forum page" }
+    }
+  }
+}

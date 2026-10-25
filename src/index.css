@@ -1,0 +1,288 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 38 33% 97%;
+    --foreground: 160 25% 12%;
+
+    --card: 38 30% 95%;
+    --card-foreground: 160 25% 12%;
+
+    --popover: 38 33% 97%;
+    --popover-foreground: 160 25% 12%;
+
+    --primary: 153 40% 28%;
+    --primary-foreground: 38 33% 97%;
+
+    --secondary: 38 45% 88%;
+    --secondary-foreground: 160 25% 12%;
+
+    --muted: 38 25% 92%;
+    --muted-foreground: 160 10% 45%;
+
+    --accent: 43 72% 55%;
+    --accent-foreground: 160 25% 12%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 38 25% 85%;
+    --input: 38 25% 85%;
+    --ring: 153 40% 28%;
+
+    --radius: 0.75rem;
+
+    --sand: 38 45% 88%;
+    --sand-dark: 38 30% 78%;
+    --gold: 43 72% 55%;
+    --gold-light: 43 72% 75%;
+    --emerald: 153 40% 28%;
+    --emerald-light: 153 35% 45%;
+    --cream: 38 33% 97%;
+    --warm-brown: 25 30% 25%;
+
+    --sidebar-background: 38 30% 95%;
+    --sidebar-foreground: 160 25% 12%;
+    --sidebar-primary: 153 40% 28%;
+    --sidebar-primary-foreground: 38 33% 97%;
+    --sidebar-accent: 38 45% 88%;
+    --sidebar-accent-foreground: 160 25% 12%;
+    --sidebar-border: 38 25% 85%;
+    --sidebar-ring: 153 40% 28%;
+  }
+
+  .dark {
+    --background: 160 20% 8%;
+    --foreground: 38 30% 92%;
+
+    --card: 160 18% 12%;
+    --card-foreground: 38 30% 92%;
+
+    --popover: 160 18% 12%;
+    --popover-foreground: 38 30% 92%;
+
+    --primary: 153 45% 42%;
+    --primary-foreground: 160 20% 8%;
+
+    --secondary: 160 15% 18%;
+    --secondary-foreground: 38 30% 92%;
+
+    --muted: 160 12% 16%;
+    --muted-foreground: 38 15% 55%;
+
+    --accent: 43 65% 50%;
+    --accent-foreground: 160 20% 8%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 160 12% 20%;
+    --input: 160 12% 20%;
+    --ring: 153 45% 42%;
+
+    --sand: 38 20% 20%;
+    --sand-dark: 38 15% 30%;
+    --gold: 43 65% 50%;
+    --gold-light: 43 50% 35%;
+    --emerald: 153 45% 42%;
+    --emerald-light: 153 35% 55%;
+    --cream: 160 20% 8%;
+    --warm-brown: 25 20% 70%;
+
+    --sidebar-background: 160 18% 10%;
+    --sidebar-foreground: 38 30% 92%;
+    --sidebar-primary: 153 45% 42%;
+    --sidebar-primary-foreground: 160 20% 8%;
+    --sidebar-accent: 160 15% 18%;
+    --sidebar-accent-foreground: 38 30% 92%;
+    --sidebar-border: 160 12% 20%;
+    --sidebar-ring: 153 45% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  /* Islamic geometric diamond pattern */
+  .islamic-pattern {
+    /* background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c4a265' fill-opacity='0.08'%3E%3Cpath d='M30 0l30 30-30 30L0 30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); */
+  }
+
+  /* Star and crescent pattern */
+  .islamic-stars-pattern {
+    /* background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c4a265' fill-opacity='0.06'%3E%3Cpath d='M40 0l10 30h-20l10-30zm0 80l-10-30h20l-10 30zm-40-40l30-10v20l-30-10zm80 0l-30 10v-20l30 10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); */
+  }
+
+  /* Interlocking geometric pattern */
+  .islamic-geo-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c4a265' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M50 0L100 50L50 100L0 50Z'/%3E%3Cpath d='M25 25L75 25L75 75L25 75Z'/%3E%3Ccircle cx='50' cy='50' r='20'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .islamic-border {
+    border-image: repeating-linear-gradient(
+      90deg,
+      hsl(var(--gold)) 0px,
+      hsl(var(--gold)) 4px,
+      transparent 4px,
+      transparent 8px,
+      hsl(var(--emerald)) 8px,
+      hsl(var(--emerald)) 12px,
+      transparent 12px,
+      transparent 16px
+    ) 4;
+  }
+
+  .gradient-hero {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--emerald)) 0%,
+      hsl(var(--emerald-light)) 50%,
+      hsl(var(--gold)) 100%
+    );
+  }
+
+  .gradient-gold {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--gold)) 0%,
+      hsl(var(--gold-light)) 100%
+    );
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      135deg,
+      hsl(var(--gold)) 0%,
+      hsl(43 72% 45%) 100%
+    );
+  }
+
+  .text-gradient-emerald {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      135deg,
+      hsl(var(--emerald)) 0%,
+      hsl(var(--emerald-light)) 100%
+    );
+  }
+
+  .glass-card {
+    @apply backdrop-blur-md border border-border;
+    background: hsl(var(--card) / 0.8);
+  }
+
+  /* Islamic arch shape for card headers */
+  .islamic-arch {
+    border-radius: 50% 50% 0.75rem 0.75rem / 30% 30% 0.75rem 0.75rem;
+  }
+
+  /* Ornamental divider */
+  .ornamental-divider {
+    @apply flex items-center justify-center gap-3 my-8;
+  }
+  .ornamental-divider::before,
+  .ornamental-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--gold) / 0.5),
+      transparent
+    );
+  }
+
+  /* Quranic text styling */
+  .quran-text {
+    font-family: 'Scheherazade New', 'Amiri', serif;
+    line-height: 2.2;
+    letter-spacing: 0;
+  }
+
+  /* Islamic card with arch top border */
+  .islamic-card {
+    @apply bg-card border border-border rounded-xl overflow-hidden;
+    position: relative;
+  }
+  .islamic-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(
+      90deg,
+      hsl(var(--emerald)),
+      hsl(var(--gold)),
+      hsl(var(--emerald))
+    );
+  }
+
+  /* Gold accent line */
+  .gold-line {
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--gold)),
+      transparent
+    );
+  }
+
+  /* Glowing accent for active/featured items */
+  .glow-accent {
+    box-shadow: 0 0 20px hsl(var(--gold) / 0.15),
+                0 0 40px hsl(var(--gold) / 0.05);
+  }
+
+  /* Crescent decoration */
+  .crescent-badge {
+    @apply inline-flex items-center justify-center;
+    position: relative;
+  }
+  .crescent-badge::after {
+    content: '☪';
+    @apply text-accent ml-1.5 text-xs;
+  }
+}
+
+@layer utilities {
+  .hover-lift {
+    @apply transition-all duration-300;
+  }
+  .hover-lift:hover {
+    @apply -translate-y-1;
+    box-shadow: 0 12px 40px -12px hsl(var(--emerald) / 0.2);
+  }
+
+  /* Shimmer for loading states */
+  .shimmer-gold {
+    background: linear-gradient(
+      110deg,
+      transparent 33%,
+      hsl(var(--gold) / 0.1) 50%,
+      transparent 67%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+}
