@@ -5,6 +5,7 @@ interface AudioControlsProps {
   progress: number;
   currentAyah: number | null;
   totalAyahs: number;
+  reciterName?: string;
   onTogglePlay: () => void;
   onStop: () => void;
 }
@@ -14,6 +15,7 @@ const AudioControls = ({
   progress,
   currentAyah,
   totalAyahs,
+  reciterName,
   onTogglePlay,
   onStop,
 }: AudioControlsProps) => {
@@ -45,7 +47,7 @@ const AudioControls = ({
         <p className="text-xs text-muted-foreground mt-1">
           {currentAyah !== null
             ? `Ayah ${currentAyah + 1} of ${totalAyahs}`
-            : `${totalAyahs} ayahs • Reciter: Mishary al-Afasy`}
+            : `${totalAyahs} ayahs${reciterName ? ` • ${reciterName}` : ""}`}
         </p>
       </div>
     </div>

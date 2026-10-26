@@ -57,8 +57,8 @@ export const RECITERS: Reciter[] = [
   { identifier: "ar.husary", name: "محمود خليل الحصري", englishName: "Mahmoud Khalil al-Husary" },
   { identifier: "ar.minshawi", name: "محمد صديق المنشاوي", englishName: "Mohamed Siddiq al-Minshawi" },
   { identifier: "ar.ahmedajamy", name: "أحمد العجمي", englishName: "Ahmed al-Ajamy" },
-  { identifier: "ar.maaboraees", name: "أبو بكر الشاطري", englishName: "Abu Bakr al-Shatri" },
-  { identifier: "ar.haborees", name: "محمد الحبوري", englishName: "Muhammad al-Haborees" },
+  { identifier: "ar.shaatree", name: "أبو بكر الشاطري", englishName: "Abu Bakr al-Shatri" },
+  { identifier: "ar.mahermuaiqly", name: "ماهر المعيقلي", englishName: "Maher al-Muaiqly" },
 ];
 
 export const TAFSIR_EDITIONS = [

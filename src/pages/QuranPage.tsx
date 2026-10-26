@@ -15,7 +15,7 @@ import QuranSearchView from "@/components/QuranSearchView";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { useAyahBookmarks } from "@/hooks/useAyahBookmarks";
 import { useReadingProgress } from "@/hooks/useReadingProgress";
-import { SurahData, TranslationAyah, fetchSurah, fetchTranslation } from "@/lib/quranApi";
+import { RECITERS, SurahData, TranslationAyah, fetchSurah, fetchTranslation } from "@/lib/quranApi";
 import { HADITH_COLLECTIONS, HadithCollectionInfo } from "@/lib/hadithApi";
 import HadithCollectionView from "@/components/HadithCollectionView";
 
@@ -112,16 +112,25 @@ const QuranPage = () => {
 
   useEffect(() => {
     if (tab !== "quran") return;
+    let cancelled = false;
     setLoading(true);
     stop();
     Promise.all([fetchSurah(selectedSurah, reciter), fetchTranslation(selectedSurah, tafsirEdition)])
       .then(([surah, trans]) => {
+        if (cancelled) return;
         setSurahData(surah);
         setTranslations(trans);
       })
-      .catch(console.error)
-      .finally(() => setLoading(false));
-  }, [selectedSurah, tab, reciter, tafsirEdition]);
+      .catch((error) => {
+        if (!cancelled) console.error(error);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedSurah, tab, reciter, tafsirEdition, stop]);
 
   const handleSurahFromList = (num: number) => {
     setSelectedSurah(num);
@@ -326,7 +335,7 @@ const QuranPage = () => {
               </div>
 
               {surahData && !loading && (
-                <AudioControls isPlaying={isPlaying} progress={progress} currentAyah={currentAyah} totalAyahs={surahData.ayahs.length} onTogglePlay={togglePlay} onStop={stop} />
+                <AudioControls isPlaying={isPlaying} progress={progress} currentAyah={currentAyah} totalAyahs={surahData.ayahs.length} reciterName={RECITERS.find((r) => r.identifier === reciter)?.englishName} onTogglePlay={togglePlay} onStop={stop} />
               )}
               {surahData && !loading && selectedSurah !== 1 && selectedSurah !== 9 && (
                 <div className="text-center py-4">

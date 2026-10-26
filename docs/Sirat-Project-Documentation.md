@@ -2,7 +2,6 @@
 
 > **Sirat** (Path of Knowledge) — a bilingual (English/Arabic) Islamic web application built as a single-page React app. It combines Quran reading tools, learning resources, daily worship utilities, and community features.
 >
-> **Live preview:** https://id-preview--450589f4-9b72-402b-a7e1-85a855990260.lovable.app
 > **Build status:** ✅ Passing (last build: OK)
 > **Publish status:** Not yet published
 
@@ -138,7 +137,7 @@ src/
 | Reading progress, bookmarks, tasbih history, adhkar tracking, challenge streaks, forum posts, saved books, theme, language | **localStorage** | Device-local only — not synced between devices or users |
 | Forum posts, challenges, badges | Hardcoded demo data + localStorage | No real backend; data resets if storage is cleared |
 
-> ⚠️ **There is no backend.** Everything user-generated lives in the browser. If accounts, cross-device sync, or a real community forum is desired, a backend (e.g., Lovable Cloud) would need to be added — this is the biggest architectural decision for the next phase.
+> ⚠️ **There is no backend.** Everything user-generated lives in the browser. If accounts, cross-device sync, or a real community forum is desired, a backend would need to be added — this is the biggest architectural decision for the next phase.
 
 ---
 
@@ -154,11 +153,11 @@ src/
 ## 7. Roadmap / Suggested Next Steps
 
 1. **Wire i18n into Forum, Daily Challenges, and History Map pages** — keys already exist; replace hardcoded strings with `t()` and add nav labels.
-2. **Add a backend (Lovable Cloud)** for real forum posts, user accounts, challenge progress sync, and bookmarks.
+2. **Add a backend** for real forum posts, user accounts, challenge progress sync, and bookmarks.
 3. **Add Arabic tafsir/translation editions** in the Quran reader.
 4. **Real test coverage** for critical flows (Quran reader, search, zakat calculation).
 5. **Tighten TypeScript strictness** gradually.
-6. **Publish** the app (currently only a preview URL exists).
+6. **Publish** the app.
 
 ---
 

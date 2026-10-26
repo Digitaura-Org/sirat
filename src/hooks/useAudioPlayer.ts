@@ -6,6 +6,7 @@ export function useAudioPlayer(ayahs: Ayah[]) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const loadedSrcRef = useRef<string | null>(null);
   const intervalRef = useRef<number | null>(null);
 
   const clearInterval_ = () => {
@@ -13,6 +14,16 @@ export function useAudioPlayer(ayahs: Ayah[]) {
       clearInterval(intervalRef.current);
       intervalRef.current = null;
     }
+  };
+
+  const releaseAudio = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.onended = null;
+    audio.onerror = null;
+    audio.pause();
+    audioRef.current = null;
+    loadedSrcRef.current = null;
   };
 
   const updateProgress = useCallback(() => {
@@ -26,20 +37,21 @@ export function useAudioPlayer(ayahs: Ayah[]) {
       const ayah = ayahs[ayahIndex];
       if (!ayah?.audio) return;
 
-      if (audioRef.current) {
-        audioRef.current.pause();
-        clearInterval_();
-      }
+      releaseAudio();
+      clearInterval_();
 
       const audio = new Audio(ayah.audio);
       audioRef.current = audio;
+      loadedSrcRef.current = ayah.audio;
       setCurrentAyah(ayahIndex);
       setIsPlaying(true);
       setProgress(0);
 
       intervalRef.current = window.setInterval(updateProgress, 100);
 
-      audio.play();
+      audio.play().catch(() => {
+        // Playback was interrupted, usually because the reciter changed.
+      });
 
       audio.onended = () => {
         clearInterval_();
@@ -63,8 +75,10 @@ export function useAudioPlayer(ayahs: Ayah[]) {
   );
 
   const togglePlay = useCallback(() => {
-    if (!audioRef.current) {
-      if (ayahs.length > 0) playAyah(0);
+    const index = currentAyah ?? 0;
+    const wanted = ayahs[index]?.audio;
+    if (!audioRef.current || !wanted || loadedSrcRef.current !== wanted) {
+      if (wanted) playAyah(index);
       return;
     }
     if (isPlaying) {
@@ -76,13 +90,10 @@ export function useAudioPlayer(ayahs: Ayah[]) {
       intervalRef.current = window.setInterval(updateProgress, 100);
       setIsPlaying(true);
     }
-  }, [isPlaying, ayahs, playAyah, updateProgress]);
+  }, [isPlaying, currentAyah, ayahs, playAyah, updateProgress]);
 
   const stop = useCallback(() => {
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-    }
+    releaseAudio();
     clearInterval_();
     setIsPlaying(false);
     setCurrentAyah(null);
@@ -91,7 +102,7 @@ export function useAudioPlayer(ayahs: Ayah[]) {
 
   useEffect(() => {
     return () => {
-      if (audioRef.current) audioRef.current.pause();
+      releaseAudio();
       clearInterval_();
     };
   }, []);
