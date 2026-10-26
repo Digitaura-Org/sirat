@@ -72,10 +72,10 @@ const AyahCard = ({ ayah, translation, index, isActive, isBookmarked, surahName,
           {onToggleBookmark && (
             <button
               onClick={onToggleBookmark}
-              className={`p-2 rounded-lg transition-all ${
+              className={`p-2 rounded-lg hover:text-primary hover:bg-primary/10 transition-all ${
                 isBookmarked
                   ? "text-primary bg-primary/10"
-                  : "bg-muted text-muted-foreground hover:text-primary hover:bg-primary/10 opacity-0 group-hover:opacity-100"
+                  : "hover:text-primary hover:bg-primary/10"
               }`}
               title={isBookmarked ? "Remove bookmark" : "Bookmark this ayah"}
             >
@@ -84,14 +84,14 @@ const AyahCard = ({ ayah, translation, index, isActive, isBookmarked, surahName,
           )}
           <button
             onClick={() => setShareOpen(true)}
-            className="p-2 rounded-lg bg-muted text-muted-foreground hover:text-primary hover:bg-primary/10 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all"
+            className="p-2 rounded-lg hover:text-primary hover:bg-primary/10 transition-all"
             title="Share on social media"
           >
             <Share2 className="w-4 h-4" />
           </button>
           <button
             onClick={handleCopy}
-            className="p-2 rounded-lg bg-muted text-muted-foreground hover:text-primary hover:bg-primary/10 opacity-0 group-hover:opacity-100 transition-all"
+            className="p-2 rounded-lg hover:text-primary hover:bg-primary/10 transition-all"
             title="Copy this ayah"
           >
             {copied ? <Check className="w-4 h-4 text-primary" /> : <Copy className="w-4 h-4" />}
@@ -99,10 +99,8 @@ const AyahCard = ({ ayah, translation, index, isActive, isBookmarked, surahName,
           {chapterNumber && (
             <button
               onClick={() => setShowWbw(!showWbw)}
-              className={`p-2 rounded-lg transition-all ${
-                showWbw
-                  ? "text-primary bg-primary/10"
-                  : "bg-muted text-muted-foreground hover:text-primary hover:bg-primary/10 opacity-0 group-hover:opacity-100"
+              className={`p-2 rounded-lg hover:text-primary hover:bg-primary/10 transition-all ${
+                showWbw ? "text-primary bg-primary/10" : ""
               }`}
               title="Word by word"
             >
@@ -111,7 +109,7 @@ const AyahCard = ({ ayah, translation, index, isActive, isBookmarked, surahName,
           )}
           <button
             onClick={onPlay}
-            className="p-2 rounded-lg bg-muted text-muted-foreground hover:text-primary hover:bg-primary/10 opacity-0 group-hover:opacity-100 transition-all"
+            className="p-2 rounded-lg hover:text-primary hover:bg-primary/10 transition-all"
             title="Play this ayah"
           >
             <Play className="w-4 h-4" />

@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { BookOpen, RefreshCw } from "lucide-react";
+import { BookOpen, RefreshCw, Share2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import ShareAyahDialog from "./ShareAyahDialog";
 
 interface Verse {
   arabic: string;
@@ -15,15 +16,26 @@ interface Verse {
 const VerseOfTheDay = () => {
   const [verse, setVerse] = useState<Verse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [shareOpen, setShareOpen] = useState(false);
+  const ayahRef = useRef<number | null>(null);
   const { t } = useTranslation();
 
-  const fetchVerse = async () => {
+  const fetchVerse = async (another = false) => {
     setLoading(true);
     try {
-      const now = new Date();
-      const start = new Date(now.getFullYear(), 0, 0);
-      const dayOfYear = Math.floor((now.getTime() - start.getTime()) / 86400000);
-      const ayahNumber = (dayOfYear % 6236) + 1;
+      let ayahNumber: number;
+      if (!another || ayahRef.current == null) {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 0);
+        const dayOfYear = Math.floor((now.getTime() - start.getTime()) / 86400000);
+        ayahNumber = (dayOfYear % 6236) + 1;
+      } else {
+        ayahNumber = ayahRef.current;
+        while (ayahNumber === ayahRef.current) {
+          ayahNumber = Math.floor(Math.random() * 6236) + 1;
+        }
+      }
+      ayahRef.current = ayahNumber;
 
       const [arRes, enRes] = await Promise.all([
         fetch(`https://api.alquran.cloud/v1/ayah/${ayahNumber}/ar.alafasy`),
@@ -72,13 +84,23 @@ const VerseOfTheDay = () => {
             <BookOpen className="w-5 h-5" />
             <h3 className="font-display text-lg font-bold">{t("verseOfDay.title")}</h3>
           </div>
-          <button
-            onClick={fetchVerse}
-            className="p-1.5 rounded-md hover:bg-accent-foreground/10 transition-colors"
-            aria-label={t("verseOfDay.refresh")}
-          >
-            <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
-          </button>
+          <div className="flex items-center gap-1">
+            <button
+              onClick={() => setShareOpen(true)}
+              disabled={!verse}
+              className="p-1.5 rounded-md hover:bg-accent-foreground/10 transition-colors disabled:opacity-40"
+              title="Share on social media"
+            >
+              <Share2 className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => fetchVerse(true)}
+              className="p-1.5 rounded-md hover:bg-accent-foreground/10 transition-colors"
+              aria-label={t("verseOfDay.refresh")}
+            >
+              <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
+            </button>
+          </div>
         </div>
         <p className="text-xs opacity-80">{t("verseOfDay.arabic")}</p>
       </div>
@@ -106,6 +128,20 @@ const VerseOfTheDay = () => {
           </>
         ) : null}
       </div>
+      <ShareAyahDialog
+        open={shareOpen}
+        onOpenChange={setShareOpen}
+        options={
+          shareOpen && verse
+            ? {
+                arabic: verse.arabic,
+                translation: verse.translation,
+                surahName: verse.surahEnglish,
+                ayahNumber: verse.ayahNumber,
+              }
+            : null
+        }
+      />
     </motion.div>
   );
 };
