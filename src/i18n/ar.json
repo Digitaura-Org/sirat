@@ -249,7 +249,9 @@
   "prayerTimes": {
     "title": "مواقيت الصلاة",
     "refresh": "تحديث مواقيت الصلاة",
-    "nextPrayer": "الصلاة التالية"
+    "nextPrayer": "الصلاة التالية",
+    "locating": "جارٍ تحديد موقعك",
+    "locationUnavailable": "تعذر تحديد الموقع"
   },
   "verseOfDay": {
     "title": "آية اليوم",

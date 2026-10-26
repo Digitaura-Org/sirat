@@ -249,7 +249,9 @@
   "prayerTimes": {
     "title": "Prayer Times",
     "refresh": "Refresh prayer times",
-    "nextPrayer": "Next prayer"
+    "nextPrayer": "Next prayer",
+    "locating": "Finding your location",
+    "locationUnavailable": "Location unavailable"
   },
   "verseOfDay": {
     "title": "Verse of the Day",

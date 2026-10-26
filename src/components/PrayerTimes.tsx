@@ -23,11 +23,61 @@ const PRAYER_NAMES: { key: string; name: string; arabic: string }[] = [
   { key: "Isha", name: "Isha", arabic: "العشاء" },
 ];
 
+// Aladhan method ids. ISNA (2) is only accurate in North America.
+const METHOD_BY_COUNTRY: Record<string, number> = {
+  SA: 4, AE: 16, QA: 10, KW: 9, BH: 8, OM: 8,
+  EG: 5, TR: 13, US: 2, CA: 2, PK: 1, BD: 1, IN: 1, AF: 1,
+  SG: 11, FR: 12, RU: 14, IR: 7, MY: 17, ID: 20,
+  TN: 18, DZ: 19, MA: 21, JO: 23, PT: 22,
+};
+const HANAFI_COUNTRIES = new Set(["PK", "IN", "BD", "AF"]);
+
+interface Place {
+  city: string;
+  country: string;
+  countryCode: string;
+}
+
+async function reverseGeocode(lat: number, lon: number, language: string): Promise<Place | null> {
+  try {
+    const res = await fetch(
+      `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=${language}`
+    );
+    if (!res.ok) return null;
+    const data = await res.json();
+    const city = data.city || data.locality || data.principalSubdivision || "";
+    if (!city && !data.countryName) return null;
+    return { city, country: data.countryName || "", countryCode: data.countryCode || "" };
+  } catch {
+    return null;
+  }
+}
+
+async function locateByIp(): Promise<{ lat: number; lon: number; place: Place } | null> {
+  try {
+    const res = await fetch("https://ipwho.is/");
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!data.success || typeof data.latitude !== "number" || typeof data.longitude !== "number") return null;
+    return {
+      lat: data.latitude,
+      lon: data.longitude,
+      place: {
+        city: data.city || "",
+        country: data.country || "",
+        countryCode: data.country_code || "",
+      },
+    };
+  } catch {
+    return null;
+  }
+}
+
 const PrayerTimes = () => {
   const [prayers, setPrayers] = useState<PrayerTime[]>([]);
   const [hijriDate, setHijriDate] = useState("");
-  const [city, setCity] = useState("Mecca");
-  const [country, setCountry] = useState("SA");
+  const [city, setCity] = useState("");
+  const [country, setCountry] = useState("");
   const [loading, setLoading] = useState(true);
   const [nextPrayer, setNextPrayer] = useState("");
   const [countdown, setCountdown] = useState("");
@@ -35,25 +85,33 @@ const PrayerTimes = () => {
     return localStorage.getItem("sirat-adhan-notify") === "true";
   });
   const notifiedRef = useRef<Set<string>>(new Set());
-  const { t } = useTranslation();
+  const coordsRef = useRef<{ lat: number; lon: number } | null>(null);
+  const methodRef = useRef(3);
+  const schoolRef = useRef(0);
+  const { t, i18n } = useTranslation();
 
-  const fetchPrayerTimes = async (lat?: number, lon?: number) => {
+  const applyPlace = (place: Place | null, lat: number, lon: number) => {
+    const code = (place?.countryCode || "").toUpperCase();
+    methodRef.current = METHOD_BY_COUNTRY[code] ?? 3;
+    schoolRef.current = HANAFI_COUNTRIES.has(code) ? 1 : 0;
+    setCity(place?.city || `${lat.toFixed(2)}°, ${lon.toFixed(2)}°`);
+    setCountry(place?.country || "");
+  };
+
+  const fetchPrayerTimes = async (lat: number, lon: number) => {
     setLoading(true);
     try {
-      let url: string;
       const today = new Date();
       const dd = String(today.getDate()).padStart(2, "0");
       const mm = String(today.getMonth() + 1).padStart(2, "0");
       const yyyy = today.getFullYear();
-
-      if (lat !== undefined && lon !== undefined) {
-        url = `https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${lat}&longitude=${lon}&method=2`;
-      } else {
-        url = `https://api.aladhan.com/v1/timingsByCity/${dd}-${mm}-${yyyy}?city=${city}&country=${country}&method=2`;
-      }
+      const url = `https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${lat}&longitude=${lon}&method=${methodRef.current}&school=${schoolRef.current}`;
 
       const res = await fetch(url);
       const json = await res.json();
+      if (!res.ok || json.code !== 200 || !json.data?.timings) {
+        throw new Error(json.data || "Prayer times request failed");
+      }
       const data: PrayerData = json.data;
 
       const mapped = PRAYER_NAMES.map((p) => ({
@@ -66,10 +124,57 @@ const PrayerTimes = () => {
       setHijriDate(`${data.date.hijri.date} ${data.date.hijri.month.en} ${data.date.hijri.year} AH`);
       findNextPrayer(mapped);
     } catch {
-      setPrayers(PRAYER_NAMES.map((p) => ({ name: p.name, arabic: p.arabic, time: "--:--" })));
+      setPrayers((prev) =>
+        prev.length ? prev : PRAYER_NAMES.map((p) => ({ name: p.name, arabic: p.arabic, time: "--:--" }))
+      );
     } finally {
       setLoading(false);
     }
+  };
+
+  const loadForCoords = async (lat: number, lon: number, knownPlace?: Place | null) => {
+    coordsRef.current = { lat, lon };
+    const language = i18n.language?.startsWith("ar") ? "ar" : "en";
+    const place = knownPlace !== undefined ? knownPlace : await reverseGeocode(lat, lon, language);
+    applyPlace(place, lat, lon);
+    await fetchPrayerTimes(lat, lon);
+  };
+
+  const locate = () => {
+    setLoading(true);
+    const useIp = async () => {
+      const ip = await locateByIp();
+      if (ip) {
+        await loadForCoords(ip.lat, ip.lon, ip.place);
+        return;
+      }
+      setCity("");
+      setLoading(false);
+    };
+
+    if (!navigator.geolocation) {
+      useIp();
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        loadForCoords(pos.coords.latitude, pos.coords.longitude);
+      },
+      () => {
+        useIp();
+      },
+      { enableHighAccuracy: true, timeout: 12000, maximumAge: 60_000 }
+    );
+  };
+
+  const refresh = () => {
+    const coords = coordsRef.current;
+    if (coords) {
+      fetchPrayerTimes(coords.lat, coords.lon);
+      return;
+    }
+    locate();
   };
 
   const findNextPrayer = (prayerList: PrayerTime[]) => {
@@ -170,18 +275,9 @@ const PrayerTimes = () => {
   };
 
   useEffect(() => {
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          setCity("Your Location");
-          setCountry("");
-          fetchPrayerTimes(pos.coords.latitude, pos.coords.longitude);
-        },
-        () => fetchPrayerTimes()
-      );
-    } else {
-      fetchPrayerTimes();
-    }
+    locate();
+    // Location is resolved once on mount. Refresh reuses those coordinates.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -207,7 +303,7 @@ const PrayerTimes = () => {
               {notificationsEnabled ? <Bell className="w-4 h-4" /> : <BellOff className="w-4 h-4 opacity-60" />}
             </button>
             <button
-              onClick={() => fetchPrayerTimes()}
+              onClick={refresh}
               className="p-1.5 rounded-md hover:bg-primary-foreground/10 transition-colors"
               aria-label={t("prayerTimes.refresh")}
             >
@@ -217,7 +313,7 @@ const PrayerTimes = () => {
         </div>
         <div className="flex items-center gap-1.5 text-sm opacity-80">
           <MapPin className="w-3.5 h-3.5" />
-          <span>{city}{country ? `, ${country}` : ""}</span>
+          <span>{city ? `${city}${country ? `, ${country}` : ""}` : loading ? t("prayerTimes.locating") : t("prayerTimes.locationUnavailable")}</span>
         </div>
         {hijriDate && (
           <p className="text-xs mt-1.5 opacity-70 font-arabic">{hijriDate}</p>
