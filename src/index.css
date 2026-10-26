@@ -111,6 +111,21 @@
 
   html {
     touch-action: pan-x pan-y;
+    overflow-x: clip;
+  }
+
+  /* Sonner’s mobile toaster is width:100% and also offset from both sides,
+     so the page scrolls a few pixels. That extra strip flips with direction. */
+  @media (max-width: 600px) {
+    html [data-sonner-toaster][data-sonner-toaster] {
+      left: var(--mobile-offset-left);
+      right: var(--mobile-offset-right);
+      width: auto;
+    }
+
+    html [data-sonner-toaster][data-sonner-toaster] [data-sonner-toast] {
+      width: auto;
+    }
   }
 
   body {
