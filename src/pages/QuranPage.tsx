@@ -1,6 +1,17 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { BookMarked, BookOpen, Loader2, List, Bookmark, Trash2, Layers, PlayCircle, Search } from "lucide-react";
+import {
+  BookMarked,
+  BookOpen,
+  Loader2,
+  List,
+  Bookmark,
+  Trash2,
+  Layers,
+  PlayCircle,
+  Search,
+  Settings2,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Layout from "@/components/Layout";
 import IslamicHeader from "@/components/IslamicHeader";
@@ -15,22 +26,65 @@ import QuranSearchView from "@/components/QuranSearchView";
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { useAyahBookmarks } from "@/hooks/useAyahBookmarks";
 import { useReadingProgress } from "@/hooks/useReadingProgress";
-import { RECITERS, SurahData, TranslationAyah, fetchSurah, fetchTranslation } from "@/lib/quranApi";
-import { HADITH_COLLECTIONS, HadithCollectionInfo } from "@/lib/hadithApi";
+import {
+  RECITERS,
+  SurahData,
+  TranslationAyah,
+  defaultEditionForLanguage,
+  fetchSurah,
+  fetchTranslation,
+  getReciterLabel,
+} from "@/lib/quranApi";
+import {
+  HADITH_COLLECTIONS,
+  HadithCollectionInfo,
+  getHadithCollectionCompiler,
+  getHadithCollectionDescription,
+  getHadithCollectionTitle,
+} from "@/lib/hadithApi";
 import HadithCollectionView from "@/components/HadithCollectionView";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
+
+type PrimaryMode = "quran" | "hadith";
+type QuranTab = "browse" | "read" | "search" | "saved";
+type BrowseMode = "surah" | "juz";
 
 interface AyahListProps {
   surahData: SurahData;
   translations: TranslationAyah[];
   selectedSurah: number;
-  currentAyah: number;
+  currentAyah: number | null;
   isBookmarked: (surah: number, ayah: number) => boolean;
   playAyah: (i: number) => void;
-  toggleBookmark: (b: any) => void;
-  saveProgress: (data: { surahNumber: number; surahName: string; surahEnglishName: string; ayahNumber: number }) => void;
+  toggleBookmark: (b: {
+    surahNumber: number;
+    surahName: string;
+    surahEnglishName: string;
+    ayahNumberInSurah: number;
+    ayahText: string;
+    translationText?: string;
+  }) => void;
+  saveProgress: (data: {
+    surahNumber: number;
+    surahName: string;
+    surahEnglishName: string;
+    ayahNumber: number;
+  }) => void;
+  isArabic: boolean;
 }
 
-const AyahList = ({ surahData, translations, selectedSurah, currentAyah, isBookmarked, playAyah, toggleBookmark, saveProgress }: AyahListProps) => {
+const AyahList = ({
+  surahData,
+  translations,
+  selectedSurah,
+  currentAyah,
+  isBookmarked,
+  playAyah,
+  toggleBookmark,
+  saveProgress,
+  isArabic,
+}: AyahListProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -40,7 +94,7 @@ const AyahList = ({ surahData, translations, selectedSurah, currentAyah, isBookm
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
-          .filter(e => e.isIntersecting)
+          .filter((e) => e.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         if (visible.length > 0) {
           const ayahNum = Number(visible[0].target.getAttribute("data-ayah"));
@@ -58,7 +112,7 @@ const AyahList = ({ surahData, translations, selectedSurah, currentAyah, isBookm
     );
 
     const cards = container.querySelectorAll("[data-ayah]");
-    cards.forEach(c => observer.observe(c));
+    cards.forEach((c) => observer.observe(c));
     return () => observer.disconnect();
   }, [surahData, selectedSurah, saveProgress]);
 
@@ -72,7 +126,7 @@ const AyahList = ({ surahData, translations, selectedSurah, currentAyah, isBookm
             index={i}
             isActive={currentAyah === i}
             isBookmarked={isBookmarked(selectedSurah, ayah.numberInSurah)}
-            surahName={surahData.englishName}
+            surahName={isArabic ? surahData.name : surahData.englishName}
             chapterNumber={selectedSurah}
             onPlay={() => playAyah(i)}
             onToggleBookmark={() =>
@@ -92,26 +146,59 @@ const AyahList = ({ surahData, translations, selectedSurah, currentAyah, isBookm
   );
 };
 
+function initialQuranTab(): QuranTab {
+  try {
+    const raw = localStorage.getItem("sirat-reading-progress");
+    return raw ? "read" : "browse";
+  } catch {
+    return "browse";
+  }
+}
+
+function initialSurah(): number {
+  try {
+    const raw = localStorage.getItem("sirat-reading-progress");
+    if (!raw) return 1;
+    const parsed = JSON.parse(raw);
+    return typeof parsed?.surahNumber === "number" ? parsed.surahNumber : 1;
+  } catch {
+    return 1;
+  }
+}
+
 const QuranPage = () => {
-  const [tab, setTab] = useState<"quran" | "hadith" | "surahList" | "juzList" | "saved" | "search">("quran");
-  const [selectedSurah, setSelectedSurah] = useState(1);
+  const [primary, setPrimary] = useState<PrimaryMode>("quran");
+  const [quranTab, setQuranTab] = useState<QuranTab>(initialQuranTab);
+  const [browseMode, setBrowseMode] = useState<BrowseMode>("surah");
+  const [selectedSurah, setSelectedSurah] = useState(initialSurah);
   const [surahData, setSurahData] = useState<SurahData | null>(null);
   const [translations, setTranslations] = useState<TranslationAyah[]>([]);
   const [loading, setLoading] = useState(false);
+  const { t, i18n } = useTranslation();
+  const isArabic = i18n.language?.startsWith("ar");
   const [reciter, setReciter] = useState("ar.alafasy");
-  const [tafsirEdition, setTafsirEdition] = useState("en.asad");
+  const [tafsirEdition, setTafsirEdition] = useState(() =>
+    defaultEditionForLanguage(
+      typeof localStorage !== "undefined" && localStorage.getItem("lang")?.startsWith("ar")
+        ? "ar"
+        : "en"
+    )
+  );
   const [selectedHadith, setSelectedHadith] = useState<HadithCollectionInfo | null>(null);
-  const { t } = useTranslation();
+
+  useEffect(() => {
+    setTafsirEdition(defaultEditionForLanguage(isArabic ? "ar" : "en"));
+  }, [isArabic]);
 
   const { currentAyah, isPlaying, progress, playAyah, togglePlay, stop } = useAudioPlayer(
     surahData?.ayahs ?? []
   );
 
   const { bookmarks, isBookmarked, toggleBookmark, clearAll } = useAyahBookmarks();
-  const { progress: readingProgress, saveProgress, clearProgress } = useReadingProgress();
+  const { progress: readingProgress, saveProgress } = useReadingProgress();
 
   useEffect(() => {
-    if (tab !== "quran") return;
+    if (primary !== "quran" || quranTab !== "read") return;
     let cancelled = false;
     setLoading(true);
     stop();
@@ -130,249 +217,350 @@ const QuranPage = () => {
     return () => {
       cancelled = true;
     };
-  }, [selectedSurah, tab, reciter, tafsirEdition, stop]);
+  }, [selectedSurah, primary, quranTab, reciter, tafsirEdition, stop]);
 
-  const handleSurahFromList = (num: number) => {
+  const openSurah = (num: number) => {
     setSelectedSurah(num);
-    setTab("quran");
+    setPrimary("quran");
+    setQuranTab("read");
   };
 
-  const goToBookmarkedAyah = (surahNumber: number) => {
-    setSelectedSurah(surahNumber);
-    setTab("quran");
-  };
+  const quranSecondary = [
+    { id: "browse" as const, label: t("quranPage.browseTab"), icon: List },
+    { id: "read" as const, label: t("quranPage.readTab"), icon: BookOpen },
+    { id: "search" as const, label: t("quranPage.searchTab"), icon: Search },
+    { id: "saved" as const, label: t("quranPage.savedTab"), icon: Bookmark },
+  ];
 
   return (
     <Layout>
-      <section className="py-8 md:py-16 islamic-pattern min-h-screen">
+      <section className="py-6 md:py-10 islamic-pattern min-h-screen">
         <div className="container mx-auto px-4">
           <IslamicHeader
+            compact
             title={t("quranPage.title")}
             subtitle={t("quranPage.subtitle")}
             arabicText="كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ مُبَارَكٌ"
-            className="mb-8"
+            className="mb-5"
           />
 
-          {/* Continue Reading Banner */}
-          {readingProgress && tab !== "quran" && (
-            <motion.button
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
+          {/* Primary: Quran | Hadith */}
+          <div className="mx-auto mb-4 flex max-w-md rounded-xl border border-border bg-muted/60 p-1">
+            <button
+              type="button"
+              onClick={() => setPrimary("quran")}
+              className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-semibold transition-all ${
+                primary === "quran"
+                  ? "bg-card text-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <BookOpen className="h-4 w-4" />
+              {t("quranPage.quranTab")}
+            </button>
+            <button
+              type="button"
               onClick={() => {
-                setSelectedSurah(readingProgress.surahNumber);
-                setTab("quran");
-              }}
-              className="w-full max-w-xl mx-auto mb-6 flex items-center gap-3 px-5 py-3 rounded-xl bg-primary/10 border border-primary/20 hover:border-primary/40 hover:bg-primary/15 transition-all text-left group"
-            >
-              <PlayCircle className="w-8 h-8 text-primary shrink-0" />
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
-                  {t("quranPage.continueReading")}
-                </p>
-                <p className="text-xs text-muted-foreground truncate">
-                  {readingProgress.surahEnglishName} — {t("quranPage.ayahs")} {readingProgress.ayahNumber}
-                </p>
-              </div>
-              <span className="font-display text-lg text-accent shrink-0">{readingProgress.surahName}</span>
-            </motion.button>
-          )}
-
-          {/* Tabs */}
-          <div className="flex justify-center gap-2 mb-8 flex-wrap">
-            <button
-              onClick={() => setTab("surahList")}
-              className={`px-5 py-2.5 rounded-lg font-medium transition-all text-sm ${
-                tab === "surahList" ? "bg-primary text-primary-foreground shadow-md" : "bg-muted text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <List className="w-4 h-4 inline me-1.5" />{t("quranPage.surahListTab")}
-            </button>
-            <button
-              onClick={() => setTab("juzList")}
-              className={`px-5 py-2.5 rounded-lg font-medium transition-all text-sm ${
-                tab === "juzList" ? "bg-primary text-primary-foreground shadow-md" : "bg-muted text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <Layers className="w-4 h-4 inline me-1.5" />{t("quranPage.juzTab")}
-            </button>
-            <button
-              onClick={() => setTab("quran")}
-              className={`px-5 py-2.5 rounded-lg font-medium transition-all text-sm ${
-                tab === "quran" ? "bg-primary text-primary-foreground shadow-md" : "bg-muted text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <BookOpen className="w-4 h-4 inline me-1.5" />{t("quranPage.quranTab")}
-            </button>
-            <button
-              onClick={() => setTab("saved")}
-              className={`px-5 py-2.5 rounded-lg font-medium transition-all text-sm relative ${
-                tab === "saved" ? "bg-primary text-primary-foreground shadow-md" : "bg-muted text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <Bookmark className="w-4 h-4 inline me-1.5" />{t("quranPage.savedTab")}
-              {bookmarks.length > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-accent text-accent-foreground text-[10px] font-bold flex items-center justify-center">
-                  {bookmarks.length}
-                </span>
-              )}
-            </button>
-            <button
-              onClick={() => {
-                setTab("hadith");
+                setPrimary("hadith");
                 setSelectedHadith(null);
               }}
-              className={`px-5 py-2.5 rounded-lg font-medium transition-all text-sm ${
-                tab === "hadith" ? "bg-primary text-primary-foreground shadow-md" : "bg-muted text-muted-foreground hover:text-foreground"
+              className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-semibold transition-all ${
+                primary === "hadith"
+                  ? "bg-card text-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              <BookMarked className="w-4 h-4 inline me-1.5" />{t("quranPage.hadithTab")}
-            </button>
-            <button
-              onClick={() => setTab("search")}
-              className={`px-5 py-2.5 rounded-lg font-medium transition-all text-sm ${
-                tab === "search" ? "bg-primary text-primary-foreground shadow-md" : "bg-muted text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <Search className="w-4 h-4 inline me-1.5" />{t("quranPage.searchTab")}
+              <BookMarked className="h-4 w-4" />
+              {t("quranPage.hadithTab")}
             </button>
           </div>
 
-          {/* Surah List Tab */}
-          {tab === "surahList" && <SurahListView onSelect={handleSurahFromList} />}
-
-          {/* Juz List Tab */}
-          {tab === "juzList" && <JuzListView onSelectSurah={handleSurahFromList} />}
-
-          {/* Search Tab */}
-          {tab === "search" && <QuranSearchView onSelectSurah={handleSurahFromList} />}
-
-          {/* Saved Ayahs Tab */}
-          {tab === "saved" && (
-            <div className="max-w-3xl mx-auto space-y-4">
-              {bookmarks.length === 0 ? (
-                <div className="text-center py-20">
-                  <Bookmark className="w-12 h-12 text-muted-foreground/40 mx-auto mb-4" />
-                  <p className="text-muted-foreground font-medium">{t("quranPage.noSavedAyahs")}</p>
-                  <p className="text-sm text-muted-foreground/70 mt-1">{t("quranPage.noSavedAyahsHint")}</p>
-                </div>
-              ) : (
-                <>
-                  <div className="flex items-center justify-between">
-                    <p className="text-sm text-muted-foreground">
-                      {bookmarks.length} {t("quranPage.savedAyahs")}
+          {primary === "quran" && (
+            <>
+              {/* Continue reading — always when progress exists */}
+              {readingProgress && (
+                <motion.button
+                  type="button"
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  onClick={() => openSurah(readingProgress.surahNumber)}
+                  className="mb-4 flex w-full max-w-3xl mx-auto items-center gap-3 rounded-xl border border-primary/20 bg-primary/10 px-4 py-2.5 text-start transition-all hover:border-primary/40 hover:bg-primary/15 group"
+                >
+                  <PlayCircle className="h-7 w-7 shrink-0 text-primary" />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
+                      {t("quranPage.continueReading")}
                     </p>
-                    <button
-                      onClick={clearAll}
-                      className="text-xs text-destructive hover:text-destructive/80 flex items-center gap-1 transition-colors"
-                    >
-                      <Trash2 className="w-3 h-3" /> {t("quranPage.clearAll")}
-                    </button>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {isArabic ? readingProgress.surahName : readingProgress.surahEnglishName}
+                      {" — "}
+                      {t("quranPage.ayahs")} {readingProgress.ayahNumber}
+                    </p>
                   </div>
-                  <div className="space-y-3">
-                    {[...bookmarks].reverse().map((bm, i) => (
-                      <motion.div
-                        key={`${bm.surahNumber}-${bm.ayahNumberInSurah}`}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: i * 0.05 }}
-                        className="rounded-xl border border-border bg-card p-5 hover:border-primary/20 transition-all cursor-pointer group"
-                        onClick={() => goToBookmarkedAyah(bm.surahNumber)}
-                      >
-                        <div className="flex items-center justify-between mb-3">
-                          <div className="flex items-center gap-2">
-                            <span className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">
-                              {bm.ayahNumberInSurah}
-                            </span>
-                            <div>
-                              <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
-                                {bm.surahEnglishName}
-                              </p>
-                              <p className="text-xs text-muted-foreground">{bm.surahName}</p>
-                            </div>
-                          </div>
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              toggleBookmark({
-                                surahNumber: bm.surahNumber,
-                                surahName: bm.surahName,
-                                surahEnglishName: bm.surahEnglishName,
-                                ayahNumberInSurah: bm.ayahNumberInSurah,
-                                ayahText: bm.ayahText,
-                                translationText: bm.translationText,
-                              });
-                            }}
-                            className="p-2 rounded-lg text-primary bg-primary/10 hover:bg-primary/20 transition-all"
-                            title="Remove bookmark"
-                          >
-                            <Bookmark className="w-4 h-4 fill-current" />
-                          </button>
-                        </div>
-                        <p className="font-display text-xl leading-loose text-foreground text-right mb-3" dir="rtl" lang="ar">
-                          {bm.ayahText}
-                        </p>
-                        {bm.translationText && (
-                          <p className="text-sm text-muted-foreground leading-relaxed border-t border-border pt-3">
-                            {bm.translationText}
-                          </p>
-                        )}
-                      </motion.div>
-                    ))}
-                  </div>
-                </>
+                </motion.button>
               )}
-            </div>
-          )}
 
-          {/* Quran Reader Tab */}
-          {tab === "quran" && (
-            <div className="max-w-3xl mx-auto space-y-4">
-              <SurahSelector selectedSurah={selectedSurah} onSelect={setSelectedSurah} />
-
-              <div className="grid sm:grid-cols-2 gap-3">
-                <ReciterSelector selected={reciter} onSelect={setReciter} />
-                <TafsirSelector selected={tafsirEdition} onSelect={setTafsirEdition} />
+              {/* Secondary Quran tabs */}
+              <div className="mb-6 flex justify-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <div className="inline-flex gap-1.5 rounded-xl border border-border bg-card p-1">
+                  {quranSecondary.map((tab) => {
+                    const Icon = tab.icon;
+                    const active = quranTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setQuranTab(tab.id)}
+                        className={`relative inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-all ${
+                          active
+                            ? "bg-primary text-primary-foreground shadow-sm"
+                            : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                        }`}
+                      >
+                        <Icon className="h-4 w-4" />
+                        <span>{tab.label}</span>
+                        {tab.id === "saved" && bookmarks.length > 0 && (
+                          <span
+                            className={`ms-0.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[10px] font-bold ${
+                              active
+                                ? "bg-primary-foreground/20 text-primary-foreground"
+                                : "bg-accent text-accent-foreground"
+                            }`}
+                          >
+                            {bookmarks.length}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
-              {surahData && !loading && (
-                <AudioControls isPlaying={isPlaying} progress={progress} currentAyah={currentAyah} totalAyahs={surahData.ayahs.length} reciterName={RECITERS.find((r) => r.identifier === reciter)?.englishName} onTogglePlay={togglePlay} onStop={stop} />
-              )}
-              {surahData && !loading && selectedSurah !== 1 && selectedSurah !== 9 && (
-                <div className="text-center py-4">
-                  <p className="font-arabic text-3xl text-accent" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p>
-                  <div className="gold-line max-w-48 mx-auto mt-3" />
+              {/* Browse */}
+              {quranTab === "browse" && (
+                <div className="space-y-4">
+                  <div className="mx-auto flex max-w-xs rounded-lg border border-border bg-muted/50 p-1">
+                    <button
+                      type="button"
+                      onClick={() => setBrowseMode("surah")}
+                      className={`flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-all ${
+                        browseMode === "surah"
+                          ? "bg-card text-foreground shadow-sm"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      <List className="h-3.5 w-3.5" />
+                      {t("quranPage.surahListTab")}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setBrowseMode("juz")}
+                      className={`flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-all ${
+                        browseMode === "juz"
+                          ? "bg-card text-foreground shadow-sm"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      <Layers className="h-3.5 w-3.5" />
+                      {t("quranPage.juzTab")}
+                    </button>
+                  </div>
+                  {browseMode === "surah" ? (
+                    <SurahListView onSelect={openSurah} />
+                  ) : (
+                    <JuzListView onSelectSurah={openSurah} />
+                  )}
                 </div>
               )}
-              {loading && (
-                <div className="flex flex-col items-center justify-center py-20 gap-3">
-                  <Loader2 className="w-8 h-8 text-primary animate-spin" />
-                  <p className="text-sm text-muted-foreground">{t("quranPage.loadingSurah")}</p>
+
+              {/* Search */}
+              {quranTab === "search" && <QuranSearchView onSelectSurah={openSurah} />}
+
+              {/* Saved */}
+              {quranTab === "saved" && (
+                <div className="mx-auto max-w-3xl space-y-4">
+                  {bookmarks.length === 0 ? (
+                    <div className="py-20 text-center">
+                      <Bookmark className="mx-auto mb-4 h-12 w-12 text-muted-foreground/40" />
+                      <p className="font-medium text-muted-foreground">{t("quranPage.noSavedAyahs")}</p>
+                      <p className="mt-1 text-sm text-muted-foreground/70">
+                        {t("quranPage.noSavedAyahsHint")}
+                      </p>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="flex items-center justify-between">
+                        <p className="text-sm text-muted-foreground">
+                          {bookmarks.length} {t("quranPage.savedAyahs")}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={clearAll}
+                          className="flex items-center gap-1 text-xs text-destructive transition-colors hover:text-destructive/80"
+                        >
+                          <Trash2 className="h-3 w-3" /> {t("quranPage.clearAll")}
+                        </button>
+                      </div>
+                      <div className="space-y-3">
+                        {[...bookmarks].reverse().map((bm, i) => (
+                          <motion.div
+                            key={`${bm.surahNumber}-${bm.ayahNumberInSurah}`}
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: i * 0.05 }}
+                            className="group cursor-pointer rounded-xl border border-border bg-card p-5 transition-all hover:border-primary/20"
+                            onClick={() => openSurah(bm.surahNumber)}
+                          >
+                            <div className="mb-3 flex items-center justify-between">
+                              <div className="flex items-center gap-2">
+                                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-xs font-bold text-primary">
+                                  {bm.ayahNumberInSurah}
+                                </span>
+                                <div>
+                                  {isArabic ? (
+                                    <p
+                                      className="text-sm font-semibold text-foreground transition-colors group-hover:text-primary font-arabic"
+                                      dir="rtl"
+                                      lang="ar"
+                                    >
+                                      {bm.surahName}
+                                    </p>
+                                  ) : (
+                                    <p className="text-sm font-semibold text-foreground transition-colors group-hover:text-primary">
+                                      {bm.surahEnglishName}
+                                    </p>
+                                  )}
+                                </div>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  toggleBookmark({
+                                    surahNumber: bm.surahNumber,
+                                    surahName: bm.surahName,
+                                    surahEnglishName: bm.surahEnglishName,
+                                    ayahNumberInSurah: bm.ayahNumberInSurah,
+                                    ayahText: bm.ayahText,
+                                    translationText: bm.translationText,
+                                  });
+                                }}
+                                className="rounded-lg bg-primary/10 p-2 text-primary transition-all hover:bg-primary/20"
+                                title="Remove bookmark"
+                              >
+                                <Bookmark className="h-4 w-4 fill-current" />
+                              </button>
+                            </div>
+                            <p
+                              className="font-display mb-3 text-right text-xl leading-loose text-foreground"
+                              dir="rtl"
+                              lang="ar"
+                            >
+                              {bm.ayahText}
+                            </p>
+                            {bm.translationText && (
+                              <p className="border-t border-border pt-3 text-sm leading-relaxed text-muted-foreground">
+                                {bm.translationText}
+                              </p>
+                            )}
+                          </motion.div>
+                        ))}
+                      </div>
+                    </>
+                  )}
                 </div>
               )}
-              {!loading && surahData && (
-                <AyahList
-                  surahData={surahData}
-                  translations={translations}
-                  selectedSurah={selectedSurah}
-                  currentAyah={currentAyah}
-                  isBookmarked={isBookmarked}
-                  playAyah={playAyah}
-                  toggleBookmark={toggleBookmark}
-                  saveProgress={saveProgress}
-                />
+
+              {/* Read */}
+              {quranTab === "read" && (
+                <div className="mx-auto max-w-3xl space-y-4">
+                  <div className="sticky top-16 z-30 -mx-1 space-y-2 rounded-2xl border border-border/80 bg-background/90 p-2 shadow-sm backdrop-blur-md">
+                    <div className="flex items-start gap-2">
+                      <div className="min-w-0 flex-1">
+                        <SurahSelector selectedSurah={selectedSurah} onSelect={setSelectedSurah} />
+                      </div>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="icon"
+                            className="mt-0.5 h-[3.25rem] w-11 shrink-0 rounded-lg"
+                            aria-label={t("quranPage.readerSettings")}
+                          >
+                            <Settings2 className="h-4 w-4" />
+                          </Button>
+                        </PopoverTrigger>
+                        <PopoverContent align="end" className="w-80 space-y-4 p-4">
+                          <p className="text-sm font-semibold text-foreground">
+                            {t("quranPage.readerSettings")}
+                          </p>
+                          <ReciterSelector selected={reciter} onSelect={setReciter} compact />
+                          <TafsirSelector selected={tafsirEdition} onSelect={setTafsirEdition} compact />
+                        </PopoverContent>
+                      </Popover>
+                    </div>
+
+                    {surahData && !loading && (
+                      <AudioControls
+                        compact
+                        isPlaying={isPlaying}
+                        progress={progress}
+                        currentAyah={currentAyah}
+                        totalAyahs={surahData.ayahs.length}
+                        reciterName={(() => {
+                          const r = RECITERS.find((x) => x.identifier === reciter);
+                          return r ? getReciterLabel(r, !!isArabic) : undefined;
+                        })()}
+                        onTogglePlay={togglePlay}
+                        onStop={stop}
+                      />
+                    )}
+                  </div>
+
+                  {surahData && !loading && selectedSurah !== 1 && selectedSurah !== 9 && (
+                    <div className="py-3 text-center">
+                      <p className="font-arabic text-3xl text-accent" dir="rtl" lang="ar">
+                        بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
+                      </p>
+                      <div className="gold-line mx-auto mt-3 max-w-48" />
+                    </div>
+                  )}
+
+                  {loading && (
+                    <div className="flex flex-col items-center justify-center gap-3 py-20">
+                      <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                      <p className="text-sm text-muted-foreground">{t("quranPage.loadingSurah")}</p>
+                    </div>
+                  )}
+
+                  {!loading && surahData && (
+                    <AyahList
+                      surahData={surahData}
+                      translations={translations}
+                      selectedSurah={selectedSurah}
+                      currentAyah={currentAyah}
+                      isBookmarked={isBookmarked}
+                      playAyah={playAyah}
+                      toggleBookmark={toggleBookmark}
+                      saveProgress={saveProgress}
+                      isArabic={!!isArabic}
+                    />
+                  )}
+                </div>
               )}
-            </div>
+            </>
           )}
 
-          {/* Hadith Tab */}
-          {tab === "hadith" && (
-            selectedHadith ? (
+          {/* Hadith */}
+          {primary === "hadith" &&
+            (selectedHadith ? (
               <HadithCollectionView
                 collection={selectedHadith}
                 onBack={() => setSelectedHadith(null)}
               />
             ) : (
-              <div className="grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+              <div className="mx-auto grid max-w-3xl gap-6 sm:grid-cols-2">
                 {HADITH_COLLECTIONS.map((h, i) => (
                   <motion.button
                     type="button"
@@ -382,18 +570,30 @@ const QuranPage = () => {
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1 }}
                     onClick={() => setSelectedHadith(h)}
-                    className="islamic-card p-6 hover-lift cursor-pointer group text-left"
+                    className="islamic-card group cursor-pointer p-6 text-start hover-lift"
                   >
-                    <p className="font-arabic text-lg text-accent/70 mb-1 text-right" dir="rtl" lang="ar">{h.arabic}</p>
-                    <h3 className="font-display text-xl font-bold text-foreground mb-1 group-hover:text-primary transition-colors">{h.name}</h3>
-                    <p className="text-sm text-accent font-medium mb-2">{h.compiler}</p>
-                    <p className="text-sm text-muted-foreground mb-3">{h.description}</p>
-                    <span className="text-xs text-muted-foreground bg-muted px-2.5 py-1 rounded-full">{h.count} {t("quranPage.hadithCount")}</span>
+                    <h3
+                      className={`font-display mb-1 text-xl font-bold text-foreground transition-colors group-hover:text-primary ${
+                        isArabic ? "font-arabic" : ""
+                      }`}
+                      dir={isArabic ? "rtl" : undefined}
+                      lang={isArabic ? "ar" : undefined}
+                    >
+                      {getHadithCollectionTitle(h, !!isArabic)}
+                    </h3>
+                    <p className="mb-2 text-sm font-medium text-accent">
+                      {getHadithCollectionCompiler(h, !!isArabic)}
+                    </p>
+                    <p className="mb-3 text-sm text-muted-foreground">
+                      {getHadithCollectionDescription(h, !!isArabic)}
+                    </p>
+                    <span className="rounded-full bg-muted px-2.5 py-1 text-xs text-muted-foreground">
+                      {h.count} {t("quranPage.hadithCount")}
+                    </span>
                   </motion.button>
                 ))}
               </div>
-            )
-          )}
+            ))}
         </div>
       </section>
     </Layout>

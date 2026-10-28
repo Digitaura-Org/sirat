@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import Layout from "@/components/Layout";
 import IslamicHeader from "@/components/IslamicHeader";
 import { useContent } from "@/hooks/useContent";
+import { hapticFeedback, likelyHasVibrator } from "@/lib/haptics";
 
 interface DhikrPreset {
   id: string;
@@ -34,6 +35,7 @@ interface HistoryEntry {
 
 const HISTORY_KEY = "sirat-tasbih-history";
 const TARGETS_KEY = "sirat-tasbih-targets";
+const VIBRATE_KEY = "sirat-tasbih-vibrate";
 
 const TasbihPage = () => {
   const { t, i18n } = useTranslation();
@@ -55,7 +57,15 @@ const TasbihPage = () => {
   const [targets, setTargets] = useState<Record<string, number>>({});
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [showHistory, setShowHistory] = useState(false);
-  const [vibrate, setVibrate] = useState(true);
+  const [vibrate, setVibrate] = useState(() => {
+    try {
+      const saved = localStorage.getItem(VIBRATE_KEY);
+      return saved === null ? true : saved === "true";
+    } catch {
+      return true;
+    }
+  });
+  const hasVibrator = likelyHasVibrator();
 
   useEffect(() => {
     try {
@@ -67,6 +77,14 @@ const TasbihPage = () => {
       /* ignore corrupt storage */
     }
   }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(VIBRATE_KEY, String(vibrate));
+    } catch {
+      /* ignore */
+    }
+  }, [vibrate]);
 
   const target = targets[selectedPreset.id] || selectedPreset.defaultTarget;
 
@@ -87,10 +105,9 @@ const TasbihPage = () => {
     if (count >= target) return;
     const next = count + 1;
     setCount(next);
-    if (vibrate && navigator.vibrate) navigator.vibrate(30);
-    if (next === target) {
-      if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
-      // Auto-save when target reached
+    const reached = next === target;
+    hapticFeedback(vibrate, reached ? "complete" : "tap");
+    if (reached) {
       const entry: HistoryEntry = {
         dhikrId: selectedPreset.id,
         count: next,
@@ -243,12 +260,22 @@ const TasbihPage = () => {
               </button>
             </div>
 
-            {/* Vibration toggle */}
-            <div className="flex items-center justify-center gap-2 mb-8">
+            {/* Haptic / sound feedback */}
+            <div className="flex flex-col items-center justify-center gap-1 mb-8">
               <label className="text-sm text-muted-foreground flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" checked={vibrate} onChange={(e) => setVibrate(e.target.checked)} className="rounded" />
-                {t("tasbih.vibration")}
+                <input
+                  type="checkbox"
+                  checked={vibrate}
+                  onChange={(e) => setVibrate(e.target.checked)}
+                  className="rounded"
+                />
+                {hasVibrator ? t("tasbih.vibration") : t("tasbih.soundFeedback")}
               </label>
+              {!hasVibrator && (
+                <p className="text-[11px] text-muted-foreground/80 text-center max-w-xs">
+                  {t("tasbih.vibrationUnavailable")}
+                </p>
+              )}
             </div>
 
             {/* History */}

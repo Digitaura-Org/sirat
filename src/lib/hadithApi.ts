@@ -12,6 +12,8 @@ export interface HadithCollectionInfo {
   count: string;
   description: string;
   arabic: string;
+  compilerAr: string;
+  descriptionAr: string;
   engEdition: string;
   araEdition: string;
 }
@@ -42,6 +44,8 @@ export const HADITH_COLLECTIONS: HadithCollectionInfo[] = [
     count: "7,563",
     description: "The most authentic collection of hadith.",
     arabic: "صحيح البخاري",
+    compilerAr: "الإمام البخاري",
+    descriptionAr: "أصح كتب الحديث النبوي.",
     engEdition: "eng-bukhari",
     araEdition: "ara-bukhari",
   },
@@ -52,6 +56,8 @@ export const HADITH_COLLECTIONS: HadithCollectionInfo[] = [
     count: "7,500",
     description: "The second most authentic hadith collection.",
     arabic: "صحيح مسلم",
+    compilerAr: "الإمام مسلم",
+    descriptionAr: "ثاني أصح كتب الحديث النبوي.",
     engEdition: "eng-muslim",
     araEdition: "ara-muslim",
   },
@@ -62,6 +68,8 @@ export const HADITH_COLLECTIONS: HadithCollectionInfo[] = [
     count: "5,274",
     description: "Focus on legal hadith and rulings.",
     arabic: "سنن أبي داود",
+    compilerAr: "الإمام أبو داود",
+    descriptionAr: "يركّز على أحاديث الأحكام والفقه.",
     engEdition: "eng-abudawud",
     araEdition: "ara-abudawud",
   },
@@ -72,10 +80,24 @@ export const HADITH_COLLECTIONS: HadithCollectionInfo[] = [
     count: "3,956",
     description: "Known for grading hadith authenticity.",
     arabic: "جامع الترمذي",
+    compilerAr: "الإمام الترمذي",
+    descriptionAr: "يُعرف ببيان درجات صحة الحديث.",
     engEdition: "eng-tirmidhi",
     araEdition: "ara-tirmidhi",
   },
 ];
+
+export function getHadithCollectionTitle(c: HadithCollectionInfo, isArabic: boolean): string {
+  return isArabic ? c.arabic : c.name;
+}
+
+export function getHadithCollectionCompiler(c: HadithCollectionInfo, isArabic: boolean): string {
+  return isArabic ? c.compilerAr : c.compiler;
+}
+
+export function getHadithCollectionDescription(c: HadithCollectionInfo, isArabic: boolean): string {
+  return isArabic ? c.descriptionAr : c.description;
+}
 
 type MetaMap = Record<
   string,
@@ -97,15 +119,11 @@ type MetaMap = Record<
 
 const meta = sectionMeta as MetaMap;
 
-/** Localized label for a hadith book/chapter. */
+/** Localized label for a hadith book/chapter (one language only). */
 export function getSectionLabel(section: HadithSection, lang: string): string {
   const isAr = lang?.startsWith("ar");
   if (isAr) {
     return section.titleAr || section.titleEn || section.title;
-  }
-  // English UI: show English, with Arabic subtitle when available
-  if (section.titleAr && section.titleAr !== section.titleEn) {
-    return `${section.titleEn} — ${section.titleAr}`;
   }
   return section.titleEn || section.title;
 }
@@ -155,21 +173,32 @@ async function fetchCdnSection(edition: string, sectionId: number): Promise<CdnH
 
 export async function fetchHadithSection(
   collection: HadithCollectionInfo,
-  sectionId: number
+  sectionId: number,
+  lang: string = "en"
 ): Promise<HadithItem[]> {
-  const [eng, ara] = await Promise.all([
-    fetchCdnSection(collection.engEdition, sectionId),
-    fetchCdnSection(collection.araEdition, sectionId).catch(() => [] as CdnHadith[]),
-  ]);
+  const isAr = lang?.startsWith("ar");
 
-  const arabicByNumber = new Map(ara.map((h) => [h.hadithnumber, h.text]));
+  if (isAr) {
+    const ara = await fetchCdnSection(collection.araEdition, sectionId);
+    return ara
+      .filter((h) => h.text && h.text.trim() && h.text !== "null")
+      .map((h) => ({
+        number: h.hadithnumber,
+        english: "",
+        arabic: h.text,
+        book: h.reference?.book ?? sectionId,
+        hadithInBook: h.reference?.hadith ?? h.hadithnumber,
+        grade: h.grades?.[0]?.grade,
+      }));
+  }
 
+  const eng = await fetchCdnSection(collection.engEdition, sectionId);
   return eng
     .filter((h) => h.text && h.text.trim() && h.text !== "null")
     .map((h) => ({
       number: h.hadithnumber,
       english: h.text,
-      arabic: arabicByNumber.get(h.hadithnumber) || "",
+      arabic: "",
       book: h.reference?.book ?? sectionId,
       hadithInBook: h.reference?.hadith ?? h.hadithnumber,
       grade: h.grades?.[0]?.grade,

@@ -11,7 +11,8 @@ interface QuranSearchViewProps {
 const isArabic = (text: string) => /[\u0600-\u06FF]/.test(text);
 
 const QuranSearchView = ({ onSelectSurah }: QuranSearchViewProps) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const uiArabic = i18n.language?.startsWith("ar");
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
@@ -21,7 +22,8 @@ const QuranSearchView = ({ onSelectSurah }: QuranSearchViewProps) => {
   const getEdition = (q: string) => {
     if (searchLang === "ar") return "quran-uthmani";
     if (searchLang === "en") return "en.sahih";
-    return isArabic(q) ? "quran-uthmani" : "en.sahih";
+    if (isArabic(q)) return "quran-uthmani";
+    return uiArabic ? "ar.muyassar" : "en.sahih";
   };
 
   const handleSearch = useCallback(async () => {
@@ -59,19 +61,20 @@ const QuranSearchView = ({ onSelectSurah }: QuranSearchViewProps) => {
     <div className="max-w-3xl mx-auto space-y-4">
       <div className="flex gap-2">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <input
             type="text"
             placeholder={t("quranPage.searchPlaceholder")}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
-            className="w-full pl-9 pr-9 py-2.5 rounded-xl bg-card border border-border text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+            className="w-full ps-9 pe-9 py-2.5 rounded-xl bg-card border border-border text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
           />
           {query && (
             <button
+              type="button"
               onClick={() => { setQuery(""); setResults([]); setSearched(false); }}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              className="absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
             >
               <X className="w-4 h-4" />
             </button>
@@ -98,7 +101,11 @@ const QuranSearchView = ({ onSelectSurah }: QuranSearchViewProps) => {
                 : "bg-muted text-muted-foreground hover:text-foreground"
             }`}
           >
-            {lang === "auto" ? t("quranPage.searchAuto") : lang === "en" ? "English" : "عربي"}
+            {lang === "auto"
+              ? t("quranPage.searchAuto")
+              : lang === "en"
+                ? t("quranPage.searchLangEn")
+                : t("quranPage.searchLangAr")}
           </button>
         ))}
         <span className="text-xs text-muted-foreground ms-1">{t("quranPage.searchHint")}</span>
@@ -132,23 +139,39 @@ const QuranSearchView = ({ onSelectSurah }: QuranSearchViewProps) => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: Math.min(i * 0.03, 0.3) }}
                 onClick={() => onSelectSurah(r.surah.number)}
-                className="w-full rounded-xl border border-border bg-card p-4 hover:border-primary/30 hover:shadow-sm transition-all text-left group"
+                className="w-full rounded-xl border border-border bg-card p-4 hover:border-primary/30 hover:shadow-sm transition-all text-start group"
               >
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2">
-                    <span className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">
+                <div className="flex items-center justify-between mb-2 gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-bold text-xs shrink-0">
                       {r.numberInSurah}
                     </span>
-                    <div>
-                      <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
-                        {r.surah.englishName}
-                      </p>
-                      <p className="text-xs text-muted-foreground">{r.surah.englishNameTranslation}</p>
+                    <div className="min-w-0">
+                      {uiArabic ? (
+                        <p
+                          className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors font-arabic truncate"
+                          dir="rtl"
+                          lang="ar"
+                        >
+                          {r.surah.name}
+                        </p>
+                      ) : (
+                        <>
+                          <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors truncate">
+                            {r.surah.englishName}
+                          </p>
+                          <p className="text-xs text-muted-foreground truncate">
+                            {r.surah.englishNameTranslation}
+                          </p>
+                        </>
+                      )}
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-display text-base text-accent">{r.surah.name}</span>
-                    <ArrowRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="flex items-center gap-2 shrink-0">
+                    {!uiArabic && (
+                      <span className="font-display text-base text-accent">{r.surah.name}</span>
+                    )}
+                    <ArrowRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity rtl:rotate-180" />
                   </div>
                 </div>
                 <p

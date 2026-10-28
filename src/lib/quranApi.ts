@@ -59,14 +59,51 @@ export const RECITERS: Reciter[] = [
   { identifier: "ar.ahmedajamy", name: "أحمد العجمي", englishName: "Ahmed al-Ajamy" },
   { identifier: "ar.shaatree", name: "أبو بكر الشاطري", englishName: "Abu Bakr al-Shatri" },
   { identifier: "ar.mahermuaiqly", name: "ماهر المعيقلي", englishName: "Maher al-Muaiqly" },
+  { identifier: "ar.hudhaify", name: "علي الحذيفي", englishName: "Ali al-Hudhaify" },
+  { identifier: "ar.muhammadayyoub", name: "محمد أيوب", englishName: "Muhammad Ayyoub" },
+  { identifier: "ar.muhammadjibreel", name: "محمد جبريل", englishName: "Muhammad Jibreel" },
+  { identifier: "ar.parhizgar", name: "شهريار پرهیزگار", englishName: "Shahriar Parhizgar" },
+  { identifier: "ar.aymanswoaid", name: "أيمن سويد", englishName: "Ayman Sowaid" },
+  { identifier: "ar.hanirifai", name: "هاني الرفاعي", englishName: "Hani ar-Rifai" },
+  { identifier: "ar.ibrahimakhbar", name: "إبراهيم الأخضر", englishName: "Ibrahim al-Akhdar" },
+  { identifier: "ar.abdullahbasfar", name: "عبدالله بصفر", englishName: "Abdullah Basfar" },
+  { identifier: "ar.saoodshuraym", name: "سعود الشريم", englishName: "Saud ash-Shuraym" },
+  { identifier: "ar.husarymujawwad", name: "الحصري مجوّد", englishName: "Al-Husary (Mujawwad)" },
+  { identifier: "ar.minshawimujawwad", name: "المنشاوي مجوّد", englishName: "Al-Minshawi (Mujawwad)" },
+  { identifier: "ar.faresabbad", name: "فارس عباد", englishName: "Fares Abbad" },
+  { identifier: "ar.yasseraldossari", name: "ياسر الدوسري", englishName: "Yasser ad-Dosari" },
+  { identifier: "ar.nabilarrifai", name: "نبيل الرفاعي", englishName: "Nabil ar-Rifai" },
 ];
 
-export const TAFSIR_EDITIONS = [
-  { identifier: "en.asad", name: "Muhammad Asad", language: "en" },
-  { identifier: "en.sahih", name: "Saheeh International", language: "en" },
-  { identifier: "en.pickthall", name: "Pickthall", language: "en" },
-  { identifier: "en.yusufali", name: "Yusuf Ali", language: "en" },
+export interface TranslationEdition {
+  identifier: string;
+  name: string;
+  nameAr: string;
+  language: "en" | "ar";
+}
+
+export const TAFSIR_EDITIONS: TranslationEdition[] = [
+  { identifier: "en.asad", name: "Muhammad Asad", nameAr: "محمد أسد", language: "en" },
+  { identifier: "en.sahih", name: "Saheeh International", nameAr: "صحيح إنترناشونال", language: "en" },
+  { identifier: "en.pickthall", name: "Pickthall", nameAr: "بكتال", language: "en" },
+  { identifier: "en.yusufali", name: "Yusuf Ali", nameAr: "يوسف علي", language: "en" },
+  { identifier: "en.hilali", name: "Hilali & Khan", nameAr: "هلالي وخان", language: "en" },
+  { identifier: "ar.muyassar", name: "Tafsir al-Muyassar", nameAr: "التفسير الميسّر", language: "ar" },
+  { identifier: "ar.jalalayn", name: "Tafsir al-Jalalayn", nameAr: "تفسير الجلالين", language: "ar" },
+  { identifier: "ar.qurtubi", name: "Tafsir al-Qurtubi", nameAr: "تفسير القرطبي", language: "ar" },
 ];
+
+export function getReciterLabel(reciter: Reciter, isArabic: boolean): string {
+  return isArabic ? reciter.name : reciter.englishName;
+}
+
+export function getEditionsForLanguage(lang: "en" | "ar"): TranslationEdition[] {
+  return TAFSIR_EDITIONS.filter((e) => e.language === lang);
+}
+
+export function defaultEditionForLanguage(lang: "en" | "ar"): string {
+  return lang === "ar" ? "ar.muyassar" : "en.asad";
+}
 
 const BASE_URL = "https://api.alquran.cloud/v1";
 

@@ -15,6 +15,8 @@ import {
   HadithCollectionInfo,
   HadithItem,
   fetchHadithSection,
+  getHadithCollectionCompiler,
+  getHadithCollectionTitle,
   getHadithSections,
   getSectionLabel,
   searchHadiths,
@@ -48,7 +50,7 @@ const HadithCollectionView = ({ collection, onBack }: HadithCollectionViewProps)
     let cancelled = false;
     setLoading(true);
     setError(null);
-    fetchHadithSection(collection, sectionId)
+    fetchHadithSection(collection, sectionId, i18n.language)
       .then((items) => {
         if (!cancelled) setHadiths(items);
       })
@@ -65,7 +67,7 @@ const HadithCollectionView = ({ collection, onBack }: HadithCollectionViewProps)
     return () => {
       cancelled = true;
     };
-  }, [collection, sectionId, searchMode, t]);
+  }, [collection, sectionId, searchMode, t, i18n.language]);
 
   const currentSection = sections.find((s) => s.id === sectionId);
 
@@ -90,19 +92,27 @@ const HadithCollectionView = ({ collection, onBack }: HadithCollectionViewProps)
     }
   };
 
+  const visibleHadiths = hadiths.filter((h) =>
+    isAr ? Boolean(h.arabic?.trim()) : Boolean(h.english?.trim())
+  );
+
   return (
     <div className="max-w-3xl mx-auto space-y-5">
       <div className="flex items-start gap-3">
         <Button variant="outline" size="icon" onClick={onBack} className="shrink-0 mt-1">
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
         </Button>
         <div className="min-w-0">
-          <p className="font-arabic text-lg text-accent/70 text-right" dir="rtl" lang="ar">
-            {collection.arabic}
-          </p>
-          <h2 className="font-display text-2xl font-bold text-foreground">{collection.name}</h2>
+          <h2
+            className={`font-display text-2xl font-bold text-foreground ${isAr ? "font-arabic" : ""}`}
+            dir={isAr ? "rtl" : undefined}
+            lang={isAr ? "ar" : undefined}
+          >
+            {getHadithCollectionTitle(collection, !!isAr)}
+          </h2>
           <p className="text-sm text-muted-foreground">
-            {collection.compiler} · {collection.count} {t("quranPage.hadithCount")}
+            {getHadithCollectionCompiler(collection, !!isAr)} · {collection.count}{" "}
+            {t("quranPage.hadithCount")}
           </p>
         </div>
       </div>
@@ -115,7 +125,7 @@ const HadithCollectionView = ({ collection, onBack }: HadithCollectionViewProps)
             placeholder={t("quranPage.hadithSearchPlaceholder")}
             onKeyDown={(e) => e.key === "Enter" && runSearch()}
           />
-          <Button onClick={runSearch} disabled={searching}>
+          <Button type="button" onClick={runSearch} disabled={searching}>
             {searching ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
           </Button>
         </div>
@@ -126,23 +136,15 @@ const HadithCollectionView = ({ collection, onBack }: HadithCollectionViewProps)
             </SelectTrigger>
             <SelectContent className="max-h-72 min-w-[var(--radix-select-trigger-width)]">
               {sections.map((s) => {
-                const primary = isAr ? s.titleAr || s.titleEn : s.titleEn;
-                const secondary = isAr ? s.titleEn : s.titleAr;
+                const label = getSectionLabel(s, i18n.language);
                 return (
                   <SelectItem key={s.id} value={String(s.id)}>
-                    <span className="inline-flex flex-col items-start gap-0.5 max-w-[320px]">
-                      <span className={isAr ? "font-arabic" : undefined} dir={isAr ? "rtl" : "ltr"} lang={isAr ? "ar" : undefined}>
-                        {s.id}. {primary}
-                      </span>
-                      {secondary ? (
-                        <span
-                          className={`text-[11px] text-muted-foreground ${!isAr ? "font-arabic" : ""}`}
-                          dir={!isAr ? "rtl" : "ltr"}
-                          lang={!isAr ? "ar" : undefined}
-                        >
-                          {secondary}
-                        </span>
-                      ) : null}
+                    <span
+                      className={`inline-block max-w-[320px] truncate ${isAr ? "font-arabic" : ""}`}
+                      dir={isAr ? "rtl" : "ltr"}
+                      lang={isAr ? "ar" : undefined}
+                    >
+                      {s.id}. {label}
                     </span>
                   </SelectItem>
                 );
@@ -153,12 +155,16 @@ const HadithCollectionView = ({ collection, onBack }: HadithCollectionViewProps)
       </div>
 
       {searchMode ? (
-        <div className="flex items-center justify-between text-sm text-muted-foreground">
+        <div className="flex items-center justify-between text-sm text-muted-foreground gap-3">
           <span>
-            {t("quranPage.hadithSearchResults", { count: hadiths.length, query })}
+            {t("quranPage.hadithSearchResults", {
+              count: visibleHadiths.length,
+              query,
+            })}
           </span>
           <button
-            className="text-primary hover:underline"
+            type="button"
+            className="text-primary hover:underline shrink-0"
             onClick={() => {
               setSearchMode(false);
               setQuery("");
@@ -172,7 +178,7 @@ const HadithCollectionView = ({ collection, onBack }: HadithCollectionViewProps)
           <div className="flex items-start gap-2 text-sm text-muted-foreground">
             <BookOpen className="w-4 h-4 text-primary mt-0.5 shrink-0" />
             <div className="min-w-0">
-              <p>
+              <p className={isAr ? "font-arabic" : undefined} dir={isAr ? "rtl" : undefined} lang={isAr ? "ar" : undefined}>
                 {t("quranPage.hadithBook")} {currentSection.id}:{" "}
                 {getSectionLabel(currentSection, i18n.language)}
               </p>
@@ -191,11 +197,11 @@ const HadithCollectionView = ({ collection, onBack }: HadithCollectionViewProps)
           <Loader2 className="w-8 h-8 text-primary animate-spin" />
           <p className="text-sm text-muted-foreground">{t("quranPage.hadithLoading")}</p>
         </div>
-      ) : error && hadiths.length === 0 ? (
+      ) : error && visibleHadiths.length === 0 ? (
         <div className="text-center py-16 text-muted-foreground">{error}</div>
       ) : (
         <div className="space-y-4">
-          {hadiths.map((h, i) => (
+          {visibleHadiths.map((h, i) => (
             <motion.article
               key={`${h.number}-${i}`}
               initial={{ opacity: 0, y: 12 }}
@@ -221,19 +227,17 @@ const HadithCollectionView = ({ collection, onBack }: HadithCollectionViewProps)
                 </div>
               </div>
 
-              {h.arabic && (
+              {isAr ? (
                 <p
-                  className="font-arabic text-xl md:text-2xl leading-loose text-foreground text-right mb-4"
+                  className="font-arabic text-xl md:text-2xl leading-loose text-foreground text-right"
                   dir="rtl"
                   lang="ar"
                 >
                   {h.arabic}
                 </p>
+              ) : (
+                <p className="text-sm md:text-base text-foreground leading-relaxed">{h.english}</p>
               )}
-
-              <p className="text-sm md:text-base text-muted-foreground leading-relaxed border-t border-border pt-3">
-                {h.english}
-              </p>
             </motion.article>
           ))}
         </div>

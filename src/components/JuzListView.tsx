@@ -13,7 +13,7 @@ interface JuzAyah extends Ayah {
   surah: { number: number; name: string; englishName: string };
 }
 
-const JUZ_NAMES: Record<number, string> = {
+const JUZ_NAMES_EN: Record<number, string> = {
   1: "Alif Lam Mim", 2: "Sayaqool", 3: "Tilkal Rusul", 4: "Lan Tanaloo",
   5: "Wal Muhsanat", 6: "La Yuhibbullah", 7: "Wa Iza Sami'oo",
   8: "Wa Lau Annana", 9: "Qalal Mala'u", 10: "Wa A'lamu",
@@ -26,8 +26,23 @@ const JUZ_NAMES: Record<number, string> = {
   29: "Tabarakallazi", 30: "Amma Yatasa'aloon",
 };
 
+const JUZ_NAMES_AR: Record<number, string> = {
+  1: "الم", 2: "سيقول", 3: "تلك الرسل", 4: "لن تنالوا",
+  5: "والمحصنات", 6: "لا يحب الله", 7: "وإذا سمعوا",
+  8: "ولو أننا", 9: "قال الملأ", 10: "واعلموا",
+  11: "يعتذرون", 12: "وما من دابة", 13: "وما أبرئ",
+  14: "ربما", 15: "سبحان الذي", 16: "قال ألم",
+  17: "اقترب", 18: "قد أفلح", 19: "وقال الذين",
+  20: "أمن خلق", 21: "اتل ما أوحي", 22: "ومن يقنت",
+  23: "وما لي", 24: "فمن أظلم", 25: "إليه يرد",
+  26: "حم", 27: "قال فما خطبكم", 28: "قد سمع",
+  29: "تبارك الذي", 30: "عم يتساءلون",
+};
+
 const JuzListView = ({ onSelectSurah }: JuzListViewProps) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isArabic = i18n.language?.startsWith("ar");
+  const juzNames = isArabic ? JUZ_NAMES_AR : JUZ_NAMES_EN;
   const [expandedJuz, setExpandedJuz] = useState<number | null>(null);
   const [juzData, setJuzData] = useState<Record<number, JuzAyah[]>>({});
   const [loading, setLoading] = useState<number | null>(null);
@@ -38,12 +53,15 @@ const JuzListView = ({ onSelectSurah }: JuzListViewProps) => {
   const filtered = useMemo(() => {
     if (!search.trim()) return allJuz;
     const q = search.toLowerCase().trim();
-    return allJuz.filter(juz =>
-      juz.toString() === q ||
-      JUZ_NAMES[juz].toLowerCase().includes(q) ||
-      `juz ${juz}`.includes(q)
+    return allJuz.filter(
+      (juz) =>
+        juz.toString() === q ||
+        JUZ_NAMES_EN[juz].toLowerCase().includes(q) ||
+        JUZ_NAMES_AR[juz].includes(search.trim()) ||
+        `juz ${juz}`.includes(q) ||
+        `${t("quranPage.juzLabel")} ${juz}`.includes(search.trim())
     );
-  }, [search, allJuz]);
+  }, [search, allJuz, t]);
 
   const handleExpand = async (juzNumber: number) => {
     if (expandedJuz === juzNumber) {
@@ -55,7 +73,7 @@ const JuzListView = ({ onSelectSurah }: JuzListViewProps) => {
       setLoading(juzNumber);
       try {
         const data = await fetchJuz(juzNumber);
-        setJuzData(prev => ({ ...prev, [juzNumber]: data.ayahs as JuzAyah[] }));
+        setJuzData((prev) => ({ ...prev, [juzNumber]: data.ayahs as JuzAyah[] }));
       } catch (e) {
         console.error(e);
       } finally {
@@ -65,7 +83,10 @@ const JuzListView = ({ onSelectSurah }: JuzListViewProps) => {
   };
 
   const getSurahsInJuz = (ayahs: JuzAyah[]) => {
-    const map = new Map<number, { number: number; name: string; englishName: string; startAyah: number; endAyah: number }>();
+    const map = new Map<
+      number,
+      { number: number; name: string; englishName: string; startAyah: number; endAyah: number }
+    >();
     for (const a of ayahs) {
       const existing = map.get(a.surah.number);
       if (!existing) {
@@ -80,13 +101,13 @@ const JuzListView = ({ onSelectSurah }: JuzListViewProps) => {
   return (
     <div className="max-w-4xl mx-auto space-y-4">
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+        <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
         <input
           type="text"
           placeholder={t("quranPage.searchJuz")}
           value={search}
-          onChange={e => setSearch(e.target.value)}
-          className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-card border border-border text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+          onChange={(e) => setSearch(e.target.value)}
+          className="w-full ps-9 pe-3 py-2.5 rounded-xl bg-card border border-border text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
         />
       </div>
       <p className="text-sm text-muted-foreground">
@@ -101,8 +122,9 @@ const JuzListView = ({ onSelectSurah }: JuzListViewProps) => {
             transition={{ delay: Math.min(juz * 0.02, 0.5) }}
           >
             <button
+              type="button"
               onClick={() => handleExpand(juz)}
-              className={`w-full flex items-center gap-3 p-4 rounded-xl border transition-all text-left group ${
+              className={`w-full flex items-center gap-3 p-4 rounded-xl border transition-all text-start group ${
                 expandedJuz === juz
                   ? "bg-primary/5 border-primary/40 shadow-md"
                   : "bg-card border-border hover:border-primary/30 hover:shadow-sm"
@@ -115,7 +137,13 @@ const JuzListView = ({ onSelectSurah }: JuzListViewProps) => {
                 <p className="font-semibold text-foreground text-sm group-hover:text-primary transition-colors truncate">
                   {t("quranPage.juzLabel")} {juz}
                 </p>
-                <p className="text-xs text-muted-foreground truncate">{JUZ_NAMES[juz]}</p>
+                <p
+                  className={`text-xs text-muted-foreground truncate ${isArabic ? "font-arabic" : ""}`}
+                  dir={isArabic ? "rtl" : undefined}
+                  lang={isArabic ? "ar" : undefined}
+                >
+                  {juzNames[juz]}
+                </p>
               </div>
               <BookOpen className="w-4 h-4 text-muted-foreground shrink-0" />
             </button>
@@ -136,21 +164,30 @@ const JuzListView = ({ onSelectSurah }: JuzListViewProps) => {
                     {getSurahsInJuz(juzData[juz]).map((s) => (
                       <button
                         key={s.number}
+                        type="button"
                         onClick={() => onSelectSurah(s.number)}
-                        className="w-full flex items-center justify-between px-4 py-3 hover:bg-muted/50 transition-colors text-left"
+                        className="w-full flex items-center justify-between px-4 py-3 hover:bg-muted/50 transition-colors text-start"
                       >
-                        <div className="flex items-center gap-2">
-                          <span className="w-7 h-7 rounded bg-muted flex items-center justify-center text-xs font-bold text-muted-foreground">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="w-7 h-7 rounded bg-muted flex items-center justify-center text-xs font-bold text-muted-foreground shrink-0">
                             {s.number}
                           </span>
-                          <div>
-                            <p className="text-sm font-medium text-foreground">{s.englishName}</p>
+                          <div className="min-w-0">
+                            <p
+                              className={`text-sm font-medium text-foreground truncate ${isArabic ? "font-arabic" : ""}`}
+                              dir={isArabic ? "rtl" : undefined}
+                              lang={isArabic ? "ar" : undefined}
+                            >
+                              {isArabic ? s.name : s.englishName}
+                            </p>
                             <p className="text-xs text-muted-foreground">
                               {t("quranPage.ayahs")} {s.startAyah}–{s.endAyah}
                             </p>
                           </div>
                         </div>
-                        <span className="font-display text-base text-accent">{s.name}</span>
+                        {!isArabic && (
+                          <span className="font-display text-base text-accent shrink-0">{s.name}</span>
+                        )}
                       </button>
                     ))}
                   </div>
