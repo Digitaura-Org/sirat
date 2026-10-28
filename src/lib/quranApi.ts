@@ -70,9 +70,6 @@ export const RECITERS: Reciter[] = [
   { identifier: "ar.saoodshuraym", name: "سعود الشريم", englishName: "Saud ash-Shuraym" },
   { identifier: "ar.husarymujawwad", name: "الحصري مجوّد", englishName: "Al-Husary (Mujawwad)" },
   { identifier: "ar.minshawimujawwad", name: "المنشاوي مجوّد", englishName: "Al-Minshawi (Mujawwad)" },
-  { identifier: "ar.faresabbad", name: "فارس عباد", englishName: "Fares Abbad" },
-  { identifier: "ar.yasseraldossari", name: "ياسر الدوسري", englishName: "Yasser ad-Dosari" },
-  { identifier: "ar.nabilarrifai", name: "نبيل الرفاعي", englishName: "Nabil ar-Rifai" },
 ];
 
 export interface TranslationEdition {

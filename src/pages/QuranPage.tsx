@@ -495,11 +495,11 @@ const QuranPage = () => {
                           <p className="text-sm font-semibold text-foreground">
                             {t("quranPage.readerSettings")}
                           </p>
-                          <ReciterSelector selected={reciter} onSelect={setReciter} compact />
                           <TafsirSelector selected={tafsirEdition} onSelect={setTafsirEdition} compact />
                         </PopoverContent>
                       </Popover>
                     </div>
+                    <ReciterSelector selected={reciter} onSelect={setReciter} toolbar />
 
                     {surahData && !loading && (
                       <AudioControls

@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import Layout from "@/components/Layout";
 import IslamicHeader from "@/components/IslamicHeader";
 import { useContent } from "@/hooks/useContent";
-import { hapticFeedback, likelyHasVibrator } from "@/lib/haptics";
+import { hapticFeedback, likelyHasVibrator, unlockHaptics } from "@/lib/haptics";
 
 interface DhikrPreset {
   id: string;
@@ -103,6 +103,7 @@ const TasbihPage = () => {
 
   const tap = () => {
     if (count >= target) return;
+    void unlockHaptics();
     const next = count + 1;
     setCount(next);
     const reached = next === target;
@@ -266,7 +267,14 @@ const TasbihPage = () => {
                 <input
                   type="checkbox"
                   checked={vibrate}
-                  onChange={(e) => setVibrate(e.target.checked)}
+                  onChange={(e) => {
+                    const on = e.target.checked;
+                    setVibrate(on);
+                    if (on) {
+                      void unlockHaptics();
+                      hapticFeedback(true, "tap");
+                    }
+                  }}
                   className="rounded"
                 />
                 {hasVibrator ? t("tasbih.vibration") : t("tasbih.soundFeedback")}
