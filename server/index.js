@@ -19,6 +19,7 @@ import {
   ensureUploadsDir,
   getShare,
   renderSharePage,
+  saveModuleImage,
   saveShare,
 } from "./share.js";
 import "./config.js";
@@ -71,6 +72,19 @@ app.put(
   authMiddleware,
   asyncHandler(async (req, res) => {
     res.json(await updateSettings(req.body || {}));
+  })
+);
+
+app.post(
+  "/api/upload/module-image",
+  authMiddleware,
+  asyncHandler(async (req, res) => {
+    const { moduleKey, dataUrl } = req.body || {};
+    if (!moduleKey || !dataUrl) {
+      return res.status(400).json({ error: "moduleKey and dataUrl required" });
+    }
+    const url = saveModuleImage(moduleKey, dataUrl);
+    res.json({ url });
   })
 );
 

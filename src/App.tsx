@@ -17,6 +17,7 @@ import BooksPage from "./pages/BooksPage";
 import AdhkarPage from "./pages/AdhkarPage";
 import HijriCalendarPage from "./pages/HijriCalendarPage";
 import TasbihPage from "./pages/TasbihPage";
+import SalahPage from "./pages/SalahPage";
 import RamadanPage from "./pages/RamadanPage";
 import ZakatPage from "./pages/ZakatPage";
 import TajweedPage from "./pages/TajweedPage";
@@ -54,6 +55,7 @@ const App = () => (
           <Route path="/adhkar" element={<AdhkarPage />} />
           <Route path="/hijri-calendar" element={<HijriCalendarPage />} />
           <Route path="/tasbih" element={<TasbihPage />} />
+          <Route path="/salah" element={<SalahPage />} />
           <Route path="/ramadan" element={<RamadanPage />} />
           <Route path="/zakat" element={<ZakatPage />} />
           <Route path="/tajweed" element={<TajweedPage />} />

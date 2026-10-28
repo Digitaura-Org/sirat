@@ -55,6 +55,12 @@ export const api = {
       body: JSON.stringify(data),
     }),
 
+  uploadModuleImage: (moduleKey: string, dataUrl: string) =>
+    request<{ url: string }>("/upload/module-image", {
+      method: "POST",
+      body: JSON.stringify({ moduleKey, dataUrl }),
+    }),
+
   list: <T = Record<string, unknown>>(collection: CollectionName, category?: string) => {
     const q = category ? `?category=${encodeURIComponent(category)}` : "";
     return request<T[]>(`/content/${collection}${q}`);

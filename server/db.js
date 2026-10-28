@@ -394,6 +394,7 @@ export async function getSettings() {
       brandTagline: "Path of Knowledge",
       hero: {},
       footer: {},
+      moduleImages: {},
     };
   }
   const row = rows[0];
@@ -402,6 +403,7 @@ export async function getSettings() {
     brandTagline: row.brand_tagline,
     hero: parseJson(row.hero, {}),
     footer: parseJson(row.footer, {}),
+    moduleImages: parseJson(row.module_images, {}),
   };
 }
 
@@ -412,21 +414,27 @@ export async function updateSettings(settings) {
     brandTagline: settings.brandTagline ?? current.brandTagline,
     hero: { ...current.hero, ...(settings.hero || {}) },
     footer: { ...current.footer, ...(settings.footer || {}) },
+    moduleImages:
+      settings.moduleImages !== undefined
+        ? { ...(settings.moduleImages || {}) }
+        : { ...current.moduleImages },
   };
   const db = await getPool();
   await db.execute(
-    `INSERT INTO site_settings (id, brand_name, brand_tagline, hero, footer)
-     VALUES (1, :brand_name, :brand_tagline, :hero, :footer)
+    `INSERT INTO site_settings (id, brand_name, brand_tagline, hero, footer, module_images)
+     VALUES (1, :brand_name, :brand_tagline, :hero, :footer, :module_images)
      ON DUPLICATE KEY UPDATE
        brand_name = VALUES(brand_name),
        brand_tagline = VALUES(brand_tagline),
        hero = VALUES(hero),
-       footer = VALUES(footer)`,
+       footer = VALUES(footer),
+       module_images = VALUES(module_images)`,
     {
       brand_name: next.brandName,
       brand_tagline: next.brandTagline,
       hero: JSON.stringify(next.hero),
       footer: JSON.stringify(next.footer),
+      module_images: JSON.stringify(next.moduleImages || {}),
     }
   );
   return getSettings();

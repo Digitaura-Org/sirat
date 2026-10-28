@@ -18,11 +18,41 @@ export function cleanupOldShares() {
     const full = path.join(UPLOADS_DIR, file);
     try {
       const stat = fs.statSync(full);
+      // Only prune top-level share artifacts (not module image folders)
+      if (!stat.isFile()) continue;
       if (now - stat.mtimeMs > MAX_AGE_MS) fs.unlinkSync(full);
     } catch {
       // ignore
     }
   }
+}
+
+const MODULE_UPLOADS_DIR = path.join(UPLOADS_DIR, "modules");
+
+export function ensureModuleUploadsDir() {
+  ensureUploadsDir();
+  if (!fs.existsSync(MODULE_UPLOADS_DIR)) fs.mkdirSync(MODULE_UPLOADS_DIR, { recursive: true });
+}
+
+/** Save a data-URL / base64 image for a homepage module tile. Returns public URL path. */
+export function saveModuleImage(moduleKey, dataUrl) {
+  ensureModuleUploadsDir();
+  const key = String(moduleKey || "")
+    .replace(/[^a-zA-Z0-9_-]/g, "")
+    .slice(0, 40);
+  if (!key) throw new Error("Module key required");
+
+  const match = String(dataUrl || "").match(/^data:image\/(png|jpeg|jpg|webp|gif);base64,(.+)$/i);
+  if (!match) throw new Error("Invalid image data");
+
+  const ext = match[1].toLowerCase() === "jpeg" ? "jpg" : match[1].toLowerCase();
+  const buffer = Buffer.from(match[2], "base64");
+  if (!buffer.length) throw new Error("Empty image");
+  if (buffer.length > 4 * 1024 * 1024) throw new Error("Image too large (max 4MB)");
+
+  const filename = `${key}-${Date.now()}.${ext}`;
+  fs.writeFileSync(path.join(MODULE_UPLOADS_DIR, filename), buffer);
+  return `/uploads/modules/${filename}`;
 }
 
 export function saveShare({ imageBase64, caption, arabic, translation, surahName, ayahNumber }) {

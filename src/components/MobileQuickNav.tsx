@@ -11,9 +11,9 @@ import {
   Home,
   LayoutGrid,
   Map,
-  Menu,
   MessageCircle,
   Moon,
+  MoreHorizontal,
   Sparkles,
   Trophy,
   Users,
@@ -23,23 +23,30 @@ import {
   Coins,
   Library,
   Hash,
+  Clock,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+const PRIMARY_PATHS = new Set(["/", "/quran", "/salah", "/tasbih"]);
+
 const MobileQuickNav = () => {
-  const [open, setOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const location = useLocation();
   const { t } = useTranslation();
 
-  const links = [
+  const primaryTabs = [
     { label: t("nav.home"), path: "/", icon: Home },
+    { label: t("nav.quranShort"), path: "/quran", icon: BookOpen },
+    { label: t("nav.salah"), path: "/salah", icon: Clock },
+    { label: t("nav.tasbih"), path: "/tasbih", icon: Hash },
+  ];
+
+  const moreLinks = [
     { label: t("nav.learn"), path: "/learn", icon: GraduationCap },
-    { label: t("nav.quran"), path: "/quran", icon: BookOpen },
     { label: t("nav.timeline"), path: "/timeline", icon: History },
     { label: t("nav.kids"), path: "/kids", icon: Sparkles },
     { label: t("nav.scholars"), path: "/scholars", icon: Users },
     { label: t("nav.adhkar"), path: "/adhkar", icon: Heart },
-    { label: t("nav.tasbih"), path: "/tasbih", icon: Hash },
     { label: t("nav.hijriCalendar"), path: "/hijri-calendar", icon: Calendar },
     { label: t("nav.books"), path: "/books", icon: Library },
     { label: t("nav.animations"), path: "/animations", icon: Video },
@@ -53,23 +60,35 @@ const MobileQuickNav = () => {
     { label: t("nav.historyMap"), path: "/history-map", icon: Map },
   ];
 
+  const isPrimaryActive = (path: string) =>
+    path === "/"
+      ? location.pathname === "/"
+      : location.pathname === path || location.pathname.startsWith(`${path}/`);
+
+  const isMoreActive =
+    moreOpen ||
+    (!PRIMARY_PATHS.has(location.pathname) &&
+      moreLinks.some(
+        (l) => location.pathname === l.path || location.pathname.startsWith(`${l.path}/`)
+      ));
+
   useEffect(() => {
-    setOpen(false);
+    setMoreOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!moreOpen) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = prev;
     };
-  }, [open]);
+  }, [moreOpen]);
 
   return (
     <div className="lg:hidden">
       <AnimatePresence>
-        {open && (
+        {moreOpen && (
           <>
             <motion.button
               type="button"
@@ -78,26 +97,26 @@ const MobileQuickNav = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="fixed inset-0 z-[60] bg-foreground/40 backdrop-blur-[2px]"
-              onClick={() => setOpen(false)}
+              onClick={() => setMoreOpen(false)}
             />
             <motion.div
               role="dialog"
               aria-modal="true"
-              aria-label={t("nav.quickNav")}
-              initial={{ opacity: 0, y: 24, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 24, scale: 0.96 }}
+              aria-label={t("nav.more")}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 24 }}
               transition={{ type: "spring", stiffness: 380, damping: 28 }}
-              className="fixed inset-x-3 bottom-24 z-[70] max-h-[70vh] overflow-y-auto rounded-2xl border border-border bg-card p-4 shadow-xl"
+              className="fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-[70] max-h-[70vh] overflow-y-auto rounded-2xl border border-border bg-card p-4 shadow-xl"
             >
               <div className="mb-3 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <LayoutGrid className="h-4 w-4 text-primary" />
-                  <h2 className="font-display text-base font-bold text-foreground">{t("nav.quickNav")}</h2>
+                  <h2 className="font-display text-base font-bold text-foreground">{t("nav.more")}</h2>
                 </div>
                 <button
                   type="button"
-                  onClick={() => setOpen(false)}
+                  onClick={() => setMoreOpen(false)}
                   className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                   aria-label={t("nav.closeMenu")}
                 >
@@ -106,14 +125,16 @@ const MobileQuickNav = () => {
               </div>
 
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-                {links.map((link) => {
-                  const active = location.pathname === link.path;
+                {moreLinks.map((link) => {
+                  const active =
+                    location.pathname === link.path ||
+                    location.pathname.startsWith(`${link.path}/`);
                   const Icon = link.icon;
                   return (
                     <Link
                       key={link.path}
                       to={link.path}
-                      onClick={() => setOpen(false)}
+                      onClick={() => setMoreOpen(false)}
                       className={`flex min-h-[4.5rem] flex-col items-center justify-center gap-1.5 rounded-xl px-2 py-3 text-center transition-colors ${
                         active
                           ? "bg-primary text-primary-foreground shadow-md"
@@ -131,30 +152,47 @@ const MobileQuickNav = () => {
         )}
       </AnimatePresence>
 
-      <motion.button
-        type="button"
-        aria-expanded={open}
-        aria-label={open ? t("nav.closeMenu") : t("nav.quickNav")}
-        onClick={() => setOpen((v) => !v)}
-        whileTap={{ scale: 0.92 }}
-        className={`fixed bottom-5 end-4 z-[80] flex h-14 w-14 items-center justify-center rounded-full shadow-lg transition-colors ${
-          open
-            ? "bg-foreground text-background"
-            : "bg-primary text-primary-foreground"
-        }`}
+      <nav
+        className="fixed inset-x-0 bottom-0 z-[80] border-t border-border bg-card/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
+        aria-label={t("nav.quickNav")}
       >
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={open ? "close" : "open"}
-            initial={{ rotate: -90, opacity: 0 }}
-            animate={{ rotate: 0, opacity: 1 }}
-            exit={{ rotate: 90, opacity: 0 }}
-            transition={{ duration: 0.15 }}
+        <div className="grid h-16 grid-cols-5">
+          {primaryTabs.map((tab) => {
+            const active = isPrimaryActive(tab.path);
+            const Icon = tab.icon;
+            return (
+              <Link
+                key={tab.path}
+                to={tab.path}
+                onClick={() => setMoreOpen(false)}
+                className={`flex flex-col items-center justify-center gap-0.5 px-1 transition-colors ${
+                  active ? "text-primary" : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Icon className={`h-5 w-5 ${active ? "stroke-[2.25]" : ""}`} />
+                <span className="max-w-full truncate text-[10px] font-semibold leading-tight">
+                  {tab.label}
+                </span>
+              </Link>
+            );
+          })}
+
+          <button
+            type="button"
+            aria-expanded={moreOpen}
+            aria-label={t("nav.more")}
+            onClick={() => setMoreOpen((v) => !v)}
+            className={`flex flex-col items-center justify-center gap-0.5 px-1 transition-colors ${
+              isMoreActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
+            }`}
           >
-            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </motion.span>
-        </AnimatePresence>
-      </motion.button>
+            {moreOpen ? <X className="h-5 w-5" /> : <MoreHorizontal className="h-5 w-5" />}
+            <span className="max-w-full truncate text-[10px] font-semibold leading-tight">
+              {t("nav.more")}
+            </span>
+          </button>
+        </div>
+      </nav>
     </div>
   );
 };

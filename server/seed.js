@@ -425,6 +425,7 @@ async function seed() {
         "An Islamic education platform dedicated to spreading authentic knowledge.",
       arabicVerse: "وَقُل رَّبِّ زِدْنِي عِلْمًا",
     },
+    moduleImages: {},
   });
   console.log("  ✓ site_settings");
 

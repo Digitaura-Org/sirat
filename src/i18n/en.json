@@ -6,6 +6,8 @@
     "kids": "Kids Zone",
     "animations": "Animations",
     "quran": "Quran & Hadith",
+    "quranShort": "Quran",
+    "salah": "Salah",
     "scholars": "Scholars",
     "blog": "Blog",
     "books": "Books",
@@ -250,6 +252,8 @@
     "title": "Prayer Times",
     "refresh": "Refresh prayer times",
     "nextPrayer": "Next prayer",
+    "remaining": "Remaining",
+    "then": "Then",
     "locating": "Finding your location",
     "locationUnavailable": "Location unavailable"
   },
@@ -1063,7 +1067,16 @@
     "dashboard": "Dashboard",
     "dashboardSubtitle": "Manage all content that appears on the Sirat frontend.",
     "settings": "Site Settings",
-    "settingsSubtitle": "Brand, hero, and footer content shown on the public site.",
+    "settingsSubtitle": "Brand, hero, homepage modules, and footer content shown on the public site.",
+    "moduleImages": "Homepage module images",
+    "moduleImagesHint": "Change the images shown in the homepage horizontal modules strip. Upload a file or paste an image URL, then save settings.",
+    "moduleImageUrl": "Image URL",
+    "uploadImage": "Upload",
+    "uploading": "Uploading…",
+    "resetDefault": "Reset default",
+    "moduleImageUploaded": "Image uploaded — click Save settings to apply",
+    "moduleImageInvalid": "Please choose an image file",
+    "moduleImageTooLarge": "Image must be under 4MB",
     "viewSite": "View site",
     "logout": "Logout",
     "loading": "Loading…",
@@ -1130,5 +1143,12 @@
       "tasbihPresets": { "label": "Tasbih Presets", "description": "Dhikr presets for the digital tasbih" },
       "forumPosts": { "label": "Forum", "description": "Questions and discussions on the Forum page" }
     }
+  },
+  "pwa": {
+    "installTitle": "Install Sirat",
+    "installBody": "Add to your home screen for quick access and offline reading.",
+    "install": "Install",
+    "notNow": "Not now",
+    "dismiss": "Dismiss"
   }
 }

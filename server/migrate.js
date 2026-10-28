@@ -35,6 +35,21 @@ async function ensureSortOrder(conn, database) {
   }
 }
 
+async function ensureModuleImagesColumn(conn, database) {
+  const [cols] = await conn.query(
+    `SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = ? AND TABLE_NAME = 'site_settings' AND COLUMN_NAME = 'module_images'`,
+    [database]
+  );
+  if (!cols.length) {
+    await conn.query(
+      `ALTER TABLE \`${database}\`.site_settings
+       ADD COLUMN module_images JSON NOT NULL DEFAULT (JSON_OBJECT()) AFTER footer`
+    );
+    console.log("  + added module_images to site_settings");
+  }
+}
+
 async function migrate() {
   const { database, ...serverConfig } = dbConfig;
   const conn = await mysql.createConnection({
@@ -47,6 +62,7 @@ async function migrate() {
     await conn.query(schema);
     console.log(`MySQL schema applied for database "${database}".`);
     await ensureSortOrder(conn, database);
+    await ensureModuleImagesColumn(conn, database);
   } finally {
     await conn.end();
   }

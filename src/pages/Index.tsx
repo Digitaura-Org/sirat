@@ -1,17 +1,25 @@
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
-  BookOpen, Clock, Baby, Play, BookMarked, Users, Lightbulb, ArrowRight, Star
+  Lightbulb, ArrowRight, MapPin, Timer,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Layout from "@/components/Layout";
-import SectionCard from "@/components/SectionCard";
-import PrayerTimes from "@/components/PrayerTimes";
-import VerseOfTheDay from "@/components/VerseOfTheDay";
-import QiblaCompass from "@/components/QiblaCompass";
-import heroBg from "@/assets/hero-bg.jpg";
 import kidsImg from "@/assets/kids-learning.png";
 import { useContent, useSettings } from "@/hooks/useContent";
+import { usePrayerHeroImage } from "@/hooks/usePrayerHeroImage";
+import { PRAYER_ARABIC } from "@/lib/prayerPeriod";
+import {
+  HOME_MODULE_KEYS,
+  HOME_MODULE_NAV_KEYS,
+  HOME_MODULE_PATHS,
+  type HomeModuleKey,
+  resolveModuleImage,
+} from "@/lib/homeModules";
+
+interface SiteSettings {
+  moduleImages?: Partial<Record<HomeModuleKey, string>>;
+}
 
 interface DailyItem {
   id?: string;
@@ -21,29 +29,34 @@ interface DailyItem {
   source: string;
 }
 
-interface SiteSettings {
-  hero?: {
-    badge?: string;
-    title?: string;
-    titleHighlight?: string;
-    arabicVerse?: string;
-    subtitle?: string;
-  };
-}
-
 const Index = () => {
-  const { t } = useTranslation();
-  const { data: settings } = useSettings<SiteSettings>();
-  const hero = settings?.hero;
+  const { t, i18n } = useTranslation();
+  const isArabic = i18n.language?.startsWith("ar");
+  const {
+    period: prayerPeriod,
+    image: heroImage,
+    locationLabel,
+    nextPrayer,
+    nextPrayerTime,
+    countdown,
+    followingPrayer,
+    followingPrayerTime,
+    loading: prayerLoading,
+  } = usePrayerHeroImage();
+  const nextPrayerLabel = isArabic ? PRAYER_ARABIC[nextPrayer] : nextPrayer;
+  const followingPrayerLabel = followingPrayer
+    ? isArabic
+      ? PRAYER_ARABIC[followingPrayer]
+      : followingPrayer
+    : "";
 
-  const sections = [
-    { icon: <BookOpen className="w-6 h-6" />, title: t("sections.learnIslam"), description: t("sections.learnIslamDesc"), link: "/learn" },
-    { icon: <Clock className="w-6 h-6" />, title: t("sections.timeline"), description: t("sections.timelineDesc"), link: "/timeline" },
-    { icon: <Baby className="w-6 h-6" />, title: t("sections.kidsZone"), description: t("sections.kidsZoneDesc"), link: "/kids" },
-    { icon: <Play className="w-6 h-6" />, title: t("sections.animations"), description: t("sections.animationsDesc"), link: "/animations" },
-    { icon: <BookMarked className="w-6 h-6" />, title: t("sections.quran"), description: t("sections.quranDesc"), link: "/quran" },
-    { icon: <Users className="w-6 h-6" />, title: t("sections.scholars"), description: t("sections.scholarsDesc"), link: "/scholars" },
-  ];
+  const { data: siteSettings } = useSettings<SiteSettings>({});
+  const modules = HOME_MODULE_KEYS.map((key) => ({
+    key,
+    label: t(`nav.${HOME_MODULE_NAV_KEYS[key]}`),
+    path: HOME_MODULE_PATHS[key],
+    image: resolveModuleImage(key, siteSettings?.moduleImages),
+  }));
 
   const fallbackKnowledge: DailyItem[] = [
     { category: t("dailyKnowledge.hadithCategory"), text: "\"The best among you are those who learn the Quran and teach it.\"", arabic: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ", source: "Sahih al-Bukhari" },
@@ -55,87 +68,125 @@ const Index = () => {
 
   return (
     <Layout>
-      {/* Hero */}
-      <section className="relative overflow-hidden min-h-[85vh] flex items-center">
+      {/* Hero — background follows current prayer period */}
+      <section className="relative overflow-hidden min-h-[35vh] flex items-center m-5 rounded-[40px]">
         <div className="absolute inset-0">
-          <img src={heroBg} alt="Islamic geometric art" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-foreground/85 via-foreground/65 to-foreground/20 rtl:bg-gradient-to-l" />
+          <AnimatePresence mode="sync" initial={false}>
+            <motion.img
+              key={prayerPeriod}
+              src={heroImage}
+              alt={`${prayerPeriod} sky`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.2, ease: "easeInOut" }}
+              className="absolute inset-0 w-full h-full object-cover object-center scale-105"
+            />
+          </AnimatePresence>
+          <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/25 to-foreground/35" />
         </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-2xl">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/20 text-accent text-sm font-medium mb-6 backdrop-blur-sm border border-accent/20">
-                <Star className="w-4 h-4" /> {hero?.badge || t("hero.badge")}
-              </span>
-              <h1 className="font-display text-5xl md:text-7xl font-bold text-primary-foreground leading-tight mb-4">
-                {hero?.title || t("hero.title")}{" "}
-                <span className="text-gradient-gold">{hero?.titleHighlight || t("hero.titleHighlight")}</span>
-              </h1>
-              <p className="font-arabic text-xl text-accent/90 mb-4" dir="rtl" lang="ar">
-                {hero?.arabicVerse || t("hero.arabicVerse")}
-              </p>
-              <p className="text-lg text-primary-foreground/80 leading-relaxed mb-8 max-w-lg">
-                {hero?.subtitle || t("hero.subtitle")}
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Link
-                  to="/learn"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg gradient-gold text-accent-foreground font-semibold hover:opacity-90 transition-opacity shadow-lg"
-                >
-                  {t("hero.startLearning")} <ArrowRight className="w-5 h-5 rtl:rotate-180" />
-                </Link>
-                <Link
-                  to="/kids"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary-foreground/10 text-primary-foreground border border-primary-foreground/20 font-semibold hover:bg-primary-foreground/20 transition-colors backdrop-blur-sm"
-                >
-                  {t("hero.kidsZone")} <Baby className="w-5 h-5" />
-                </Link>
+        <div className="container mx-auto px-4 relative z-10 py-16">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="max-w-xl mx-auto text-center text-primary-foreground"
+          >
+            {prayerLoading ? (
+              <div className="space-y-3">
+                <div className="h-8 w-56 mx-auto rounded bg-primary-foreground/15 animate-pulse" />
+                <div className="h-12 w-36 mx-auto rounded bg-primary-foreground/15 animate-pulse" />
+                <div className="h-6 w-28 mx-auto rounded bg-primary-foreground/15 animate-pulse" />
               </div>
-            </motion.div>
-          </div>
+            ) : (
+              <>
+                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mb-3">
+                  <h1
+                    className={`text-4xl md:text-5xl font-bold tracking-tight ${isArabic ? "font-arabic" : "font-display"}`}
+                    dir={isArabic ? "rtl" : undefined}
+                    lang={isArabic ? "ar" : undefined}
+                  >
+                    {nextPrayerLabel}
+                  </h1>
+                  <span className="inline-flex items-center gap-1.5 text-sm md:text-base text-primary-foreground/85">
+                    <MapPin className="w-4 h-4 shrink-0" />
+                    {locationLabel || t("prayerTimes.locationUnavailable")}
+                  </span>
+                </div>
+
+                <p className="font-mono text-5xl md:text-6xl font-semibold tabular-nums tracking-wide mb-3">
+                  {nextPrayerTime || "--:--"}
+                </p>
+
+                {countdown && (
+                  <p className="inline-flex items-center gap-2 text-lg md:text-xl text-primary-foreground/90 mb-6">
+                    <Timer className="w-5 h-5" />
+                    <span className="opacity-80">{t("prayerTimes.remaining")}</span>
+                    <span className="font-mono tabular-nums font-semibold">{countdown}</span>
+                  </p>
+                )}
+
+                {followingPrayer && (
+                  <p className="text-sm md:text-base text-primary-foreground/75">
+                    {t("prayerTimes.nextPrayer")}:{" "}
+                    <span
+                      className={`font-semibold text-primary-foreground ${isArabic ? "font-arabic" : ""}`}
+                      dir={isArabic ? "rtl" : undefined}
+                      lang={isArabic ? "ar" : undefined}
+                    >
+                      {followingPrayerLabel}
+                    </span>
+                    {followingPrayerTime && (
+                      <span className="font-mono ms-2 tabular-nums">{followingPrayerTime}</span>
+                    )}
+                  </p>
+                )}
+              </>
+            )}
+          </motion.div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-background to-transparent" />
       </section>
 
-      {/* Prayer Times & Sections Grid */}
-      <section className="py-20 islamic-pattern relative">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-4 gap-8">
-            <div className="lg:col-span-1 space-y-6">
-              <PrayerTimes />
-              <QiblaCompass />
-              <VerseOfTheDay />
-            </div>
-            <div className="lg:col-span-3">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="text-center mb-14"
+      {/* App modules — horizontal scroll */}
+      <section className="pt-2 pb-6">
+        <div className="container mx-auto px-4 mb-3">
+          <h2 className="font-display text-lg font-bold text-foreground">
+            {t("sections.exploreTitle")}
+          </h2>
+          <p className="text-sm text-muted-foreground">{t("sections.exploreSubtitle")}</p>
+        </div>
+        <div
+          className="flex gap-3 overflow-x-auto px-4 pb-2 scroll-smooth snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          dir={isArabic ? "rtl" : "ltr"}
+        >
+          {modules.map((mod, i) => (
+            <motion.div
+              key={mod.path}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: Math.min(i * 0.04, 0.4) }}
+              className="snap-start shrink-0"
+            >
+              <Link
+                to={mod.path}
+                className="islamic-card group flex w-[7.5rem] flex-col overflow-hidden transition-colors hover:border-primary/40"
               >
-                <div className="flex justify-center mb-4">
-                  <svg width="120" height="24" viewBox="0 0 120 24" className="text-accent">
-                    <path d="M0 12 Q15 0 30 12 Q45 24 60 12 Q75 0 90 12 Q105 24 120 12" fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.5" />
-                    <circle cx="60" cy="12" r="3" fill="currentColor" opacity="0.6" />
-                  </svg>
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
+                  <img
+                    src={mod.image}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-foreground/35 to-transparent" />
                 </div>
-                <h2 className="font-display text-4xl font-bold text-foreground mb-3">{t("sections.exploreTitle")}</h2>
-                <p className="text-muted-foreground max-w-md mx-auto">{t("sections.exploreSubtitle")}</p>
-                <div className="ornamental-divider max-w-xs mx-auto mt-4">
-                  <span className="text-accent text-sm">✦</span>
-                </div>
-              </motion.div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                {sections.map((s, i) => (
-                  <SectionCard key={s.title} {...s} delay={i * 0.1} />
-                ))}
-              </div>
-            </div>
-          </div>
+                <span className="line-clamp-2 min-h-[2.25rem] px-2 py-2 text-center text-[11px] font-semibold leading-tight text-foreground">
+                  {mod.label}
+                </span>
+              </Link>
+            </motion.div>
+          ))}
         </div>
       </section>
 
