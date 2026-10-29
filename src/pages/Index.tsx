@@ -24,6 +24,7 @@ interface SiteSettings {
 interface DailyItem {
   id?: string;
   category: string;
+  categoryAr?: string;
   text: string;
   arabic: string;
   source: string;
@@ -247,12 +248,18 @@ const Index = () => {
                 className="islamic-card p-6 text-center group hover-lift"
               >
                 <span className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4">
-                  {item.category}
+                  {isArabic ? item.categoryAr || item.category : item.category}
                 </span>
-                <p className="font-arabic text-xl text-accent mb-3 leading-relaxed" dir="rtl" lang="ar">
-                  {item.arabic}
-                </p>
-                <p className="font-display text-base text-foreground leading-relaxed mb-3">{item.text}</p>
+                {item.arabic ? (
+                  <p className="font-arabic text-xl text-accent mb-3 leading-relaxed" dir="rtl" lang="ar">
+                    {item.arabic}
+                  </p>
+                ) : null}
+                {!isArabic || !item.arabic ? (
+                  <p className="font-display text-base text-foreground leading-relaxed mb-3">{item.text}</p>
+                ) : item.text ? (
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-3">{item.text}</p>
+                ) : null}
                 <p className="text-sm text-muted-foreground">— {item.source}</p>
               </motion.div>
             ))}

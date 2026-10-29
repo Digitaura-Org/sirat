@@ -9,8 +9,11 @@ import { useContent } from "@/hooks/useContent";
 interface BlogPost {
   id: string;
   title: string;
+  titleAr?: string;
   excerpt: string;
+  excerptAr?: string;
   category: string;
+  categoryAr?: string;
   date: string;
   readTime: string;
 }
@@ -31,18 +34,24 @@ const BlogPage = () => {
     const source = apiPosts.length ? apiPosts : i18nPosts;
     return source.map((post) => {
       const localized = byId[post.id];
-      return localized
+      const base = localized
         ? {
             ...post,
             title: localized.title,
             excerpt: localized.excerpt,
             category: localized.category,
-            date: localized.date,
-            readTime: localized.readTime,
+            date: localized.date || post.date,
+            readTime: localized.readTime || post.readTime,
           }
         : post;
+      return {
+        ...base,
+        title: isArabic ? base.titleAr || base.title : base.title,
+        excerpt: isArabic ? base.excerptAr || base.excerpt : base.excerpt,
+        category: isArabic ? base.categoryAr || base.category : base.category,
+      };
     });
-  }, [apiPosts, i18nPosts]);
+  }, [apiPosts, i18nPosts, isArabic]);
 
   return (
     <Layout>

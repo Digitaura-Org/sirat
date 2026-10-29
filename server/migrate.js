@@ -50,6 +50,29 @@ async function ensureModuleImagesColumn(conn, database) {
   }
 }
 
+async function ensureScholarLocaleColumns(conn, database) {
+  const needed = [
+    ["era_ar", "VARCHAR(100) NULL", "era"],
+    ["title_ar", "VARCHAR(255) NULL", "title"],
+    ["bio_ar", "TEXT NULL", "bio"],
+    ["contributions_ar", "JSON NULL", "contributions"],
+  ];
+  for (const [column, type, after] of needed) {
+    const [cols] = await conn.query(
+      `SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
+       WHERE TABLE_SCHEMA = ? AND TABLE_NAME = 'scholars' AND COLUMN_NAME = ?`,
+      [database, column]
+    );
+    if (!cols.length) {
+      await conn.query(
+        `ALTER TABLE \`${database}\`.scholars
+         ADD COLUMN \`${column}\` ${type} AFTER \`${after}\``
+      );
+      console.log(`  + added ${column} to scholars`);
+    }
+  }
+}
+
 async function migrate() {
   const { database, ...serverConfig } = dbConfig;
   const conn = await mysql.createConnection({
@@ -63,6 +86,7 @@ async function migrate() {
     console.log(`MySQL schema applied for database "${database}".`);
     await ensureSortOrder(conn, database);
     await ensureModuleImagesColumn(conn, database);
+    await ensureScholarLocaleColumns(conn, database);
   } finally {
     await conn.end();
   }

@@ -28,6 +28,7 @@ interface IslamicEvent {
   name: string;
   nameAr: string;
   description: string;
+  descriptionAr?: string;
   color: string;
 }
 
@@ -219,7 +220,9 @@ const HijriCalendarPage = () => {
                           {event.day} {monthName}
                         </span>
                       </div>
-                      <p className="text-sm text-muted-foreground mt-0.5">{event.description}</p>
+                      <p className="text-sm text-muted-foreground mt-0.5">
+                        {isAr ? event.descriptionAr || event.description : event.description}
+                      </p>
                     </div>
                   </motion.div>
                 ))}

@@ -5,6 +5,7 @@ import { ArrowLeft, Volume2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Layout from "@/components/Layout";
 import IslamicQuiz from "@/components/IslamicQuiz";
+import KidsProphetStories from "@/components/KidsProphetStories";
 import MiniGames from "@/components/MiniGames";
 import { Button } from "@/components/ui/button";
 import { useArabicSpeech } from "@/hooks/useArabicSpeech";
@@ -24,10 +25,6 @@ const KidsActivityPage = () => {
     return <Navigate to="/kids" replace />;
   }
 
-  const prophetStories = t("kids.prophetStoriesData", { returnObjects: true }) as {
-    name: string;
-    summary: string;
-  }[];
   const companionStories = t("kids.companionStoriesData", { returnObjects: true }) as {
     name: string;
     summary: string;
@@ -46,22 +43,7 @@ const KidsActivityPage = () => {
   const renderContent = (key: KidsActivityKey) => {
     switch (key) {
       case "prophets":
-        return (
-          <div className="grid sm:grid-cols-2 gap-4">
-            {prophetStories.map((story, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.05 }}
-                className="islamic-card border border-border rounded-xl p-5"
-              >
-                <h4 className="font-display text-lg font-bold text-foreground mb-1">{story.name}</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">{story.summary}</p>
-              </motion.div>
-            ))}
-          </div>
-        );
+        return <KidsProphetStories />;
       case "companions":
         return (
           <div className="grid sm:grid-cols-2 gap-4">

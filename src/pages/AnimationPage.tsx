@@ -13,7 +13,9 @@ import { useContent } from "@/hooks/useContent";
 interface VideoItem {
   id: string;
   title: string;
+  titleAr?: string;
   category: string;
+  categoryAr?: string;
   duration: string;
   views: string;
   thumbnail: string;
@@ -52,9 +54,11 @@ const AnimationPage = () => {
   const [selectedVideo, setSelectedVideo] = useState<VideoItem | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isArabic = i18n.language?.startsWith("ar");
   const { data: videos = fallbackVideos } = useContent<VideoItem>("videos", fallbackVideos);
   const filtered = active === "All" ? videos : videos.filter(v => v.category === active);
+  const videoTitle = (v: VideoItem) => (isArabic ? v.titleAr || v.title : v.title);
 
   return (
     <Layout>
@@ -102,7 +106,7 @@ const AnimationPage = () => {
                 >
                   <div className="islamic-card overflow-hidden hover-lift transition-shadow hover:shadow-lg">
                     <div className="relative aspect-video overflow-hidden">
-                      <img src={video.thumbnail} alt={video.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      <img src={video.thumbnail} alt={videoTitle(video)} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                       <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/30 transition-colors flex items-center justify-center">
                         <div className="w-12 h-12 rounded-full bg-primary/90 flex items-center justify-center opacity-0 group-hover:opacity-100 scale-75 group-hover:scale-100 transition-all">
                           <Play className="w-5 h-5 text-primary-foreground ml-0.5" />
@@ -111,8 +115,12 @@ const AnimationPage = () => {
                       <div className="absolute bottom-2 right-2 bg-foreground/80 text-background text-xs px-2 py-0.5 rounded">{video.duration}</div>
                     </div>
                     <div className="p-4">
-                      <Badge variant="secondary" className="mb-2 text-xs">{t(categoryKeys[video.category] || video.category)}</Badge>
-                      <h3 className="font-display font-semibold text-foreground leading-snug line-clamp-2 mb-2">{video.title}</h3>
+                      <Badge variant="secondary" className="mb-2 text-xs">
+                        {isArabic && video.categoryAr
+                          ? video.categoryAr
+                          : t(categoryKeys[video.category] || video.category)}
+                      </Badge>
+                      <h3 className="font-display font-semibold text-foreground leading-snug line-clamp-2 mb-2">{videoTitle(video)}</h3>
                       <div className="flex items-center gap-3 text-xs text-muted-foreground">
                         <span className="flex items-center gap-1"><Eye className="w-3.5 h-3.5" />{video.views}</span>
                         <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" />{video.duration}</span>
@@ -136,7 +144,7 @@ const AnimationPage = () => {
           {selectedVideo && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
               <div className="relative aspect-video bg-foreground/5 overflow-hidden">
-                <img src={selectedVideo.thumbnail} alt={selectedVideo.title} className="w-full h-full object-cover" />
+                <img src={selectedVideo.thumbnail} alt={videoTitle(selectedVideo)} className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-foreground/40 flex items-center justify-center">
                   <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }} onClick={() => setIsPlaying(!isPlaying)} className="w-20 h-20 rounded-full bg-primary/90 backdrop-blur-sm flex items-center justify-center shadow-lg">
                     {isPlaying ? <Pause className="w-8 h-8 text-primary-foreground" /> : <Play className="w-8 h-8 text-primary-foreground ml-1" />}
@@ -148,9 +156,13 @@ const AnimationPage = () => {
               </div>
               <div className="p-5 space-y-4">
                 <div>
-                  <h2 className="font-display text-xl font-bold text-foreground">{selectedVideo.title}</h2>
+                  <h2 className="font-display text-xl font-bold text-foreground">{videoTitle(selectedVideo)}</h2>
                   <div className="flex items-center gap-3 mt-1.5 text-sm text-muted-foreground">
-                    <Badge variant="secondary">{t(categoryKeys[selectedVideo.category] || selectedVideo.category)}</Badge>
+                    <Badge variant="secondary">
+                      {isArabic && selectedVideo.categoryAr
+                        ? selectedVideo.categoryAr
+                        : t(categoryKeys[selectedVideo.category] || selectedVideo.category)}
+                    </Badge>
                     <span className="flex items-center gap-1"><Eye className="w-3.5 h-3.5" />{selectedVideo.views} {t("animation.views")}</span>
                     <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" />{selectedVideo.duration}</span>
                   </div>
