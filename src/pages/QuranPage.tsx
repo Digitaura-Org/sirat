@@ -13,6 +13,7 @@ import {
   Settings2,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
 import Layout from "@/components/Layout";
 import IslamicHeader from "@/components/IslamicHeader";
 import SurahSelector from "@/components/SurahSelector";
@@ -146,7 +147,15 @@ const AyahList = ({
   );
 };
 
+/** `/quran?surah=18` deep-links straight into a surah. */
+function surahFromUrl(): number | null {
+  if (typeof window === "undefined") return null;
+  const n = Number(new URLSearchParams(window.location.search).get("surah"));
+  return Number.isInteger(n) && n >= 1 && n <= 114 ? n : null;
+}
+
 function initialQuranTab(): QuranTab {
+  if (surahFromUrl()) return "read";
   try {
     const raw = localStorage.getItem("sirat-reading-progress");
     return raw ? "read" : "browse";
@@ -156,6 +165,8 @@ function initialQuranTab(): QuranTab {
 }
 
 function initialSurah(): number {
+  const fromUrl = surahFromUrl();
+  if (fromUrl) return fromUrl;
   try {
     const raw = localStorage.getItem("sirat-reading-progress");
     if (!raw) return 1;
@@ -189,6 +200,17 @@ const QuranPage = () => {
   useEffect(() => {
     setTafsirEdition(defaultEditionForLanguage(isArabic ? "ar" : "en"));
   }, [isArabic]);
+
+  // Follow `?surah=` changes while already on this page (e.g. from global search).
+  const { search } = useLocation();
+  useEffect(() => {
+    const n = Number(new URLSearchParams(search).get("surah"));
+    if (Number.isInteger(n) && n >= 1 && n <= 114) {
+      setSelectedSurah(n);
+      setPrimary("quran");
+      setQuranTab("read");
+    }
+  }, [search]);
 
   const { currentAyah, isPlaying, progress, playAyah, togglePlay, stop } = useAudioPlayer(
     surahData?.ayahs ?? []

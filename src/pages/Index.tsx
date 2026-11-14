@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Layout from "@/components/Layout";
+import HomeQuickActions from "@/components/HomeQuickActions";
 import kidsImg from "@/assets/kids-learning.png";
 import { useContent, useSettings } from "@/hooks/useContent";
 import { usePrayerHeroImage } from "@/hooks/usePrayerHeroImage";
@@ -70,7 +71,7 @@ const Index = () => {
   return (
     <Layout>
       {/* Hero — background follows current prayer period */}
-      <section className="relative overflow-hidden min-h-[35vh] flex items-center m-5 rounded-[40px]">
+      <section className="relative overflow-hidden min-h-[35vh] flex items-center mx-3 my-4 sm:m-5 rounded-[2rem] sm:rounded-[2.5rem] shadow-xl">
         <div className="absolute inset-0">
           <AnimatePresence mode="sync" initial={false}>
             <motion.img
@@ -84,20 +85,20 @@ const Index = () => {
               className="absolute inset-0 w-full h-full object-cover object-center scale-105"
             />
           </AnimatePresence>
-          <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/25 to-foreground/35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--night)/0.85)] via-[hsl(var(--night)/0.3)] to-[hsl(var(--emerald)/0.35)]" />
         </div>
         <div className="container mx-auto px-4 relative z-10 py-16">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="max-w-xl mx-auto text-center text-primary-foreground"
+            className="max-w-xl mx-auto text-center text-white"
           >
             {prayerLoading ? (
               <div className="space-y-3">
-                <div className="h-8 w-56 mx-auto rounded bg-primary-foreground/15 animate-pulse" />
-                <div className="h-12 w-36 mx-auto rounded bg-primary-foreground/15 animate-pulse" />
-                <div className="h-6 w-28 mx-auto rounded bg-primary-foreground/15 animate-pulse" />
+                <div className="h-8 w-56 mx-auto rounded bg-white/15 animate-pulse" />
+                <div className="h-12 w-36 mx-auto rounded bg-white/15 animate-pulse" />
+                <div className="h-6 w-28 mx-auto rounded bg-white/15 animate-pulse" />
               </div>
             ) : (
               <>
@@ -109,7 +110,7 @@ const Index = () => {
                   >
                     {nextPrayerLabel}
                   </h1>
-                  <span className="inline-flex items-center gap-1.5 text-sm md:text-base text-primary-foreground/85">
+                  <span className="inline-flex items-center gap-1.5 text-sm md:text-base text-white/85">
                     <MapPin className="w-4 h-4 shrink-0" />
                     {locationLabel || t("prayerTimes.locationUnavailable")}
                   </span>
@@ -120,7 +121,7 @@ const Index = () => {
                 </p>
 
                 {countdown && (
-                  <p className="inline-flex items-center gap-2 text-lg md:text-xl text-primary-foreground/90 mb-6">
+                  <p className="inline-flex items-center gap-2 text-lg md:text-xl text-white/90 mb-6">
                     <Timer className="w-5 h-5" />
                     <span className="opacity-80">{t("prayerTimes.remaining")}</span>
                     <span className="font-mono tabular-nums font-semibold">{countdown}</span>
@@ -128,10 +129,10 @@ const Index = () => {
                 )}
 
                 {followingPrayer && (
-                  <p className="text-sm md:text-base text-primary-foreground/75">
+                  <p className="text-sm md:text-base text-white/75">
                     {t("prayerTimes.nextPrayer")}:{" "}
                     <span
-                      className={`font-semibold text-primary-foreground ${isArabic ? "font-arabic" : ""}`}
+                      className={`font-semibold text-white ${isArabic ? "font-arabic" : ""}`}
                       dir={isArabic ? "rtl" : undefined}
                       lang={isArabic ? "ar" : undefined}
                     >
@@ -147,6 +148,8 @@ const Index = () => {
           </motion.div>
         </div>
       </section>
+
+      <HomeQuickActions />
 
       {/* App modules — horizontal scroll */}
       <section className="pt-2 pb-6">

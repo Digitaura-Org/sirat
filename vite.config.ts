@@ -40,8 +40,8 @@ export default defineConfig({
         short_name: "Sirat",
         description:
           "Explore authentic Islamic knowledge — Quran, Hadith, Seerah, interactive quizzes, and animated stories for all ages.",
-        theme_color: "#2B6B4F",
-        background_color: "#F8F5F0",
+        theme_color: "#127A9C",
+        background_color: "#FBF8F3",
         display: "standalone",
         orientation: "any",
         start_url: "/",

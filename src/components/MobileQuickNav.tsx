@@ -24,24 +24,32 @@ import {
   Library,
   Hash,
   Clock,
+  Radio,
+  CalendarCheck,
+  Star,
 } from "lucide-react";
+import { useRadio } from "@/contexts/RadioContext";
 import { useTranslation } from "react-i18next";
 
-const PRIMARY_PATHS = new Set(["/", "/quran", "/salah", "/tasbih"]);
+const PRIMARY_PATHS = new Set(["/", "/quran", "/radio", "/salah"]);
 
 const MobileQuickNav = () => {
   const [moreOpen, setMoreOpen] = useState(false);
   const location = useLocation();
   const { t } = useTranslation();
+  const { status: radioStatus } = useRadio();
 
   const primaryTabs = [
     { label: t("nav.home"), path: "/", icon: Home },
     { label: t("nav.quranShort"), path: "/quran", icon: BookOpen },
+    { label: t("nav.radio"), path: "/radio", icon: Radio },
     { label: t("nav.salah"), path: "/salah", icon: Clock },
-    { label: t("nav.tasbih"), path: "/tasbih", icon: Hash },
   ];
 
   const moreLinks = [
+    { label: t("nav.khatmah"), path: "/khatmah", icon: CalendarCheck },
+    { label: t("nav.tasbih"), path: "/tasbih", icon: Hash },
+    { label: t("nav.names"), path: "/names", icon: Star },
     { label: t("nav.learn"), path: "/learn", icon: GraduationCap },
     { label: t("nav.timeline"), path: "/timeline", icon: History },
     { label: t("nav.kids"), path: "/kids", icon: Sparkles },
@@ -165,11 +173,21 @@ const MobileQuickNav = () => {
                 key={tab.path}
                 to={tab.path}
                 onClick={() => setMoreOpen(false)}
-                className={`flex flex-col items-center justify-center gap-0.5 px-1 transition-colors ${
+                aria-current={active ? "page" : undefined}
+                className={`relative flex flex-col items-center justify-center gap-0.5 px-1 transition-colors ${
                   active ? "text-primary" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <Icon className={`h-5 w-5 ${active ? "stroke-[2.25]" : ""}`} />
+                <span
+                  className={`relative flex h-7 w-12 items-center justify-center rounded-full transition-colors ${
+                    active ? "bg-primary/10" : ""
+                  }`}
+                >
+                  <Icon className={`h-5 w-5 ${active ? "stroke-[2.25]" : ""}`} />
+                  {tab.path === "/radio" && radioStatus === "playing" && (
+                    <span className="absolute top-0.5 end-2.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-card animate-pulse" />
+                  )}
+                </span>
                 <span className="max-w-full truncate text-[10px] font-semibold leading-tight">
                   {tab.label}
                 </span>
@@ -186,7 +204,9 @@ const MobileQuickNav = () => {
               isMoreActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            {moreOpen ? <X className="h-5 w-5" /> : <MoreHorizontal className="h-5 w-5" />}
+            <span className={`flex h-7 w-12 items-center justify-center rounded-full ${isMoreActive ? "bg-primary/10" : ""}`}>
+              {moreOpen ? <X className="h-5 w-5" /> : <MoreHorizontal className="h-5 w-5" />}
+            </span>
             <span className="max-w-full truncate text-[10px] font-semibold leading-tight">
               {t("nav.more")}
             </span>
