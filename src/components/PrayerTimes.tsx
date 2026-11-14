@@ -287,7 +287,7 @@ const PrayerTimes = () => {
       viewport={{ once: true }}
       className="islamic-card overflow-hidden"
     >
-      <div className="gradient-hero p-5 text-primary-foreground">
+      <div className="gradient-hero p-5 text-white">
         <div className="flex items-center justify-between mb-1">
           <div className="flex items-center gap-2">
             <Clock className="w-5 h-5" />

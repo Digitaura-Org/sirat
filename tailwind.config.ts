@@ -65,6 +65,8 @@ export default {
           light: "hsl(var(--emerald-light))",
         },
         cream: "hsl(var(--cream))",
+        lantern: "hsl(var(--lantern))",
+        night: "hsl(var(--night))",
         "warm-brown": "hsl(var(--warm-brown))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",

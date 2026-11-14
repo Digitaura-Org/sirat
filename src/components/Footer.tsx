@@ -14,7 +14,9 @@ const Footer = () => {
     ],
     [t("footer.explore")]: [
       { label: t("footer.quran"), path: "/quran" },
-      { label: t("footer.hadith"), path: "/quran" },
+      { label: t("nav.radio"), path: "/radio" },
+      { label: t("nav.khatmah"), path: "/khatmah" },
+      { label: t("nav.names"), path: "/names" },
       { label: t("footer.scholars"), path: "/scholars" },
       { label: t("footer.blog"), path: "/blog" },
     ],
@@ -44,7 +46,7 @@ const Footer = () => {
           <div className="space-y-4">
             <Link to="/" className="flex items-center gap-2.5">
               <div className="w-10 h-10 rounded-xl gradient-hero flex items-center justify-center shadow-md">
-                <span className="text-primary-foreground font-arabic font-bold text-xl">س</span>
+                <span className="text-white font-arabic font-bold text-xl">س</span>
               </div>
               <div className="flex flex-col">
                 <span className="font-display text-2xl font-bold text-foreground leading-tight">Sirat</span>

@@ -3,11 +3,16 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Moon, Sun, Search, Languages, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import CommandPalette from "./CommandPalette";
+import { useRadio } from "@/contexts/RadioContext";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const { status: radioStatus } = useRadio();
+  const radioLive = radioStatus === "playing";
   const moreRef = useRef<HTMLDivElement>(null);
   const [isDark, setIsDark] = useState(() => {
     if (typeof window !== "undefined") {
@@ -26,15 +31,19 @@ const Navbar = () => {
     { label: t("nav.home"), path: "/" },
     { label: t("nav.learn"), path: "/learn" },
     { label: t("nav.quran"), path: "/quran" },
-    { label: t("nav.timeline"), path: "/timeline" },
+    { label: t("nav.radio"), path: "/radio" },
+    { label: t("nav.salah"), path: "/salah" },
     { label: t("nav.kids"), path: "/kids" },
-    { label: t("nav.scholars"), path: "/scholars" },
   ];
 
   const moreLinks = [
+    { label: t("nav.khatmah"), path: "/khatmah" },
+    { label: t("nav.names"), path: "/names" },
     { label: t("nav.adhkar"), path: "/adhkar" },
     { label: t("nav.tasbih"), path: "/tasbih" },
     { label: t("nav.hijriCalendar"), path: "/hijri-calendar" },
+    { label: t("nav.timeline"), path: "/timeline" },
+    { label: t("nav.scholars"), path: "/scholars" },
     { label: t("nav.books"), path: "/books" },
     { label: t("nav.animations"), path: "/animations" },
     { label: t("nav.blog"), path: "/blog" },
@@ -85,7 +94,7 @@ const Navbar = () => {
 
   return (
     <>
-      <div className="bg-primary text-primary-foreground text-center py-1.5 text-sm">
+      <div className="gradient-night text-white text-center py-1.5 text-sm">
         <span className="font-arabic text-base" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</span>
       </div>
 
@@ -95,7 +104,7 @@ const Navbar = () => {
           <div className="flex items-center justify-between h-16">
             <Link to="/" className="flex items-center gap-2.5">
               <div className="w-10 h-10 rounded-xl gradient-hero flex items-center justify-center shadow-md">
-                <span className="text-primary-foreground font-arabic font-bold text-xl">س</span>
+                <span className="text-white font-arabic font-bold text-xl">س</span>
               </div>
               <div className="flex flex-col">
                 <span className="font-display text-2xl font-bold text-foreground leading-tight">Sirat</span>
@@ -109,12 +118,15 @@ const Navbar = () => {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`px-3 py-2 rounded-md text-sm font-medium transition-colors relative ${
+                  className={`px-2.5 xl:px-3 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors relative inline-flex items-center gap-1.5 ${
                     location.pathname === link.path
-                      ? "bg-primary text-primary-foreground"
+                      ? "bg-primary/10 text-primary"
                       : "text-muted-foreground hover:text-foreground hover:bg-muted"
                   }`}
                 >
+                  {link.path === "/radio" && radioLive && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-red-500 animate-pulse" aria-hidden />
+                  )}
                   {link.label}
                 </Link>
               ))}
@@ -123,9 +135,9 @@ const Navbar = () => {
               <div className="relative" ref={moreRef}>
                 <button
                   onClick={() => setMoreOpen(!moreOpen)}
-                  className={`px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-1 ${
+                  className={`px-2.5 xl:px-3 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors flex items-center gap-1 ${
                     isMoreActive
-                      ? "bg-primary text-primary-foreground"
+                      ? "bg-primary/10 text-primary"
                       : "text-muted-foreground hover:text-foreground hover:bg-muted"
                   }`}
                 >
@@ -140,14 +152,14 @@ const Navbar = () => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -4, scale: 0.97 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute top-full mt-1.5 end-0 w-52 bg-card border border-border rounded-xl shadow-lg overflow-hidden z-50"
+                      className="absolute top-full mt-2 end-0 w-[26rem] bg-popover border border-border rounded-2xl shadow-xl overflow-hidden z-50"
                     >
-                      <div className="py-1.5">
+                      <div className="grid grid-cols-2 gap-0.5 p-2">
                         {moreLinks.map((link) => (
                           <Link
                             key={link.path}
                             to={link.path}
-                            className={`block px-4 py-2.5 text-sm font-medium transition-colors ${
+                            className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                               location.pathname === link.path
                                 ? "bg-primary/10 text-primary"
                                 : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -172,11 +184,19 @@ const Navbar = () => {
                 <Languages className="w-5 h-5" />
                 <span className="hidden sm:inline">{isAr ? "EN" : "عربي"}</span>
               </button>
-              <button className="p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
-                <Search className="w-5 h-5" />
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                className="p-2 sm:ps-3 sm:pe-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted sm:border sm:border-border transition-colors flex items-center gap-2"
+                aria-label={t("search.open")}
+              >
+                <Search className="w-5 h-5 sm:w-4 sm:h-4" />
+                <span className="hidden xl:inline text-sm">{t("search.short")}</span>
+                <kbd className="hidden xl:inline rounded-md bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">Ctrl K</kbd>
               </button>
               <button
                 onClick={toggleDark}
+                aria-label={isDark ? t("search.lightMode") : t("search.darkMode")}
                 className="p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
               >
                 {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
@@ -261,6 +281,13 @@ const Navbar = () => {
           )}
         </AnimatePresence>
       </nav>
+      <CommandPalette
+        open={searchOpen}
+        onOpenChange={setSearchOpen}
+        isDark={isDark}
+        onToggleDark={toggleDark}
+        onToggleLang={toggleLang}
+      />
     </>
   );
 };

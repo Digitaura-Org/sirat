@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { Ayah } from "@/lib/quranApi";
+import { announcePlayback, onOtherPlayback } from "@/lib/mediaBus";
 
 export function useAudioPlayer(ayahs: Ayah[]) {
   const [currentAyah, setCurrentAyah] = useState<number | null>(null);
@@ -49,6 +50,7 @@ export function useAudioPlayer(ayahs: Ayah[]) {
 
       intervalRef.current = window.setInterval(updateProgress, 100);
 
+      announcePlayback("quran");
       audio.play().catch(() => {
         // Playback was interrupted, usually because the reciter changed.
       });
@@ -86,6 +88,7 @@ export function useAudioPlayer(ayahs: Ayah[]) {
       clearInterval_();
       setIsPlaying(false);
     } else {
+      announcePlayback("quran");
       audioRef.current.play();
       intervalRef.current = window.setInterval(updateProgress, 100);
       setIsPlaying(true);
@@ -99,6 +102,19 @@ export function useAudioPlayer(ayahs: Ayah[]) {
     setCurrentAyah(null);
     setProgress(0);
   }, []);
+
+  // Pause recitation when another source (e.g. Quran radio) starts.
+  useEffect(
+    () =>
+      onOtherPlayback("quran", () => {
+        if (audioRef.current && !audioRef.current.paused) {
+          audioRef.current.pause();
+          clearInterval_();
+          setIsPlaying(false);
+        }
+      }),
+    []
+  );
 
   useEffect(() => {
     return () => {

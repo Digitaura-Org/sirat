@@ -58,7 +58,7 @@ const AdminLogin = () => {
           {isAr ? "EN" : "ع"}
         </Button>
         <div className="text-center mb-8">
-          <div className="w-12 h-12 mx-auto mb-3 rounded-full gradient-hero flex items-center justify-center font-arabic text-xl text-primary-foreground">
+          <div className="w-12 h-12 mx-auto mb-3 rounded-full gradient-hero flex items-center justify-center font-arabic text-xl text-white">
             س
           </div>
           <h1 className="font-display text-2xl font-bold text-foreground">{t("admin.title")}</h1>

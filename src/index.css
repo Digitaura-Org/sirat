@@ -6,101 +6,111 @@
 
 @layer base {
   :root {
-    --background: 38 33% 97%;
-    --foreground: 160 25% 12%;
+    /* Sirat palette — Andalusian tilework: turquoise zellige, terracotta clay, light sand */
+    --background: 37 57% 97%;
+    --foreground: 203 29% 15%;
 
-    --card: 38 30% 95%;
-    --card-foreground: 160 25% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 203 29% 15%;
 
-    --popover: 38 33% 97%;
-    --popover-foreground: 160 25% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 203 29% 15%;
 
-    --primary: 153 40% 28%;
-    --primary-foreground: 38 33% 97%;
+    --primary: 195 79% 34%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 38 45% 88%;
-    --secondary-foreground: 160 25% 12%;
+    --secondary: 35 52% 93%;
+    --secondary-foreground: 203 29% 18%;
 
-    --muted: 38 25% 92%;
-    --muted-foreground: 160 10% 45%;
+    --muted: 35 35% 94%;
+    --muted-foreground: 203 14% 42%;
 
-    --accent: 43 72% 55%;
-    --accent-foreground: 160 25% 12%;
+    --accent: 17 56% 51%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 38 25% 85%;
-    --input: 38 25% 85%;
-    --ring: 153 40% 28%;
+    --border: 33 30% 88%;
+    --input: 33 26% 85%;
+    --ring: 195 79% 40%;
 
-    --radius: 0.75rem;
+    --radius: 0.875rem;
 
-    --sand: 38 45% 88%;
-    --sand-dark: 38 30% 78%;
-    --gold: 43 72% 55%;
-    --gold-light: 43 72% 75%;
-    --emerald: 153 40% 28%;
-    --emerald-light: 153 35% 45%;
-    --cream: 38 33% 97%;
-    --warm-brown: 25 30% 25%;
+    --sand: 35 52% 93%;
+    --sand-dark: 32 34% 82%;
+    --gold: 17 56% 51%;
+    --gold-light: 22 70% 74%;
+    --emerald: 195 79% 34%;
+    --emerald-light: 188 62% 44%;
+    --cream: 37 57% 97%;
+    --warm-brown: 18 35% 28%;
+    --night: 203 55% 13%;
+    --lantern: 30 90% 78%;
 
-    --sidebar-background: 38 30% 95%;
-    --sidebar-foreground: 160 25% 12%;
-    --sidebar-primary: 153 40% 28%;
-    --sidebar-primary-foreground: 38 33% 97%;
-    --sidebar-accent: 38 45% 88%;
-    --sidebar-accent-foreground: 160 25% 12%;
-    --sidebar-border: 38 25% 85%;
-    --sidebar-ring: 153 40% 28%;
+    --shadow-soft: 0 1px 2px hsl(203 29% 15% / 0.04), 0 8px 24px -12px hsl(195 79% 20% / 0.18);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 203 29% 15%;
+    --sidebar-primary: 195 79% 34%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 35 52% 93%;
+    --sidebar-accent-foreground: 203 29% 15%;
+    --sidebar-border: 33 30% 88%;
+    --sidebar-ring: 195 79% 40%;
   }
 
   .dark {
-    --background: 160 20% 8%;
-    --foreground: 38 30% 92%;
+    /* Deep ink night with glowing tile blue and warm clay */
+    --background: 199 35% 7%;
+    --foreground: 35 30% 92%;
 
-    --card: 160 18% 12%;
-    --card-foreground: 38 30% 92%;
+    --card: 201 37% 12%;
+    --card-foreground: 35 30% 92%;
 
-    --popover: 160 18% 12%;
-    --popover-foreground: 38 30% 92%;
+    --popover: 201 37% 12%;
+    --popover-foreground: 35 30% 92%;
 
-    --primary: 153 45% 42%;
-    --primary-foreground: 160 20% 8%;
+    --primary: 193 65% 54%;
+    --primary-foreground: 199 35% 7%;
 
-    --secondary: 160 15% 18%;
-    --secondary-foreground: 38 30% 92%;
+    --secondary: 201 30% 16%;
+    --secondary-foreground: 35 30% 92%;
 
-    --muted: 160 12% 16%;
-    --muted-foreground: 38 15% 55%;
+    --muted: 201 28% 15%;
+    --muted-foreground: 200 14% 64%;
 
-    --accent: 43 65% 50%;
-    --accent-foreground: 160 20% 8%;
+    --accent: 20 72% 63%;
+    --accent-foreground: 199 35% 7%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 160 12% 20%;
-    --input: 160 12% 20%;
-    --ring: 153 45% 42%;
+    --border: 201 25% 20%;
+    --input: 201 25% 22%;
+    --ring: 193 65% 54%;
 
-    --sand: 38 20% 20%;
-    --sand-dark: 38 15% 30%;
-    --gold: 43 65% 50%;
-    --gold-light: 43 50% 35%;
-    --emerald: 153 45% 42%;
-    --emerald-light: 153 35% 55%;
-    --cream: 160 20% 8%;
-    --warm-brown: 25 20% 70%;
+    --sand: 201 28% 15%;
+    --sand-dark: 201 22% 24%;
+    --gold: 20 72% 63%;
+    --gold-light: 20 45% 40%;
+    --emerald: 195 70% 32%;
+    --emerald-light: 190 60% 46%;
+    --cream: 199 35% 7%;
+    --warm-brown: 25 30% 74%;
+    --night: 203 55% 5%;
+    --lantern: 30 90% 76%;
 
-    --sidebar-background: 160 18% 10%;
-    --sidebar-foreground: 38 30% 92%;
-    --sidebar-primary: 153 45% 42%;
-    --sidebar-primary-foreground: 160 20% 8%;
-    --sidebar-accent: 160 15% 18%;
-    --sidebar-accent-foreground: 38 30% 92%;
-    --sidebar-border: 160 12% 20%;
-    --sidebar-ring: 153 45% 42%;
+    --shadow-soft: 0 1px 2px hsl(0 0% 0% / 0.3), 0 10px 30px -12px hsl(0 0% 0% / 0.6);
+
+    --sidebar-background: 201 37% 10%;
+    --sidebar-foreground: 35 30% 92%;
+    --sidebar-primary: 193 65% 54%;
+    --sidebar-primary-foreground: 199 35% 7%;
+    --sidebar-accent: 201 30% 16%;
+    --sidebar-accent-foreground: 35 30% 92%;
+    --sidebar-border: 201 25% 20%;
+    --sidebar-ring: 193 65% 54%;
   }
 }
 
@@ -141,17 +151,17 @@
 @layer components {
   /* Islamic geometric diamond pattern */
   .islamic-pattern {
-    /* background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c4a265' fill-opacity='0.08'%3E%3Cpath d='M30 0l30 30-30 30L0 30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); */
+    /* background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8643b' fill-opacity='0.08'%3E%3Cpath d='M30 0l30 30-30 30L0 30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); */
   }
 
   /* Star and crescent pattern */
   .islamic-stars-pattern {
-    /* background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c4a265' fill-opacity='0.06'%3E%3Cpath d='M40 0l10 30h-20l10-30zm0 80l-10-30h20l-10 30zm-40-40l30-10v20l-30-10zm80 0l-30 10v-20l30 10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); */
+    /* background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8643b' fill-opacity='0.06'%3E%3Cpath d='M40 0l10 30h-20l10-30zm0 80l-10-30h20l-10 30zm-40-40l30-10v20l-30-10zm80 0l-30 10v-20l30 10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); */
   }
 
   /* Interlocking geometric pattern */
   .islamic-geo-pattern {
-    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c4a265' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M50 0L100 50L50 100L0 50Z'/%3E%3Cpath d='M25 25L75 25L75 75L25 75Z'/%3E%3Ccircle cx='50' cy='50' r='20'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c8643b' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M50 0L100 50L50 100L0 50Z'/%3E%3Cpath d='M25 25L75 25L75 75L25 75Z'/%3E%3Ccircle cx='50' cy='50' r='20'/%3E%3C/g%3E%3C/svg%3E");
   }
 
   .islamic-border {
@@ -190,7 +200,7 @@
     background-image: linear-gradient(
       135deg,
       hsl(var(--gold)) 0%,
-      hsl(43 72% 45%) 100%
+      hsl(12 62% 42%) 100%
     );
   }
 
@@ -204,9 +214,36 @@
   }
 
   .glass-card {
-    @apply backdrop-blur-md border border-border;
-    background: hsl(var(--card) / 0.8);
+    @apply backdrop-blur-xl border border-border/70;
+    background: hsl(var(--card) / 0.78);
   }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* Deep night gradient used by the radio player & feature banners */
+  .gradient-night {
+    background:
+      radial-gradient(120% 120% at 100% 0%, hsl(var(--gold) / 0.22) 0%, transparent 45%),
+      radial-gradient(90% 90% at 0% 100%, hsl(var(--emerald-light) / 0.35) 0%, transparent 55%),
+      linear-gradient(160deg, hsl(var(--emerald)) 0%, hsl(var(--night)) 100%);
+  }
+
+  /* Animated equalizer bars for "now playing" */
+  .eq-bars {
+    @apply inline-flex items-end gap-[2px];
+    height: 14px;
+  }
+  .eq-bars > span {
+    width: 3px;
+    border-radius: 2px;
+    background: currentColor;
+    animation: eq 1s ease-in-out infinite;
+  }
+  .eq-bars > span:nth-child(2) { animation-delay: -0.35s; }
+  .eq-bars > span:nth-child(3) { animation-delay: -0.7s; }
+  .eq-bars.paused > span { animation-play-state: paused; height: 30%; }
 
   /* Islamic arch shape for card headers */
   .islamic-arch {
@@ -241,6 +278,7 @@
   .islamic-card {
     @apply bg-card border border-border rounded-xl overflow-hidden;
     position: relative;
+    box-shadow: var(--shadow-soft);
   }
   .islamic-card::before {
     content: '';
@@ -294,6 +332,9 @@
     box-shadow: 0 12px 40px -12px hsl(var(--emerald) / 0.2);
   }
 
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
   /* Shimmer for loading states */
   .shimmer-gold {
     background: linear-gradient(
@@ -305,4 +346,13 @@
     background-size: 200% 100%;
     animation: shimmer 2s linear infinite;
   }
+}
+
+@keyframes eq {
+  0%, 100% { height: 25%; }
+  50% { height: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-bars > span { animation: none; height: 60%; }
 }

@@ -25,6 +25,10 @@ import MosquePage from "./pages/MosquePage";
 import ForumPage from "./pages/ForumPage";
 import DailyChallengePage from "./pages/DailyChallengePage";
 import HistoryMapPage from "./pages/HistoryMapPage";
+import RadioPage from "./pages/RadioPage";
+import KhatmahPage from "./pages/KhatmahPage";
+import NamesOfAllahPage from "./pages/NamesOfAllahPage";
+import { RadioProvider } from "./contexts/RadioContext";
 import NotFound from "./pages/NotFound";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminLayout from "./pages/admin/AdminLayout";
@@ -36,6 +40,7 @@ const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
+    <RadioProvider>
     <TooltipProvider>
       <Toaster />
       <Sonner />
@@ -63,6 +68,9 @@ const App = () => (
           <Route path="/forum" element={<ForumPage />} />
           <Route path="/daily-challenges" element={<DailyChallengePage />} />
           <Route path="/history-map" element={<HistoryMapPage />} />
+          <Route path="/radio" element={<RadioPage />} />
+          <Route path="/khatmah" element={<KhatmahPage />} />
+          <Route path="/names" element={<NamesOfAllahPage />} />
 
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<AdminLayout />}>
@@ -75,6 +83,7 @@ const App = () => (
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
+    </RadioProvider>
   </QueryClientProvider>
 );
 
