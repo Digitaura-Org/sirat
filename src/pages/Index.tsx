@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   Lightbulb, ArrowRight, MapPin, Timer,
@@ -6,6 +6,7 @@ import {
 import { useTranslation } from "react-i18next";
 import Layout from "@/components/Layout";
 import HomeQuickActions from "@/components/HomeQuickActions";
+import PrayerSkyScene from "@/components/PrayerSkyScene";
 import kidsImg from "@/assets/kids-learning.png";
 import { useContent, useSettings } from "@/hooks/useContent";
 import { usePrayerHeroImage } from "@/hooks/usePrayerHeroImage";
@@ -35,8 +36,7 @@ const Index = () => {
   const { t, i18n } = useTranslation();
   const isArabic = i18n.language?.startsWith("ar");
   const {
-    period: prayerPeriod,
-    image: heroImage,
+    timings: prayerTimings,
     locationLabel,
     nextPrayer,
     nextPrayerTime,
@@ -73,26 +73,15 @@ const Index = () => {
       {/* Hero — background follows current prayer period */}
       <section className="relative overflow-hidden min-h-[35vh] flex items-center mx-3 my-4 sm:m-5 rounded-[2rem] sm:rounded-[2.5rem] shadow-xl">
         <div className="absolute inset-0">
-          <AnimatePresence mode="sync" initial={false}>
-            <motion.img
-              key={prayerPeriod}
-              src={heroImage}
-              alt={`${prayerPeriod} sky`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 1.2, ease: "easeInOut" }}
-              className="absolute inset-0 w-full h-full object-cover object-center scale-105"
-            />
-          </AnimatePresence>
-          <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--night)/0.85)] via-[hsl(var(--night)/0.3)] to-[hsl(var(--emerald)/0.35)]" />
+          <PrayerSkyScene times={prayerTimings} className="absolute inset-0" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.38)_0%,rgba(0,0,0,0.12)_55%,transparent_80%)]" />
         </div>
         <div className="container mx-auto px-4 relative z-10 py-16">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="max-w-xl mx-auto text-center text-white"
+            className="max-w-xl mx-auto text-center text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.45)]"
           >
             {prayerLoading ? (
               <div className="space-y-3">

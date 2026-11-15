@@ -356,3 +356,26 @@
 @media (prefers-reduced-motion: reduce) {
   .eq-bars > span { animation: none; height: 60%; }
 }
+
+/* ---- Live prayer sky scene ---- */
+@keyframes sky-drift {
+  from { transform: translateX(-320px); }
+  to { transform: translateX(1320px); }
+}
+@keyframes sky-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+@keyframes sky-meteor {
+  0%, 88% { transform: translate(780px, 40px) rotate(155deg); opacity: 0; }
+  90% { opacity: 1; }
+  100% { transform: translate(520px, 160px) rotate(155deg); opacity: 0; }
+}
+.sky-drift { animation: sky-drift 140s linear infinite; }
+.sky-twinkle { animation: sky-twinkle 3s ease-in-out infinite; transform-box: fill-box; }
+.sky-meteor { animation: sky-meteor 11s ease-in infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-drift, .sky-twinkle, .sky-meteor { animation: none; }
+  .sky-meteor { opacity: 0; }
+}

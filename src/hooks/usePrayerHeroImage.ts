@@ -19,7 +19,7 @@ const METHOD_BY_COUNTRY: Record<string, number> = {
 };
 const HANAFI_COUNTRIES = new Set(["PK", "IN", "BD", "AF"]);
 
-type Timings = Partial<Record<PrayerPeriod, string>>;
+type Timings = Partial<Record<PrayerPeriod | "Sunrise", string>>;
 
 async function locate(): Promise<{
   lat: number;
@@ -98,6 +98,7 @@ async function fetchTimings(lat: number, lon: number, countryCode: string): Prom
   const t = json.data.timings as Record<string, string>;
   return {
     Fajr: t.Fajr,
+    Sunrise: t.Sunrise,
     Dhuhr: t.Dhuhr,
     Asr: t.Asr,
     Maghrib: t.Maghrib,
@@ -182,6 +183,8 @@ export function usePrayerHeroImage() {
   return {
     period,
     image: getPrayerHeroImage(period),
+    /** Today's prayer + sunrise times (null until located). */
+    timings,
     locationLabel,
     nextPrayer,
     nextPrayerTime,
