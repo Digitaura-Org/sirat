@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="bg-books" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#DA7A4E"/><stop offset="1" stop-color="#8E3F22"/>
+    </linearGradient>
+    <radialGradient id="glow-books" cx="0.5" cy="0.55" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="pat-books" width="50" height="50" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.2">
+        <rect x="13" y="13" width="24" height="24"/><rect x="13" y="13" width="24" height="24" transform="rotate(45 25 25)"/>
+        <path d="M0 25 H8 M42 25 H50 M25 0 V8 M25 42 V50"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg-books)"/>
+  <rect width="400" height="300" fill="url(#pat-books)"/>
+  <path d="M110 300 V140 C110 70 150 34 200 26 C250 34 290 70 290 140 V300 Z" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFCF7A" stroke-opacity="0.35" stroke-width="2"/>
+  <ellipse cx="200" cy="165" rx="150" ry="110" fill="url(#glow-books)"/>
+  <g transform="translate(200 160) scale(1.05)">
+    <rect x="-70" y="56" width="140" height="8" rx="3" fill="#FBF1DE"/>
+    <rect x="-58" y="-26" width="24" height="82" rx="3" fill="#0E5F79"/><rect x="-30" y="-46" width="22" height="102" rx="3" fill="#FBF1DE"/>
+    <rect x="-4" y="-18" width="26" height="74" rx="3" fill="#0E5F79" fill-opacity=".8"/>
+    <rect x="30" y="-40" width="22" height="96" rx="3" fill="#FBF1DE" transform="rotate(14 41 56)"/>
+    <g stroke="#5A2512" stroke-opacity=".35" stroke-width="2"><path d="M-58 -12 h24 M-58 42 h24 M-30 -30 h22 M-30 40 h22 M-4 -4 h26"/></g></g>
+  <path d="M62 51 Q63.26 56.74 69 58 Q63.26 59.26 62 65 Q60.74 59.26 55 58 Q60.74 56.74 62 51 Z" fill="#FFCF7A" opacity="0.7"/>
+  <path d="M342 77 Q342.9 81.1 347 82 Q342.9 82.9 342 87 Q341.1 82.9 337 82 Q341.1 81.1 342 77 Z" fill="#FFFFFF" opacity="0.55"/>
+</svg>

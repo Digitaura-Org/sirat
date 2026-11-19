@@ -12,6 +12,7 @@ import { useContent, useSettings } from "@/hooks/useContent";
 import { usePrayerHeroImage } from "@/hooks/usePrayerHeroImage";
 import { PRAYER_ARABIC } from "@/lib/prayerPeriod";
 import {
+  DEFAULT_MODULE_IMAGES,
   HOME_MODULE_KEYS,
   HOME_MODULE_NAV_KEYS,
   HOME_MODULE_PATHS,
@@ -170,9 +171,15 @@ const Index = () => {
                     src={mod.image}
                     alt=""
                     loading="lazy"
+                    decoding="async"
+                    onError={(e) => {
+                      // Fall back to the bundled illustration if a photo fails to load.
+                      const img = e.currentTarget;
+                      const fallback = DEFAULT_MODULE_IMAGES[mod.key].replace(/\.webp$/, ".svg");
+                      if (!img.src.endsWith(fallback)) img.src = fallback;
+                    }}
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-foreground/35 to-transparent" />
                 </div>
                 <span className="line-clamp-2 min-h-[2.25rem] px-2 py-2 text-center text-[11px] font-semibold leading-tight text-foreground">
                   {mod.label}

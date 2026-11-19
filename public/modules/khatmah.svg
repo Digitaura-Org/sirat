@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="bg-khatmah" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F9EDD8"/><stop offset="1" stop-color="#E8CEA3"/>
+    </linearGradient>
+    <radialGradient id="glow-khatmah" cx="0.5" cy="0.55" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.45"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="pat-khatmah" width="50" height="50" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#127A9C" stroke-opacity="0.09" stroke-width="1.2">
+        <rect x="13" y="13" width="24" height="24"/><rect x="13" y="13" width="24" height="24" transform="rotate(45 25 25)"/>
+        <path d="M0 25 H8 M42 25 H50 M25 0 V8 M25 42 V50"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg-khatmah)"/>
+  <rect width="400" height="300" fill="url(#pat-khatmah)"/>
+  <path d="M110 300 V140 C110 70 150 34 200 26 C250 34 290 70 290 140 V300 Z" fill="#127A9C" fill-opacity="0.08" stroke="#FFCF7A" stroke-opacity="0" stroke-width="2"/>
+  <ellipse cx="200" cy="165" rx="150" ry="110" fill="url(#glow-khatmah)"/>
+  <g transform="translate(200 160) scale(1.05)">
+    <path d="M-66 -12 Q-34 -28 0 -14 L0 50 Q-34 36 -66 52 Z" fill="#127A9C"/>
+    <path d="M66 -12 Q34 -28 0 -14 L0 50 Q34 36 66 52 Z" fill="#127A9C"/>
+    <path d="M0 -14 V50" stroke="#0B3A4A" stroke-opacity=".35" stroke-width="2"/>
+    <circle cx="30" cy="-46" r="24" fill="#C8643B"/><path d="M19 -46 l8 8 l15 -16" stroke="#127A9C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <path d="M62 51 Q63.26 56.74 69 58 Q63.26 59.26 62 65 Q60.74 59.26 55 58 Q60.74 56.74 62 51 Z" fill="#C8643B" opacity="0.7"/>
+  <path d="M342 77 Q342.9 81.1 347 82 Q342.9 82.9 342 87 Q341.1 82.9 337 82 Q341.1 81.1 342 77 Z" fill="#127A9C" opacity="0.55"/>
+</svg>

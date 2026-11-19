@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="bg-adhkar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1C3746"/><stop offset="1" stop-color="#0A1418"/>
+    </linearGradient>
+    <radialGradient id="glow-adhkar" cx="0.5" cy="0.55" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="pat-adhkar" width="50" height="50" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#3FB6D6" stroke-opacity="0.08" stroke-width="1.2">
+        <rect x="13" y="13" width="24" height="24"/><rect x="13" y="13" width="24" height="24" transform="rotate(45 25 25)"/>
+        <path d="M0 25 H8 M42 25 H50 M25 0 V8 M25 42 V50"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg-adhkar)"/>
+  <rect width="400" height="300" fill="url(#pat-adhkar)"/>
+  <path d="M110 300 V140 C110 70 150 34 200 26 C250 34 290 70 290 140 V300 Z" fill="#3FB6D6" fill-opacity="0.1" stroke="#FFCF7A" stroke-opacity="0.35" stroke-width="2"/>
+  <ellipse cx="200" cy="165" rx="150" ry="110" fill="url(#glow-adhkar)"/>
+  <g transform="translate(200 160) scale(1.05)">
+    <path d="M12 -58 A58 58 0 1 0 12 58 A75.4 75.4 0 0 1 12 -58 Z" fill="#F6E7CF"/>
+    <path d="M36 -44 Q38.52 -32.52 50 -30 Q38.52 -27.48 36 -16 Q33.48 -27.48 22 -30 Q33.48 -32.52 36 -44 Z" fill="#3FB6D6"/><path d="M58 1 Q59.62 8.38 67 10 Q59.62 11.62 58 19 Q56.38 11.62 49 10 Q56.38 8.38 58 1 Z" fill="#3FB6D6"/><path d="M30 23 Q31.26 28.74 37 30 Q31.26 31.26 30 37 Q28.74 31.26 23 30 Q28.74 28.74 30 23 Z" fill="#F6E7CF"/></g>
+  <path d="M62 51 Q63.26 56.74 69 58 Q63.26 59.26 62 65 Q60.74 59.26 55 58 Q60.74 56.74 62 51 Z" fill="#FFCF7A" opacity="0.7"/>
+  <path d="M342 77 Q342.9 81.1 347 82 Q342.9 82.9 342 87 Q341.1 82.9 337 82 Q341.1 81.1 342 77 Z" fill="#FFFFFF" opacity="0.55"/>
+</svg>
