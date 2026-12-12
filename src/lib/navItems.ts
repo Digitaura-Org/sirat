@@ -1,3 +1,4 @@
+import { isHiddenPath } from "@/lib/hiddenSections";
 import {
   BookMarked,
   BookOpen,
@@ -14,7 +15,7 @@ import {
   Library,
   type LucideIcon,
   Map,
-  MessageCircle,
+  NotebookPen,
   Moon,
   Radio,
   Sparkles,
@@ -37,7 +38,7 @@ export interface NavItem {
 }
 
 /** Single source of truth for every user-facing page. */
-export const NAV_ITEMS: NavItem[] = [
+const ALL_NAV_ITEMS: NavItem[] = [
   { path: "/", navKey: "home", icon: Home, group: "core", keywords: "home الرئيسية" },
   { path: "/quran", navKey: "quranShort", icon: BookOpen, group: "core", keywords: "quran hadith mushaf القرآن الحديث مصحف" },
   { path: "/radio", navKey: "radio", icon: Radio, group: "core", keywords: "radio live stream listen إذاعة راديو استماع" },
@@ -59,8 +60,11 @@ export const NAV_ITEMS: NavItem[] = [
   { path: "/animations", navKey: "animations", icon: Video, group: "learn", keywords: "animations video stories رسوم متحركة" },
   { path: "/daily-challenges", navKey: "dailyChallenges", icon: Trophy, group: "community", keywords: "challenge quiz تحدي مسابقة" },
   { path: "/mosques", navKey: "mosques", icon: Compass, group: "community", keywords: "mosque nearby مسجد مساجد" },
-  { path: "/forum", navKey: "forum", icon: MessageCircle, group: "community", keywords: "forum questions منتدى" },
+  { path: "/notes", navKey: "forum", icon: NotebookPen, group: "community", keywords: "notes questions journal ملاحظات أسئلة" },
   { path: "/blog", navKey: "blog", icon: BookMarked, group: "community", keywords: "blog articles مدونة مقالات" },
 ];
+
+/** Every page that is currently shown (hidden sections left out). */
+export const NAV_ITEMS: NavItem[] = ALL_NAV_ITEMS.filter((n) => !isHiddenPath(n.path));
 
 export const NAV_GROUP_ORDER: NavGroup[] = ["core", "worship", "learn", "community"];

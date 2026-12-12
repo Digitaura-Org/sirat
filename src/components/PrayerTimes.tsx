@@ -1,17 +1,16 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { Clock, MapPin, RefreshCw, Bell, BellOff, Timer } from "lucide-react";
+import { Clock, MapPin, RefreshCw, Bell, BellOff, Timer, Settings2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import LocationPicker, { useLocationLabel } from "@/components/LocationPicker";
+import { usePrayerDay, zonedNow } from "@/lib/prayerLocation";
+import { formatCountdown, getNextPrayerPeriod, getSecondsUntilPrayer } from "@/lib/prayerPeriod";
+import { formatHijri, toHijri } from "@/lib/hijri";
 
 interface PrayerTime {
   name: string;
   arabic: string;
   time: string;
-}
-
-interface PrayerData {
-  timings: Record<string, string>;
-  date: { readable: string; hijri: { date: string; month: { en: string; ar: string }; year: string } };
 }
 
 const PRAYER_NAMES: { key: string; name: string; arabic: string }[] = [
@@ -23,220 +22,47 @@ const PRAYER_NAMES: { key: string; name: string; arabic: string }[] = [
   { key: "Isha", name: "Isha", arabic: "العشاء" },
 ];
 
-// Aladhan method ids. ISNA (2) is only accurate in North America.
-const METHOD_BY_COUNTRY: Record<string, number> = {
-  SA: 4, AE: 16, QA: 10, KW: 9, BH: 8, OM: 8,
-  EG: 5, TR: 13, US: 2, CA: 2, PK: 1, BD: 1, IN: 1, AF: 1,
-  SG: 11, FR: 12, RU: 14, IR: 7, MY: 17, ID: 20,
-  TN: 18, DZ: 19, MA: 21, JO: 23, PT: 22,
-};
-const HANAFI_COUNTRIES = new Set(["PK", "IN", "BD", "AF"]);
-
-interface Place {
-  city: string;
-  country: string;
-  countryCode: string;
-}
-
-async function reverseGeocode(lat: number, lon: number, language: string): Promise<Place | null> {
-  try {
-    const res = await fetch(
-      `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=${language}`
-    );
-    if (!res.ok) return null;
-    const data = await res.json();
-    const city = data.city || data.locality || data.principalSubdivision || "";
-    if (!city && !data.countryName) return null;
-    return { city, country: data.countryName || "", countryCode: data.countryCode || "" };
-  } catch {
-    return null;
-  }
-}
-
-async function locateByIp(): Promise<{ lat: number; lon: number; place: Place } | null> {
-  try {
-    const res = await fetch("https://ipwho.is/");
-    if (!res.ok) return null;
-    const data = await res.json();
-    if (!data.success || typeof data.latitude !== "number" || typeof data.longitude !== "number") return null;
-    return {
-      lat: data.latitude,
-      lon: data.longitude,
-      place: {
-        city: data.city || "",
-        country: data.country || "",
-        countryCode: data.country_code || "",
-      },
-    };
-  } catch {
-    return null;
-  }
-}
-
 const PrayerTimes = () => {
-  const [prayers, setPrayers] = useState<PrayerTime[]>([]);
-  const [hijriDate, setHijriDate] = useState("");
-  const [city, setCity] = useState("");
-  const [country, setCountry] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [nextPrayer, setNextPrayer] = useState("");
-  const [countdown, setCountdown] = useState("");
+  const { t, i18n } = useTranslation();
+  const isArabic = i18n.language?.startsWith("ar");
+  const language = isArabic ? "ar" : "en";
+  const { data, loading, error, refetch, location } = usePrayerDay(language);
+  const { label: locationLabel, approximate } = useLocationLabel();
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [notificationsEnabled, setNotificationsEnabled] = useState(() => {
     return localStorage.getItem("sirat-adhan-notify") === "true";
   });
   const notifiedRef = useRef<Set<string>>(new Set());
-  const coordsRef = useRef<{ lat: number; lon: number } | null>(null);
-  const methodRef = useRef(3);
-  const schoolRef = useRef(0);
-  const { t, i18n } = useTranslation();
+  const timezone = data?.timezone ?? location?.timezone;
 
-  const applyPlace = (place: Place | null, lat: number, lon: number) => {
-    const code = (place?.countryCode || "").toUpperCase();
-    methodRef.current = METHOD_BY_COUNTRY[code] ?? 3;
-    schoolRef.current = HANAFI_COUNTRIES.has(code) ? 1 : 0;
-    setCity(place?.city || `${lat.toFixed(2)}°, ${lon.toFixed(2)}°`);
-    setCountry(place?.country || "");
-  };
+  const prayers: PrayerTime[] = PRAYER_NAMES.map((p) => ({
+    name: p.name,
+    arabic: p.arabic,
+    time: data?.timings[p.key as keyof typeof data.timings] || "--:--",
+  }));
 
-  const fetchPrayerTimes = async (lat: number, lon: number) => {
-    setLoading(true);
-    try {
-      const today = new Date();
-      const dd = String(today.getDate()).padStart(2, "0");
-      const mm = String(today.getMonth() + 1).padStart(2, "0");
-      const yyyy = today.getFullYear();
-      const url = `https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${lat}&longitude=${lon}&method=${methodRef.current}&school=${schoolRef.current}`;
-
-      const res = await fetch(url);
-      const json = await res.json();
-      if (!res.ok || json.code !== 200 || !json.data?.timings) {
-        throw new Error(json.data || "Prayer times request failed");
-      }
-      const data: PrayerData = json.data;
-
-      const mapped = PRAYER_NAMES.map((p) => ({
-        name: p.name,
-        arabic: p.arabic,
-        time: data.timings[p.key]?.replace(/\s*\(.*\)/, "") || "",
-      }));
-
-      setPrayers(mapped);
-      setHijriDate(`${data.date.hijri.date} ${data.date.hijri.month.en} ${data.date.hijri.year} AH`);
-      findNextPrayer(mapped);
-    } catch {
-      setPrayers((prev) =>
-        prev.length ? prev : PRAYER_NAMES.map((p) => ({ name: p.name, arabic: p.arabic, time: "--:--" }))
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const loadForCoords = async (lat: number, lon: number, knownPlace?: Place | null) => {
-    coordsRef.current = { lat, lon };
-    const language = i18n.language?.startsWith("ar") ? "ar" : "en";
-    const place = knownPlace !== undefined ? knownPlace : await reverseGeocode(lat, lon, language);
-    applyPlace(place, lat, lon);
-    await fetchPrayerTimes(lat, lon);
-  };
-
-  const locate = () => {
-    setLoading(true);
-    const useIp = async () => {
-      const ip = await locateByIp();
-      if (ip) {
-        await loadForCoords(ip.lat, ip.lon, ip.place);
-        return;
-      }
-      setCity("");
-      setLoading(false);
-    };
-
-    if (!navigator.geolocation) {
-      useIp();
-      return;
-    }
-
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        loadForCoords(pos.coords.latitude, pos.coords.longitude);
-      },
-      () => {
-        useIp();
-      },
-      { enableHighAccuracy: true, timeout: 12000, maximumAge: 60_000 }
-    );
-  };
-
-  const refresh = () => {
-    const coords = coordsRef.current;
-    if (coords) {
-      fetchPrayerTimes(coords.lat, coords.lon);
-      return;
-    }
-    locate();
-  };
-
-  const findNextPrayer = (prayerList: PrayerTime[]) => {
-    const now = new Date();
-    const currentMinutes = now.getHours() * 60 + now.getMinutes();
-    for (const p of prayerList) {
-      if (p.name === "Sunrise") continue;
-      const [h, m] = p.time.split(":").map(Number);
-      if (h * 60 + m > currentMinutes) {
-        setNextPrayer(p.name);
-        return;
-      }
-    }
-    setNextPrayer(prayerList[0]?.name || "");
-  };
-
-  // Countdown timer
+  // Tick every second; all comparisons use the wall clock at the prayer location.
+  const [, setTick] = useState(0);
   useEffect(() => {
-    if (!prayers.length) return;
-    const interval = setInterval(() => {
-      const now = new Date();
-      const currentMinutes = now.getHours() * 60 + now.getMinutes();
-      const currentSeconds = currentMinutes * 60 + now.getSeconds();
+    const id = window.setInterval(() => setTick((n) => n + 1), 1000);
+    return () => window.clearInterval(id);
+  }, []);
 
-      let nextTime = -1;
-      let nextName = "";
-      for (const p of prayers) {
-        if (p.name === "Sunrise") continue;
-        const [h, m] = p.time.split(":").map(Number);
-        const prayerSeconds = (h * 60 + m) * 60;
-        if (prayerSeconds > currentSeconds) {
-          nextTime = prayerSeconds;
-          nextName = p.name;
-          break;
-        }
-      }
+  const now = zonedNow(timezone);
+  const nextPrayer = data ? getNextPrayerPeriod(data.timings, now) : "";
+  const seconds = data && nextPrayer ? getSecondsUntilPrayer(data.timings[nextPrayer], now) : null;
+  const countdown = seconds !== null ? formatCountdown(seconds) : "";
+  const hijriDate = formatHijri(toHijri(new Date(), timezone), isArabic);
 
-      if (nextTime === -1 && prayers[0]) {
-        const [h, m] = prayers[0].time.split(":").map(Number);
-        nextTime = (h * 60 + m) * 60 + 24 * 3600;
-        nextName = prayers[0].name;
-      }
-
-      if (nextTime > 0) {
-        const diff = nextTime - currentSeconds;
-        const hrs = Math.floor(diff / 3600);
-        const mins = Math.floor((diff % 3600) / 60);
-        const secs = diff % 60;
-        setCountdown(
-          `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`
-        );
-        setNextPrayer(nextName);
-
-        // Notification at prayer time
-        if (notificationsEnabled && diff <= 0 && diff > -2 && !notifiedRef.current.has(nextName)) {
-          notifiedRef.current.add(nextName);
-          sendNotification(nextName);
-        }
-      }
-    }, 1000);
-    return () => clearInterval(interval);
-  }, [prayers, notificationsEnabled]);
+  useEffect(() => {
+    if (!notificationsEnabled || !nextPrayer || seconds === null) return;
+    const key = `${now.toDateString()}-${nextPrayer}`;
+    if (seconds <= 1 && !notifiedRef.current.has(key)) {
+      notifiedRef.current.add(key);
+      sendNotification(nextPrayer);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seconds, nextPrayer, notificationsEnabled]);
 
   const sendNotification = (prayerName: string) => {
     if ("Notification" in window && Notification.permission === "granted") {
@@ -256,7 +82,9 @@ const PrayerTimes = () => {
       gain.gain.value = 0.3;
       osc.start();
       osc.stop(ctx.currentTime + 0.5);
-    } catch {}
+    } catch {
+      /* audio unavailable */
+    }
   };
 
   const toggleNotifications = async () => {
@@ -273,12 +101,6 @@ const PrayerTimes = () => {
       localStorage.setItem("sirat-adhan-notify", "false");
     }
   };
-
-  useEffect(() => {
-    locate();
-    // Location is resolved once on mount. Refresh reuses those coordinates.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   return (
     <motion.div
@@ -298,12 +120,21 @@ const PrayerTimes = () => {
               onClick={toggleNotifications}
               className="p-1.5 rounded-md hover:bg-primary-foreground/10 transition-colors"
               aria-label={t("prayerTimes.notifications")}
-              title={notificationsEnabled ? "Notifications On" : "Notifications Off"}
+              aria-pressed={notificationsEnabled}
+              title={notificationsEnabled ? t("prayerTimes.notificationsOn") : t("prayerTimes.notificationsOff")}
             >
               {notificationsEnabled ? <Bell className="w-4 h-4" /> : <BellOff className="w-4 h-4 opacity-60" />}
             </button>
             <button
-              onClick={refresh}
+              onClick={() => setPickerOpen(true)}
+              className="p-1.5 rounded-md hover:bg-primary-foreground/10 transition-colors"
+              aria-label={t("location.title")}
+              title={t("location.title")}
+            >
+              <Settings2 className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => refetch()}
               className="p-1.5 rounded-md hover:bg-primary-foreground/10 transition-colors"
               aria-label={t("prayerTimes.refresh")}
             >
@@ -311,12 +142,21 @@ const PrayerTimes = () => {
             </button>
           </div>
         </div>
-        <div className="flex items-center gap-1.5 text-sm opacity-80">
-          <MapPin className="w-3.5 h-3.5" />
-          <span>{city ? `${city}${country ? `, ${country}` : ""}` : loading ? t("prayerTimes.locating") : t("prayerTimes.locationUnavailable")}</span>
-        </div>
+        <button
+          type="button"
+          onClick={() => setPickerOpen(true)}
+          className="flex items-center gap-1.5 text-sm opacity-90 hover:opacity-100 text-start"
+        >
+          <MapPin className="w-3.5 h-3.5 shrink-0" />
+          <span>
+            {locationLabel}
+            {approximate && <span className="opacity-75"> · {t("location.approximate")}</span>}
+          </span>
+          <span className="text-xs underline underline-offset-2 opacity-80">{t("location.change")}</span>
+        </button>
+        {error && <p className="text-xs mt-1.5 opacity-80">{t("prayerTimes.error")}</p>}
         {hijriDate && (
-          <p className="text-xs mt-1.5 opacity-70 font-arabic">{hijriDate}</p>
+          <p className={`text-xs mt-1.5 opacity-70 ${isArabic ? "font-arabic" : ""}`}>{hijriDate}</p>
         )}
         {countdown && nextPrayer && !loading && (
           <div className="flex items-center gap-1.5 mt-2 text-sm">
@@ -357,10 +197,14 @@ const PrayerTimes = () => {
       {nextPrayer && !loading && (
         <div className="p-3 px-5 bg-muted/30 text-center">
           <p className="text-xs text-muted-foreground">
-            {t("prayerTimes.nextPrayer")}: <span className="font-semibold text-accent">{nextPrayer}</span>
+            {t("prayerTimes.nextPrayer")}:{" "}
+            <span className={`font-semibold text-accent ${isArabic ? "font-arabic" : ""}`}>
+              {isArabic ? PRAYER_NAMES.find((p) => p.name === nextPrayer)?.arabic : nextPrayer}
+            </span>
           </p>
         </div>
       )}
+      <LocationPicker open={pickerOpen} onOpenChange={setPickerOpen} />
     </motion.div>
   );
 };

@@ -13,6 +13,7 @@ i18n.use(initReactI18next).init({
   lng: savedLang,
   fallbackLng: "en",
   interpolation: { escapeValue: false },
+  showSupportNotice: false,
 });
 
 // Apply direction on init

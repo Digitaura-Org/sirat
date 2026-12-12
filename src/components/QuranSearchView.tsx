@@ -1,29 +1,34 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Search, Loader2, ArrowRight, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { searchQuran, SearchResult } from "@/lib/quranApi";
 
 interface QuranSearchViewProps {
-  onSelectSurah: (surahNumber: number) => void;
+  onSelectAyah: (surahNumber: number, ayahNumber: number) => void;
+  /** The reader's translation; English searches use it so results match what opens. */
+  translationEdition?: string;
+  /** Run this search on first render (from the global search box). */
+  initialQuery?: string;
 }
 
 const isArabic = (text: string) => /[\u0600-\u06FF]/.test(text);
 
-const QuranSearchView = ({ onSelectSurah }: QuranSearchViewProps) => {
+const QuranSearchView = ({ onSelectAyah, translationEdition, initialQuery = "" }: QuranSearchViewProps) => {
   const { t, i18n } = useTranslation();
   const uiArabic = i18n.language?.startsWith("ar");
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery);
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
   const [searched, setSearched] = useState(false);
   const [searchLang, setSearchLang] = useState<"auto" | "en" | "ar">("auto");
 
+  const english = translationEdition?.startsWith("en.") ? translationEdition : "en.sahih";
   const getEdition = (q: string) => {
     if (searchLang === "ar") return "quran-uthmani";
-    if (searchLang === "en") return "en.sahih";
+    if (searchLang === "en") return english;
     if (isArabic(q)) return "quran-uthmani";
-    return uiArabic ? "ar.muyassar" : "en.sahih";
+    return uiArabic ? "ar.muyassar" : english;
   };
 
   const handleSearch = useCallback(async () => {
@@ -39,7 +44,14 @@ const QuranSearchView = ({ onSelectSurah }: QuranSearchViewProps) => {
     } finally {
       setLoading(false);
     }
-  }, [query, searchLang]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, searchLang, english]);
+
+  useEffect(() => {
+    if (initialQuery.trim().length >= 2) void handleSearch();
+    // Run once for the query that came in the URL.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter") handleSearch();
@@ -138,7 +150,7 @@ const QuranSearchView = ({ onSelectSurah }: QuranSearchViewProps) => {
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: Math.min(i * 0.03, 0.3) }}
-                onClick={() => onSelectSurah(r.surah.number)}
+                onClick={() => onSelectAyah(r.surah.number, r.numberInSurah)}
                 className="w-full rounded-xl border border-border bg-card p-4 hover:border-primary/30 hover:shadow-sm transition-all text-start group"
               >
                 <div className="flex items-center justify-between mb-2 gap-2">

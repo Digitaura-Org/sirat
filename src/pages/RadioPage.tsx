@@ -56,8 +56,9 @@ const StationRow = ({
 }) => {
   const { t, i18n } = useTranslation();
   const isArabic = i18n.language?.startsWith("ar");
-  const { station: current, status, play, toggle, toggleFavorite, isFavorite } = useRadio();
+  const { station: current, status, play, toggle, toggleFavorite, isFavorite, isUnavailable } = useRadio();
   const active = current?.id === station.id;
+  const unavailable = isUnavailable(station.id) && !(active && status === "playing");
   const playing = active && status === "playing";
   const fav = isFavorite(station.id);
 
@@ -97,6 +98,11 @@ const StationRow = ({
         >
           {stationLabel(station, !!isArabic)}
         </span>
+        {unavailable && (
+          <span className="mt-0.5 inline-flex items-center gap-1 rounded bg-destructive/10 px-1.5 py-0.5 text-[10px] font-semibold text-destructive">
+            <AlertCircle className="h-3 w-3" /> {t("radio.unavailable")}
+          </span>
+        )}
         <span className="block truncate text-xs text-muted-foreground">
           {t(`radio.categories.${station.category}`)}
         </span>
@@ -212,10 +218,22 @@ const RadioPage = () => {
                       : t("radio.subtitle")}
                 </p>
                 {status === "error" && (
-                  <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-amber-200">
-                    <AlertCircle className="h-3.5 w-3.5" /> {t("radio.tryAnother")}
+                  <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-amber-200">
+                    <span className="inline-flex items-center gap-1.5">
+                      <AlertCircle className="h-3.5 w-3.5" /> {t("radio.tryAnother")}
+                    </span>
+                    {station && (
+                      <button
+                        type="button"
+                        onClick={() => radio.play(station)}
+                        className="rounded-full bg-white/15 px-3 py-1 font-semibold text-white hover:bg-white/25"
+                      >
+                        {t("radio.retry")}
+                      </button>
+                    )}
                   </p>
                 )}
+                {status === "loading" && <p className="mt-2 text-xs text-white/70">{t("radio.connecting")}</p>}
               </div>
             </div>
 

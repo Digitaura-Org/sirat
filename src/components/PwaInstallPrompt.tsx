@@ -8,6 +8,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 const DISMISS_KEY = "sirat-pwa-install-dismissed";
+const VISITS_KEY = "sirat-visits";
 
 const PwaInstallPrompt = () => {
   const { t } = useTranslation();
@@ -18,14 +19,27 @@ const PwaInstallPrompt = () => {
     if (localStorage.getItem(DISMISS_KEY) === "1") return;
     if (window.matchMedia("(display-mode: standalone)").matches) return;
 
+    // Don't cover the page on a first look: offer install on a return visit, or after a while.
+    let visits = Number(localStorage.getItem(VISITS_KEY) || "0");
+    if (!sessionStorage.getItem(VISITS_KEY)) {
+      visits += 1;
+      localStorage.setItem(VISITS_KEY, String(visits));
+      sessionStorage.setItem(VISITS_KEY, "1");
+    }
+    let timer: number | undefined;
+
     const onBeforeInstall = (e: Event) => {
       e.preventDefault();
       setDeferred(e as BeforeInstallPromptEvent);
-      setVisible(true);
+      if (visits >= 2) setVisible(true);
+      else timer = window.setTimeout(() => setVisible(true), 45_000);
     };
 
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
-    return () => window.removeEventListener("beforeinstallprompt", onBeforeInstall);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onBeforeInstall);
+      if (timer) window.clearTimeout(timer);
+    };
   }, []);
 
   const dismiss = () => {

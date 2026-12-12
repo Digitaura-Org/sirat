@@ -40,38 +40,61 @@ export function saveModuleImage(moduleKey, dataUrl) {
   const key = String(moduleKey || "")
     .replace(/[^a-zA-Z0-9_-]/g, "")
     .slice(0, 40);
-  if (!key) throw new Error("Module key required");
+  if (!key) throw new HttpError(400, "Module key required");
 
   const match = String(dataUrl || "").match(/^data:image\/(png|jpeg|jpg|webp|gif);base64,(.+)$/i);
-  if (!match) throw new Error("Invalid image data");
+  if (!match) throw new HttpError(400, "Invalid image data");
 
   const ext = match[1].toLowerCase() === "jpeg" ? "jpg" : match[1].toLowerCase();
   const buffer = Buffer.from(match[2], "base64");
-  if (!buffer.length) throw new Error("Empty image");
-  if (buffer.length > 4 * 1024 * 1024) throw new Error("Image too large (max 4MB)");
+  if (!buffer.length) throw new HttpError(400, "Empty image");
+  if (buffer.length > 4 * 1024 * 1024) throw new HttpError(413, "Image too large (max 4MB)");
 
   const filename = `${key}-${Date.now()}.${ext}`;
   fs.writeFileSync(path.join(MODULE_UPLOADS_DIR, filename), buffer);
   return `/uploads/modules/${filename}`;
 }
 
+const MAX_SHARE_BYTES = 2 * 1024 * 1024;
+const SHARE_ID = /^[a-f0-9]{16}$/;
+
+/** Error with an HTTP status the API error handler passes through. */
+export class HttpError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+function detectImageType(buffer) {
+  if (buffer.length > 8 && buffer.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "png";
+  if (buffer.length > 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) return "jpeg";
+  return null;
+}
+
+const clip = (v, n) => String(v || "").slice(0, n);
+
 export function saveShare({ imageBase64, caption, arabic, translation, surahName, ayahNumber }) {
   ensureUploadsDir();
-  const id = randomUUID().replace(/-/g, "").slice(0, 16);
-  const raw = String(imageBase64 || "").replace(/^data:image\/\w+;base64,/, "");
-  if (!raw) throw new Error("Image required");
+  const raw = String(imageBase64 || "").replace(/^data:image\/(png|jpeg);base64,/, "");
+  if (!raw) throw new HttpError(400, "Image required");
+  if (raw.length > Math.ceil((MAX_SHARE_BYTES * 4) / 3) + 4) throw new HttpError(413, "Image too large (max 2MB)");
 
   const buffer = Buffer.from(raw, "base64");
-  if (buffer.length > 4 * 1024 * 1024) throw new Error("Image too large");
+  if (!buffer.length) throw new HttpError(400, "Image required");
+  if (buffer.length > MAX_SHARE_BYTES) throw new HttpError(413, "Image too large (max 2MB)");
+  if (detectImageType(buffer) !== "png") throw new HttpError(415, "Image must be a PNG");
 
+  const ayah = Number(ayahNumber);
+  const id = randomUUID().replace(/-/g, "").slice(0, 16);
   fs.writeFileSync(path.join(UPLOADS_DIR, `${id}.png`), buffer);
   const meta = {
     id,
-    caption: caption || "",
-    arabic: arabic || "",
-    translation: translation || "",
-    surahName: surahName || "",
-    ayahNumber: ayahNumber || null,
+    caption: clip(caption, 300),
+    arabic: clip(arabic, 4000),
+    translation: clip(translation, 4000),
+    surahName: clip(surahName, 80),
+    ayahNumber: Number.isInteger(ayah) && ayah > 0 && ayah < 300 ? ayah : null,
     createdAt: new Date().toISOString(),
   };
   fs.writeFileSync(path.join(UPLOADS_DIR, `${id}.json`), JSON.stringify(meta, null, 2));
@@ -79,6 +102,7 @@ export function saveShare({ imageBase64, caption, arabic, translation, surahName
 }
 
 export function getShare(id) {
+  if (!SHARE_ID.test(String(id || ""))) return null;
   const metaPath = path.join(UPLOADS_DIR, `${id}.json`);
   const imagePath = path.join(UPLOADS_DIR, `${id}.png`);
   if (!fs.existsSync(metaPath) || !fs.existsSync(imagePath)) return null;
@@ -93,7 +117,8 @@ export function renderSharePage(meta, origin) {
     ? `${meta.surahName}, Ayah ${meta.ayahNumber} — Sirat`
     : `Quran Ayah — Sirat`;
   const description = meta.translation || meta.caption || meta.arabic || "Shared from Sirat";
-  const imageUrl = `${origin}/uploads/${meta.id}.png`;
+  // Served by the API without a file extension, so no static-file rule in the web server can shadow it.
+  const imageUrl = `${origin}/api/share/${meta.id}/image`;
   const pageUrl = `${origin}/share/${meta.id}`;
   const safe = (s) =>
     String(s || "")
@@ -132,9 +157,10 @@ export function renderSharePage(meta, origin) {
 </head>
 <body>
   <div class="card">
-    <img src="/uploads/${safe(meta.id)}.png" alt="${safe(title)}" />
+    <img src="/api/share/${safe(meta.id)}/image" alt="${safe(title)}" />
     <h1>${safe(title)}</h1>
-    <p>${safe(description)}</p>
+    ${meta.arabic ? `<p lang="ar" dir="rtl" style="font-size:1.4rem;color:#1b4332">${safe(meta.arabic)}</p>` : ""}
+    ${meta.translation ? `<p>${safe(meta.translation)}</p>` : ""}
     <p><a href="/">Open Sirat</a></p>
   </div>
 </body>

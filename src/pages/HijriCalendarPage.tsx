@@ -5,18 +5,7 @@ import { useTranslation } from "react-i18next";
 import Layout from "@/components/Layout";
 import IslamicHeader from "@/components/IslamicHeader";
 import { useContent } from "@/hooks/useContent";
-
-const HIJRI_MONTHS = [
-  "Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Thani",
-  "Jumada al-Ula", "Jumada al-Thani", "Rajab", "Sha'ban",
-  "Ramadan", "Shawwal", "Dhul Qi'dah", "Dhul Hijjah",
-];
-
-const HIJRI_MONTHS_AR = [
-  "مُحَرَّم", "صَفَر", "رَبِيع الأَوَّل", "رَبِيع الثَّانِي",
-  "جُمَادَى الأُولَى", "جُمَادَى الآخِرَة", "رَجَب", "شَعْبَان",
-  "رَمَضَان", "شَوَّال", "ذُو القَعْدَة", "ذُو الحِجَّة",
-];
+import { HIJRI_MONTHS, HIJRI_MONTHS_AR, hijriMonthInfo, toHijri } from "@/lib/hijri";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const WEEKDAYS_AR = ["أحد", "إثن", "ثلاث", "أربع", "خميس", "جمعة", "سبت"];
@@ -46,54 +35,21 @@ const islamicEvents: IslamicEvent[] = [
   { month: 12, day: 10, name: "Eid al-Adha", nameAr: "عيد الأضحى", description: "Festival of Sacrifice.", color: "bg-accent" },
 ];
 
-// Simple Hijri conversion approximation
-function gregorianToHijri(date: Date) {
-  const jd = Math.floor((date.getTime() - new Date(1970, 0, 1).getTime()) / 86400000) + 2440588;
-  const l = jd - 1948440 + 10632;
-  const n = Math.floor((l - 1) / 10631);
-  const l2 = l - 10631 * n + 354;
-  const j = Math.floor((10985 - l2) / 5316) * Math.floor((50 * l2) / 17719) + Math.floor(l2 / 5670) * Math.floor((43 * l2) / 15238);
-  const l3 = l2 - Math.floor((30 - j) / 15) * Math.floor((17719 * j) / 50) - Math.floor(j / 16) * Math.floor((15238 * j) / 43) + 29;
-  const month = Math.floor((24 * l3) / 709);
-  const day = l3 - Math.floor((709 * month) / 24);
-  const year = 30 * n + j - 30;
-  return { year, month, day };
-}
-
-function hijriMonthLength(year: number, month: number): number {
-  // Approximate: odd months = 30 days, even = 29, with leap year adjustment
-  if (month % 2 === 1) return 30;
-  if (month === 12 && [2, 5, 7, 10, 13, 16, 18, 21, 24, 26, 29].includes(year % 30)) return 30;
-  return 29;
-}
-
-function getFirstDayOfHijriMonth(year: number, month: number): number {
-  // Approximate by converting back
-  const epoch = new Date(622, 6, 19).getTime();
-  const daysInYear = (y: number) => {
-    let d = 0;
-    for (let m = 1; m <= 12; m++) d += hijriMonthLength(y, m);
-    return d;
-  };
-  let totalDays = 0;
-  for (let y = 1; y < year; y++) totalDays += daysInYear(y);
-  for (let m = 1; m < month; m++) totalDays += hijriMonthLength(year, m);
-  const date = new Date(epoch + totalDays * 86400000);
-  return date.getDay();
-}
-
 const HijriCalendarPage = () => {
   const { data: events = islamicEvents } = useContent<IslamicEvent>("islamicEvents", islamicEvents);
   const { t, i18n } = useTranslation();
   const isAr = i18n.language === "ar";
   const today = new Date();
-  const hijriToday = gregorianToHijri(today);
+  const hijriToday = toHijri(today);
 
   const [viewMonth, setViewMonth] = useState(hijriToday.month);
   const [viewYear, setViewYear] = useState(hijriToday.year);
 
-  const daysInMonth = hijriMonthLength(viewYear, viewMonth);
-  const firstDay = getFirstDayOfHijriMonth(viewYear, viewMonth);
+  const { start: monthStart, length: daysInMonth } = useMemo(
+    () => hijriMonthInfo(viewYear, viewMonth),
+    [viewYear, viewMonth]
+  );
+  const firstDay = monthStart.getUTCDay();
 
   const monthEvents = useMemo(
     () => events.filter((e) => e.month === viewMonth),
@@ -129,7 +85,7 @@ const HijriCalendarPage = () => {
             <div className="islamic-card p-5">
               <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">{t("hijriCalendar.today")}</p>
               <p className="font-display text-2xl font-bold text-foreground">
-                {hijriToday.day} {isAr ? HIJRI_MONTHS_AR[hijriToday.month - 1] : HIJRI_MONTHS[hijriToday.month - 1]} {hijriToday.year} AH
+                {hijriToday.day} {isAr ? HIJRI_MONTHS_AR[hijriToday.month - 1] : HIJRI_MONTHS[hijriToday.month - 1]} {hijriToday.year} {isAr ? "هـ" : "AH"}
               </p>
               <p className="text-sm text-muted-foreground mt-1">
                 {today.toLocaleDateString(isAr ? "ar-SA" : "en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
@@ -142,15 +98,15 @@ const HijriCalendarPage = () => {
             <div className="islamic-card p-4 md:p-6">
               {/* Month Nav */}
               <div className="flex items-center justify-between mb-4">
-                <button onClick={prev} className="p-2 rounded-lg hover:bg-muted transition-colors">
-                  <ChevronLeft className="w-5 h-5 text-foreground" />
+                <button onClick={prev} className="p-2 rounded-lg hover:bg-muted transition-colors" aria-label={t("hijriCalendar.previousMonth")}>
+                  <ChevronLeft className="w-5 h-5 text-foreground rtl:rotate-180" />
                 </button>
                 <div className="text-center">
                   <p className="font-display text-lg font-bold text-foreground">{monthName}</p>
                   <p className="text-xs text-muted-foreground">{viewYear} AH</p>
                 </div>
-                <button onClick={next} className="p-2 rounded-lg hover:bg-muted transition-colors">
-                  <ChevronRight className="w-5 h-5 text-foreground" />
+                <button onClick={next} className="p-2 rounded-lg hover:bg-muted transition-colors" aria-label={t("hijriCalendar.nextMonth")}>
+                  <ChevronRight className="w-5 h-5 text-foreground rtl:rotate-180" />
                 </button>
               </div>
 

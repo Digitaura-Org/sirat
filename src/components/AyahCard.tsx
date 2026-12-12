@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, Volume2, Bookmark, BookmarkCheck, Share2, Copy, Check, Languages } from "lucide-react";
+import { Play, Volume2, Bookmark, BookmarkCheck, Share2, Copy, Check, Languages, Link2 } from "lucide-react";
 import { useState } from "react";
 import { Ayah, TranslationAyah } from "@/lib/quranApi";
 import { toast } from "sonner";
@@ -31,11 +31,26 @@ const AyahCard = ({ ayah, translation, index, isActive, isBookmarked, surahName,
     ayahNumber: ayah.numberInSurah,
   };
 
+  const ayahUrl = chapterNumber ? `${window.location.origin}/quran/${chapterNumber}/${ayah.numberInSurah}` : "";
+
   const getShareText = () => {
     let text = ayah.text;
     if (translation) text += `\n\n${translation.text}`;
     if (surahName) text += `\n\n— ${surahName}, Ayah ${ayah.numberInSurah}`;
+    if (ayahUrl) text += `\n${ayahUrl}`;
     return text;
+  };
+
+  const [linkCopied, setLinkCopied] = useState(false);
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(ayahUrl);
+      setLinkCopied(true);
+      toast.success("Link copied");
+      setTimeout(() => setLinkCopied(false), 2000);
+    } catch {
+      toast.error("Failed to copy");
+    }
   };
 
   const handleCopy = async () => {
@@ -78,6 +93,8 @@ const AyahCard = ({ ayah, translation, index, isActive, isBookmarked, surahName,
                   : "hover:text-primary hover:bg-primary/10"
               }`}
               title={isBookmarked ? "Remove bookmark" : "Bookmark this ayah"}
+              aria-label={isBookmarked ? "Remove bookmark" : "Bookmark this ayah"}
+              aria-pressed={!!isBookmarked}
             >
               {isBookmarked ? <BookmarkCheck className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}
             </button>
@@ -86,6 +103,7 @@ const AyahCard = ({ ayah, translation, index, isActive, isBookmarked, surahName,
             onClick={() => setShareOpen(true)}
             className="p-2 rounded-lg hover:text-primary hover:bg-primary/10 transition-all"
             title="Share on social media"
+            aria-label="Share this ayah"
           >
             <Share2 className="w-4 h-4" />
           </button>
@@ -93,9 +111,20 @@ const AyahCard = ({ ayah, translation, index, isActive, isBookmarked, surahName,
             onClick={handleCopy}
             className="p-2 rounded-lg hover:text-primary hover:bg-primary/10 transition-all"
             title="Copy this ayah"
+            aria-label="Copy this ayah"
           >
             {copied ? <Check className="w-4 h-4 text-primary" /> : <Copy className="w-4 h-4" />}
           </button>
+          {ayahUrl && (
+            <button
+              onClick={handleCopyLink}
+              className="p-2 rounded-lg hover:text-primary hover:bg-primary/10 transition-all"
+              title="Copy link to this ayah"
+              aria-label="Copy link to this ayah"
+            >
+              {linkCopied ? <Check className="w-4 h-4 text-primary" /> : <Link2 className="w-4 h-4" />}
+            </button>
+          )}
           {chapterNumber && (
             <button
               onClick={() => setShowWbw(!showWbw)}
@@ -103,6 +132,8 @@ const AyahCard = ({ ayah, translation, index, isActive, isBookmarked, surahName,
                 showWbw ? "text-primary bg-primary/10" : ""
               }`}
               title="Word by word"
+              aria-label="Word by word"
+              aria-pressed={showWbw}
             >
               <Languages className="w-4 h-4" />
             </button>
@@ -111,6 +142,7 @@ const AyahCard = ({ ayah, translation, index, isActive, isBookmarked, surahName,
             onClick={onPlay}
             className="p-2 rounded-lg hover:text-primary hover:bg-primary/10 transition-all"
             title="Play this ayah"
+            aria-label="Play this ayah"
           >
             <Play className="w-4 h-4" />
           </button>
