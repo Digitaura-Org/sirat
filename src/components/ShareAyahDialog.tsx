@@ -17,6 +17,7 @@ import {
   blobToDataUrl,
   createAyahShareImage,
   downloadBlob,
+  getAyahShareText,
   publishAyahShare,
 } from "@/lib/ayahShareImage";
 
@@ -129,11 +130,9 @@ const ShareAyahDialog = ({ open, onOpenChange, options }: ShareAyahDialogProps) 
     };
   }, [open, options]);
 
-  const caption = options
-    ? options.surahName
-      ? `${options.surahName}, Ayah ${options.ayahNumber} — via Sirat`
-      : `Ayah ${options.ayahNumber} — via Sirat`
-    : "";
+  const caption = options ? getAyahShareText(options) : "";
+  // X counts a link as 23 characters; leave room for it.
+  const shortCaption = options ? getAyahShareText(options, 280 - 25) : "";
 
   const ensureShareUrl = async () => {
     if (shareUrl) return shareUrl;
@@ -200,7 +199,7 @@ const ShareAyahDialog = ({ open, onOpenChange, options }: ShareAyahDialogProps) 
           toast.success("Telegram opened — image downloaded to attach");
           break;
         case "twitter":
-          openWindow(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`);
+          openWindow(`https://twitter.com/intent/tweet?text=${encodeURIComponent(`${shortCaption}\n${url}`)}`);
           toast.success("X opened — attach the downloaded image to your post");
           break;
         case "facebook":

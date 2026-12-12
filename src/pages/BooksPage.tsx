@@ -390,8 +390,17 @@ const BookCard = ({ book, isAr, isSaved, onToggleSave, onShare, onView }: BookCa
   <div className="group rounded-xl border border-border bg-card overflow-hidden hover:shadow-lg transition-all duration-300">
     {/* Cover */}
     <div
-      className={`relative h-36 md:h-44 bg-gradient-to-br ${book.coverColor} flex items-center justify-center p-4 md:p-6 cursor-pointer`}
+      className={`relative h-36 md:h-44 bg-gradient-to-br ${book.coverColor} flex items-center justify-center p-4 md:p-6 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary`}
+      role="button"
+      tabIndex={0}
+      aria-label={isAr ? book.titleAr : book.title}
       onClick={() => onView(book)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onView(book);
+        }
+      }}
     >
       <div className="text-center">
         <Book className="w-8 h-8 md:w-10 md:h-10 text-white/80 mx-auto mb-1.5 md:mb-2" />

@@ -1,4 +1,5 @@
 import { memo, useEffect, useMemo, useState } from "react";
+import { zonedNow } from "@/lib/prayerLocation";
 import { computeSky, type SkyTimes } from "@/lib/skyState";
 
 const W = 1200;
@@ -99,11 +100,13 @@ const Mosque = ({ color, lights }: { color: string; lights: number }) => (
 
 interface PrayerSkySceneProps {
   times?: SkyTimes | null;
+  /** IANA zone of the prayer location; the sky follows that zone's clock. */
+  timezone?: string;
   className?: string;
 }
 
 /** Live, time-accurate sky for the home hero: colours, sun/moon arc and moon phase follow the real day. */
-const PrayerSkyScene = ({ times, className = "" }: PrayerSkySceneProps) => {
+const PrayerSkyScene = ({ times, timezone, className = "" }: PrayerSkySceneProps) => {
   // `?sky=HH:MM` previews any time of day.
   const override = useMemo(() => {
     const v = new URLSearchParams(window.location.search).get("sky");
@@ -114,12 +117,13 @@ const PrayerSkyScene = ({ times, className = "" }: PrayerSkySceneProps) => {
     return d;
   }, []);
 
-  const [now, setNow] = useState(() => override ?? new Date());
+  const [now, setNow] = useState(() => override ?? zonedNow(timezone));
   useEffect(() => {
     if (override) return;
-    const id = window.setInterval(() => setNow(new Date()), 20_000);
+    setNow(zonedNow(timezone));
+    const id = window.setInterval(() => setNow(zonedNow(timezone)), 20_000);
     return () => window.clearInterval(id);
-  }, [override]);
+  }, [override, timezone]);
 
   const sky = useMemo(() => computeSky(now, times), [now, times]);
 

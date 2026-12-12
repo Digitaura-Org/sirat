@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { visibleLinks } from "@/lib/hiddenSections";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Moon, Sun, Search, Languages, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -36,7 +37,7 @@ const Navbar = () => {
     { label: t("nav.kids"), path: "/kids" },
   ];
 
-  const moreLinks = [
+  const moreLinks = visibleLinks([
     { label: t("nav.khatmah"), path: "/khatmah" },
     { label: t("nav.names"), path: "/names" },
     { label: t("nav.adhkar"), path: "/adhkar" },
@@ -51,10 +52,10 @@ const Navbar = () => {
     { label: t("nav.zakat"), path: "/zakat" },
     { label: t("nav.tajweed"), path: "/tajweed" },
     { label: t("nav.mosques"), path: "/mosques" },
-    { label: t("nav.forum"), path: "/forum" },
+    { label: t("nav.forum"), path: "/notes" },
     { label: t("nav.dailyChallenges"), path: "/daily-challenges" },
     { label: t("nav.historyMap"), path: "/history-map" },
-  ];
+  ]);
 
   const allLinks = [...primaryLinks, ...moreLinks];
   const isMoreActive = moreLinks.some((l) => location.pathname === l.path);

@@ -372,7 +372,14 @@ const LearnPage = () => {
                   if (!lesson) return null;
                   return (
                     <motion.div key={`${bm.moduleKey}-${bm.lessonIdx}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
-                      className="islamic-card border border-border rounded-xl p-4 cursor-pointer hover-lift hover:border-accent transition-colors"
+                      className="islamic-card border border-border rounded-xl p-4 cursor-pointer hover-lift hover:border-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
+                        e.preventDefault();
+                        openModule(cat.key); setCurrentLesson(bm.lessonIdx); setShowBookmarks(false);
+                      }}
                       onClick={() => { openModule(cat.key); setCurrentLesson(bm.lessonIdx); setShowBookmarks(false); }}>
                       <div className="flex items-start gap-3">
                         <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${cat.color} flex items-center justify-center text-primary-foreground shrink-0 text-sm`}>
@@ -401,7 +408,7 @@ const LearnPage = () => {
 
               return (
                 <motion.div key={cat.key} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}>
-                  <div className={`group islamic-card overflow-hidden hover-lift h-full flex flex-col cursor-pointer ${isModDone ? "ring-2 ring-primary/30" : ""}`} onClick={() => openModule(cat.key)}>
+                  <button type="button" className={`group islamic-card overflow-hidden hover-lift h-full w-full flex flex-col text-start cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${isModDone ? "ring-2 ring-primary/30" : ""}`} onClick={() => openModule(cat.key)}>
                     <div className={`h-1.5 bg-gradient-to-r ${cat.color}`} />
                     <div className="p-6 flex-1 flex flex-col">
                       <div className="flex items-start justify-between mb-4">
@@ -429,7 +436,7 @@ const LearnPage = () => {
                         </span>
                       </div>
                     </div>
-                  </div>
+                  </button>
                 </motion.div>
               );
             })}

@@ -216,6 +216,23 @@ export function getAyahCaption(options: AyahShareOptions): string {
     : `Ayah ${options.ayahNumber} — via Sirat`;
 }
 
+/** Message body that carries the verse itself, so it reads without opening the link. */
+export function getAyahShareText(options: AyahShareOptions, maxLength = Infinity): string {
+  const ref = options.surahName
+    ? `${options.surahName} ${options.ayahNumber}`
+    : `Ayah ${options.ayahNumber}`;
+  const parts = [options.arabic?.trim(), options.translation?.trim() ? `"${options.translation.trim()}"` : ""]
+    .filter(Boolean) as string[];
+  let text = [...parts, `— ${ref}`].join("\n\n");
+  if (text.length > maxLength) {
+    // Short platforms (X): keep the translation, or the Arabic if there is none.
+    const one = options.translation?.trim() ? `"${options.translation.trim()}"` : options.arabic?.trim() || "";
+    const room = Math.max(0, maxLength - ref.length - 6);
+    text = `${one.length > room ? `${one.slice(0, room - 1)}…` : one}\n\n— ${ref}`;
+  }
+  return text;
+}
+
 export function blobToDataUrl(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -262,7 +279,7 @@ export async function publishAyahShare(
   return {
     id: data.id,
     url: `${origin}/share/${data.id}`,
-    imageUrl: `${origin}/uploads/${data.id}.png`,
+    imageUrl: `${origin}/api/share/${data.id}/image`,
   };
 }
 

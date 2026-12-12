@@ -18,7 +18,7 @@
     "zakat": "Zakat",
     "tajweed": "Tajweed",
     "mosques": "Mosques",
-    "forum": "Forum",
+    "forum": "My Notes",
     "dailyChallenges": "Daily Challenges",
     "historyMap": "History Map",
     "pathOfKnowledge": "Path of Knowledge",
@@ -1019,7 +1019,11 @@
     "remaining": "Remaining",
     "then": "Then",
     "locating": "Finding your location",
-    "locationUnavailable": "Location unavailable"
+    "locationUnavailable": "Location unavailable",
+    "notifications": "Prayer time notifications",
+    "notificationsOn": "Notifications on",
+    "notificationsOff": "Notifications off",
+    "error": "Couldn't load prayer times. Try refreshing."
   },
   "verseOfDay": {
     "title": "Verse of the Day",
@@ -1030,7 +1034,10 @@
     "title": "Qibla Direction",
     "arabic": "اتجاه القبلة",
     "calculating": "Calculating direction...",
-    "locating": "Locating..."
+    "locating": "Locating...",
+    "approximateWarning": "This location is an estimate from your network. Set your city for an accurate direction.",
+    "fromNorth": "Degrees clockwise from true north",
+    "needLocation": "Set your location to see the qibla direction."
   },
   "learn": {
     "title": "Learn Islam",
@@ -2242,7 +2249,9 @@
     "today": "Today's Hijri Date",
     "events": "Events This Month",
     "noEvents": "No special events this month.",
-    "importantDates": "Important Islamic Dates"
+    "importantDates": "Important Islamic Dates",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month"
   },
   "tasbih": {
     "title": "Tasbih Counter",
@@ -2369,7 +2378,10 @@
     "unknownMosque": "Mosque",
     "fetchError": "Failed to fetch mosques. Please try again.",
     "noGeolocation": "Geolocation is not supported by your browser.",
-    "locationDenied": "Location access denied. Showing default location."
+    "locationDenied": "Location access is off.",
+    "showingNear": "Showing mosques near {{place}}.",
+    "chooseCity": "Choose a city to search around.",
+    "chooseCityButton": "Choose city"
   },
   "forumPage": {
     "title": "Islamic Discussion Forum",
@@ -3056,8 +3068,10 @@
       "community": "Community",
       "radio": "Radio stations",
       "surahs": "Surahs",
-      "settings": "Settings"
-    }
+      "settings": "Settings",
+      "content": "Search content"
+    },
+    "searchQuran": "Search the Quran for “{{query}}”"
   },
   "radio": {
     "title": "Quran Radio",
@@ -3098,7 +3112,11 @@
     "noFavorites": "Tap the heart on any station to save it here.",
     "noResults": "No stations match your search.",
     "offlineList": "Showing a limited station list — the full directory couldn't be loaded.",
-    "credit": "Streams provided by mp3quran.net"
+    "credit": "Streams provided by mp3quran.net",
+    "connecting": "Connecting…",
+    "paused": "Paused",
+    "retry": "Try again",
+    "unavailable": "Not responding"
   },
   "khatmah": {
     "title": "Khatmah Planner",
@@ -3160,5 +3178,52 @@
     "planKhatmah": "Plan your khatmah",
     "khatmahProgress": "{{pct}}% complete",
     "learnNames": "Learn & memorize"
+  },
+  "location": {
+    "title": "Prayer location & method",
+    "description": "Prayer times and the qibla are calculated for this place. Your choice is saved on this device.",
+    "useMyLocation": "Use my current location",
+    "gpsDenied": "Location access was blocked. Search for your city instead.",
+    "searchLabel": "Or search for a city",
+    "searchPlaceholder": "e.g. Cairo, Tanta, London",
+    "noResults": "No matching city found.",
+    "method": "Calculation method",
+    "asr": "Asr time",
+    "auto": "Automatic",
+    "standard": "Standard (Shafi'i, Maliki, Hanbali)",
+    "hanafi": "Hanafi",
+    "change": "Change",
+    "approximate": "approximate"
+  },
+  "legal": {
+    "nav": "Legal",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact": "Contact",
+    "updated": "Last updated",
+    "contactBody": "Questions, corrections or a takedown request? Write to us:"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page does not exist or has moved.",
+    "home": "Back to home"
+  },
+  "notes": {
+    "title": "My Study Notes",
+    "subtitle": "Questions to ask, lessons to remember, things to look up.",
+    "privacy": "Private to you: notes are saved only in this browser and are never sent anywhere. Clearing your browser data deletes them. For rulings on your own situation, ask a qualified scholar.",
+    "search": "Search your notes",
+    "category": "Category",
+    "new": "New note",
+    "titlePlaceholder": "Title or question",
+    "bodyPlaceholder": "Write your note…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit note",
+    "delete": "Delete note",
+    "confirmDelete": "Delete this note? This can't be undone.",
+    "empty": "No notes yet. Use “New note” to write your first one.",
+    "noMatches": "No notes match your search.",
+    "untitled": "Untitled"
   }
 }

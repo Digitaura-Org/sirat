@@ -13,7 +13,7 @@ import {
   Settings2,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import Layout from "@/components/Layout";
 import IslamicHeader from "@/components/IslamicHeader";
 import SurahSelector from "@/components/SurahSelector";
@@ -73,6 +73,7 @@ interface AyahListProps {
     ayahNumber: number;
   }) => void;
   isArabic: boolean;
+  highlightAyah: number | null;
 }
 
 const AyahList = ({
@@ -85,6 +86,7 @@ const AyahList = ({
   toggleBookmark,
   saveProgress,
   isArabic,
+  highlightAyah,
 }: AyahListProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -120,7 +122,14 @@ const AyahList = ({
   return (
     <div className="space-y-4" ref={containerRef}>
       {surahData.ayahs.map((ayah, i) => (
-        <div key={ayah.number} data-ayah={ayah.numberInSurah}>
+        <div
+          key={ayah.number}
+          id={`ayah-${ayah.numberInSurah}`}
+          data-ayah={ayah.numberInSurah}
+          className={`scroll-mt-28 rounded-xl transition-shadow duration-700 ${
+            highlightAyah === ayah.numberInSurah ? "ring-2 ring-accent ring-offset-2 ring-offset-background" : ""
+          }`}
+        >
           <AyahCard
             ayah={ayah}
             translation={translations[i]}
@@ -147,14 +156,26 @@ const AyahList = ({
   );
 };
 
-/** `/quran?surah=18` deep-links straight into a surah. */
+/** `/quran/18`, `/quran/2/255` (or the older `/quran?surah=18`) deep-link into a surah or ayah. */
 function surahFromUrl(): number | null {
   if (typeof window === "undefined") return null;
-  const n = Number(new URLSearchParams(window.location.search).get("surah"));
+  const fromPath = window.location.pathname.match(/^\/quran\/(\d{1,3})/);
+  const n = Number(fromPath ? fromPath[1] : new URLSearchParams(window.location.search).get("surah"));
   return Number.isInteger(n) && n >= 1 && n <= 114 ? n : null;
 }
 
+function parseAyahParam(v: string | undefined): number | null {
+  const n = Number(v);
+  return Number.isInteger(n) && n >= 1 && n <= 286 ? n : null;
+}
+
+function queryFromUrl(): string {
+  if (typeof window === "undefined") return "";
+  return new URLSearchParams(window.location.search).get("q")?.trim() || "";
+}
+
 function initialQuranTab(): QuranTab {
+  if (queryFromUrl()) return "search";
   if (surahFromUrl()) return "read";
   try {
     const raw = localStorage.getItem("sirat-reading-progress");
@@ -201,16 +222,30 @@ const QuranPage = () => {
     setTafsirEdition(defaultEditionForLanguage(isArabic ? "ar" : "en"));
   }, [isArabic]);
 
-  // Follow `?surah=` changes while already on this page (e.g. from global search).
-  const { search } = useLocation();
+  // Follow `/quran/:surah/:ayah` and `?surah=` changes while already on this page (e.g. from global search).
+  const { search, pathname } = useLocation();
+  const navigate = useNavigate();
+  const params = useParams<{ surah?: string; ayah?: string }>();
+  const [targetAyah, setTargetAyah] = useState<number | null>(() => parseAyahParam(params.ayah));
+  const [highlightAyah, setHighlightAyah] = useState<number | null>(null);
+  const [searchQuery, setSearchQuery] = useState(queryFromUrl);
   useEffect(() => {
-    const n = Number(new URLSearchParams(search).get("surah"));
+    const q = new URLSearchParams(search).get("q")?.trim();
+    if (q) {
+      setSearchQuery(q);
+      setPrimary("quran");
+      setQuranTab("search");
+    }
+  }, [search]);
+  useEffect(() => {
+    const n = Number(params.surah ?? new URLSearchParams(search).get("surah"));
     if (Number.isInteger(n) && n >= 1 && n <= 114) {
       setSelectedSurah(n);
       setPrimary("quran");
       setQuranTab("read");
+      setTargetAyah(parseAyahParam(params.ayah));
     }
-  }, [search]);
+  }, [search, params.surah, params.ayah]);
 
   const { currentAyah, isPlaying, progress, playAyah, togglePlay, stop } = useAudioPlayer(
     surahData?.ayahs ?? []
@@ -241,11 +276,60 @@ const QuranPage = () => {
     };
   }, [selectedSurah, primary, quranTab, reciter, tafsirEdition, stop]);
 
-  const openSurah = (num: number) => {
+  const openSurah = (num: number, ayah?: number) => {
     setSelectedSurah(num);
     setPrimary("quran");
     setQuranTab("read");
+    setTargetAyah(ayah ?? null);
+    navigate(ayah ? `/quran/${num}/${ayah}` : `/quran/${num}`);
   };
+
+  // Keep the address bar on the surah being read, so it can be bookmarked or shared.
+  useEffect(() => {
+    const reading = primary === "quran" && quranTab === "read";
+    if (reading) {
+      const onSurah = pathname === `/quran/${selectedSurah}` || pathname.startsWith(`/quran/${selectedSurah}/`);
+      if (!onSurah) {
+        navigate(`/quran/${selectedSurah}`, { replace: true });
+      }
+    } else if (pathname !== "/quran") {
+      navigate(quranTab === "search" && searchQuery ? `/quran?q=${encodeURIComponent(searchQuery)}` : "/quran", { replace: true });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [primary, quranTab, selectedSurah]);
+
+  // Scroll to and briefly highlight a linked ayah once the surah has loaded.
+  useEffect(() => {
+    if (loading || !surahData || !targetAyah || surahData.number !== selectedSurah) return;
+    const target = targetAyah;
+    const jump = () => {
+      const el = document.getElementById(`ayah-${target}`);
+      if (!el) return;
+      // Land just below the sticky site header + reader toolbar.
+      const bar = document.querySelector<HTMLElement>("[data-reader-toolbar]");
+      const offset = bar ? bar.offsetHeight + (parseFloat(getComputedStyle(bar).top) || 0) + 12 : 96;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset });
+    };
+    // Jump (no smooth scroll: it can be hundreds of cards away), then re-align once the cards have animated in.
+    const id = window.requestAnimationFrame(() => {
+      jump();
+      setHighlightAyah(target);
+    });
+    const settle = window.setTimeout(() => {
+      jump();
+      setTargetAyah(null);
+    }, 700);
+    return () => {
+      window.cancelAnimationFrame(id);
+      window.clearTimeout(settle);
+    };
+  }, [loading, surahData, targetAyah, selectedSurah]);
+
+  useEffect(() => {
+    if (!highlightAyah) return;
+    const id = window.setTimeout(() => setHighlightAyah(null), 6000);
+    return () => window.clearTimeout(id);
+  }, [highlightAyah]);
 
   const quranSecondary = [
     { id: "browse" as const, label: t("quranPage.browseTab"), icon: List },
@@ -305,7 +389,7 @@ const QuranPage = () => {
                   type="button"
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  onClick={() => openSurah(readingProgress.surahNumber)}
+                  onClick={() => openSurah(readingProgress.surahNumber, readingProgress.ayahNumber)}
                   className="mb-4 flex w-full max-w-3xl mx-auto items-center gap-3 rounded-xl border border-primary/20 bg-primary/10 px-4 py-2.5 text-start transition-all hover:border-primary/40 hover:bg-primary/15 group"
                 >
                   <PlayCircle className="h-7 w-7 shrink-0 text-primary" />
@@ -316,15 +400,15 @@ const QuranPage = () => {
                     <p className="truncate text-xs text-muted-foreground">
                       {isArabic ? readingProgress.surahName : readingProgress.surahEnglishName}
                       {" — "}
-                      {t("quranPage.ayahs")} {readingProgress.ayahNumber}
+                      {t("home.ayah")} {readingProgress.ayahNumber}
                     </p>
                   </div>
                 </motion.button>
               )}
 
               {/* Secondary Quran tabs */}
-              <div className="mb-6 flex justify-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                <div className="inline-flex gap-1.5 rounded-xl border border-border bg-card p-1">
+              <div className="mb-6 flex justify-center">
+                <div className="grid w-full grid-cols-4 gap-1 rounded-xl border border-border bg-card p-1 sm:inline-flex sm:w-auto sm:gap-1.5">
                   {quranSecondary.map((tab) => {
                     const Icon = tab.icon;
                     const active = quranTab === tab.id;
@@ -333,7 +417,8 @@ const QuranPage = () => {
                         key={tab.id}
                         type="button"
                         onClick={() => setQuranTab(tab.id)}
-                        className={`relative inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-all ${
+                        aria-pressed={active}
+                        className={`relative inline-flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1.5 text-xs font-medium transition-all sm:shrink-0 sm:flex-row sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-sm ${
                           active
                             ? "bg-primary text-primary-foreground shadow-sm"
                             : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -396,7 +481,7 @@ const QuranPage = () => {
               )}
 
               {/* Search */}
-              {quranTab === "search" && <QuranSearchView onSelectSurah={openSurah} />}
+              {quranTab === "search" && <QuranSearchView key={searchQuery} initialQuery={searchQuery} onSelectAyah={openSurah} translationEdition={tafsirEdition} />}
 
               {/* Saved */}
               {quranTab === "saved" && (
@@ -431,7 +516,7 @@ const QuranPage = () => {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: i * 0.05 }}
                             className="group cursor-pointer rounded-xl border border-border bg-card p-5 transition-all hover:border-primary/20"
-                            onClick={() => openSurah(bm.surahNumber)}
+                            onClick={() => openSurah(bm.surahNumber, bm.ayahNumberInSurah)}
                           >
                             <div className="mb-3 flex items-center justify-between">
                               <div className="flex items-center gap-2">
@@ -496,10 +581,10 @@ const QuranPage = () => {
               {/* Read */}
               {quranTab === "read" && (
                 <div className="mx-auto max-w-3xl space-y-4">
-                  <div className="sticky top-16 z-30 -mx-1 space-y-2 rounded-2xl border border-border/80 bg-background/90 p-2 shadow-sm backdrop-blur-md">
+                  <div data-reader-toolbar className="sticky top-16 z-30 -mx-1 space-y-2 rounded-2xl border border-border/80 bg-background/90 p-2 shadow-sm backdrop-blur-md">
                     <div className="flex items-start gap-2">
                       <div className="min-w-0 flex-1">
-                        <SurahSelector selectedSurah={selectedSurah} onSelect={setSelectedSurah} />
+                        <SurahSelector selectedSurah={selectedSurah} onSelect={(n) => openSurah(n)} />
                       </div>
                       <Popover>
                         <PopoverTrigger asChild>
@@ -567,6 +652,7 @@ const QuranPage = () => {
                       toggleBookmark={toggleBookmark}
                       saveProgress={saveProgress}
                       isArabic={!!isArabic}
+                      highlightAyah={highlightAyah}
                     />
                   )}
                 </div>

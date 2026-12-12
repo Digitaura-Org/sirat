@@ -1,7 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { BookOpen, Languages, Moon, Radio, Sun } from "lucide-react";
+import { BookOpen, Languages, Moon, Radio, Search, Sun } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   CommandDialog,
@@ -31,6 +31,12 @@ const CommandPalette = ({ open, onOpenChange, isDark, onToggleDark, onToggleLang
   const { t, i18n } = useTranslation();
   const isArabic = i18n.language?.startsWith("ar");
   const radio = useRadio();
+  const [query, setQuery] = useState("");
+  const trimmed = query.trim();
+
+  useEffect(() => {
+    if (!open) setQuery("");
+  }, [open]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -62,9 +68,23 @@ const CommandPalette = ({ open, onOpenChange, isDark, onToggleDark, onToggleLang
 
   return (
     <CommandDialog open={open} onOpenChange={onOpenChange}>
-      <CommandInput placeholder={t("search.placeholder")} />
+      <CommandInput placeholder={t("search.placeholder")} value={query} onValueChange={setQuery} />
       <CommandList className="max-h-[60vh]">
         <CommandEmpty>{t("search.empty")}</CommandEmpty>
+
+        {trimmed.length >= 2 && (
+          <CommandGroup heading={t("search.groups.content")} forceMount>
+            <CommandItem
+              forceMount
+              value={`__search-quran ${trimmed}`}
+              onSelect={() => run(() => navigate(`/quran?q=${encodeURIComponent(trimmed)}`))}
+              className="gap-3"
+            >
+              <Search className="text-primary" />
+              <span className="truncate">{t("search.searchQuran", { query: trimmed })}</span>
+            </CommandItem>
+          </CommandGroup>
+        )}
 
         {NAV_GROUP_ORDER.map((group) => (
           <CommandGroup key={group} heading={t(`search.groups.${group}`)}>
@@ -109,7 +129,7 @@ const CommandPalette = ({ open, onOpenChange, isDark, onToggleDark, onToggleLang
                 <CommandItem
                   key={s.number}
                   value={`surah ${s.number} ${s.englishName} ${s.englishNameTranslation} ${s.name} سورة`}
-                  onSelect={() => run(() => navigate(`/quran?surah=${s.number}`))}
+                  onSelect={() => run(() => navigate(`/quran/${s.number}`))}
                   className="gap-3"
                 >
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-primary/10 text-[11px] font-semibold text-primary">

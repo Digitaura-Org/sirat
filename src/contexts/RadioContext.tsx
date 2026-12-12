@@ -31,6 +31,8 @@ interface RadioContextValue {
   toggleFavorite: (id: number) => void;
   isFavorite: (id: number) => boolean;
   setSleepTimer: (minutes: number | null) => void;
+  /** True when this station failed to connect recently. */
+  isUnavailable: (id: number) => boolean;
 }
 
 const RadioContext = createContext<RadioContextValue | null>(null);
@@ -38,6 +40,9 @@ const RadioContext = createContext<RadioContextValue | null>(null);
 const FAV_KEY = "sirat-radio-favorites";
 const RECENT_KEY = "sirat-radio-recent";
 const VOL_KEY = "sirat-radio-volume";
+const FAILED_KEY = "sirat-radio-failed";
+const FAILED_TTL_MS = 6 * 60 * 60 * 1000;
+const CONNECT_TIMEOUT_MS = 15_000;
 
 function readJSON<T>(key: string, fallback: T): T {
   try {
@@ -69,21 +74,53 @@ export function RadioProvider({ children }: { children: ReactNode }) {
   const [favorites, setFavorites] = useState<number[]>(() => readJSON(FAV_KEY, []));
   const [recent, setRecent] = useState<RadioStation[]>(() => readJSON(RECENT_KEY, []));
   const [sleepAt, setSleepAt] = useState<number | null>(null);
+  // Station id -> time it last failed. Kept for a few hours so dead stations are marked in the list.
+  const [failed, setFailed] = useState<Record<number, number>>(() => {
+    const all = readJSON<Record<number, number>>(FAILED_KEY, {});
+    const now = Date.now();
+    return Object.fromEntries(Object.entries(all).filter(([, at]) => now - at < FAILED_TTL_MS));
+  });
+  const stationRef = useRef<RadioStation | null>(null);
+  const connectTimerRef = useRef<number | null>(null);
+
+  const clearConnectTimer = useCallback(() => {
+    if (connectTimerRef.current) window.clearTimeout(connectTimerRef.current);
+    connectTimerRef.current = null;
+  }, []);
+
+  const markFailed = useCallback((id: number | undefined, didFail: boolean) => {
+    if (id === undefined) return;
+    setFailed((prev) => {
+      if (!didFail && !(id in prev)) return prev;
+      const next = { ...prev };
+      if (didFail) next[id] = Date.now();
+      else delete next[id];
+      writeJSON(FAILED_KEY, next);
+      return next;
+    });
+  }, []);
 
   const getAudio = useCallback(() => {
     if (!audioRef.current) {
       const a = new Audio();
       a.preload = "none";
-      a.addEventListener("playing", () => setStatus("playing"));
+      a.addEventListener("playing", () => {
+        clearConnectTimer();
+        setStatus("playing");
+        markFailed(stationRef.current?.id, false);
+      });
       a.addEventListener("waiting", () => setStatus("loading"));
-      a.addEventListener("pause", () => setStatus((s) => (s === "idle" ? s : "paused")));
+      a.addEventListener("pause", () => setStatus((s) => (s === "idle" || s === "error" ? s : "paused")));
       a.addEventListener("error", () => {
-        if (a.getAttribute("src")) setStatus("error");
+        if (!a.getAttribute("src")) return;
+        clearConnectTimer();
+        setStatus("error");
+        markFailed(stationRef.current?.id, true);
       });
       audioRef.current = a;
     }
     return audioRef.current;
-  }, []);
+  }, [clearConnectTimer, markFailed]);
 
   const clearSleep = useCallback(() => {
     if (sleepTimerRef.current) window.clearTimeout(sleepTimerRef.current);
@@ -98,10 +135,12 @@ export function RadioProvider({ children }: { children: ReactNode }) {
       a.removeAttribute("src");
       a.load();
     }
+    clearConnectTimer();
     setStatus("idle");
     setStation(null);
+    stationRef.current = null;
     clearSleep();
-  }, [clearSleep]);
+  }, [clearSleep, clearConnectTimer]);
 
   const play = useCallback(
     (next: RadioStation) => {
@@ -113,28 +152,52 @@ export function RadioProvider({ children }: { children: ReactNode }) {
       a.volume = volume;
       a.muted = muted;
       setStation(next);
+      stationRef.current = next;
       setStatus("loading");
-      a.play().catch(() => setStatus("error"));
+      // A stream that never starts must not look like it is playing.
+      clearConnectTimer();
+      connectTimerRef.current = window.setTimeout(() => {
+        connectTimerRef.current = null;
+        if (a.paused || a.readyState < 3) {
+          a.pause();
+          setStatus("error");
+          markFailed(next.id, true);
+        }
+      }, CONNECT_TIMEOUT_MS);
+      a.play().catch((err: unknown) => {
+        clearConnectTimer();
+        // Autoplay refusal is not a dead station; anything else is.
+        if (err instanceof DOMException && err.name === "NotAllowedError") {
+          setStatus("paused");
+          return;
+        }
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        setStatus("error");
+        markFailed(next.id, true);
+      });
       setRecent((prev) => {
         const list = [next, ...prev.filter((s) => s.id !== next.id)].slice(0, 8);
         writeJSON(RECENT_KEY, list);
         return list;
       });
     },
-    [getAudio, station, volume, muted]
+    [getAudio, station, volume, muted, clearConnectTimer, markFailed]
   );
+
+  const isUnavailable = useCallback((id: number) => id in failed, [failed]);
 
   const toggle = useCallback(() => {
     const a = audioRef.current;
     if (!station || !a) return;
     if (status === "playing" || status === "loading") {
+      clearConnectTimer();
       a.pause();
       setStatus("paused");
     } else {
       // Live streams drift when paused — reload to jump back to "live".
       play(station);
     }
-  }, [station, status, play]);
+  }, [station, status, play, clearConnectTimer]);
 
   const setVolume = useCallback((v: number) => {
     const clamped = Math.min(1, Math.max(0, v));
@@ -238,8 +301,9 @@ export function RadioProvider({ children }: { children: ReactNode }) {
       toggleFavorite,
       isFavorite,
       setSleepTimer,
+      isUnavailable,
     }),
-    [station, status, volume, muted, favorites, recent, sleepAt, play, toggle, stop, setVolume, toggleMute, toggleFavorite, isFavorite, setSleepTimer]
+    [station, status, volume, muted, favorites, recent, sleepAt, play, toggle, stop, setVolume, toggleMute, toggleFavorite, isFavorite, setSleepTimer, isUnavailable]
   );
 
   return <RadioContext.Provider value={value}>{children}</RadioContext.Provider>;

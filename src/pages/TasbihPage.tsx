@@ -36,13 +36,36 @@ interface HistoryEntry {
 const HISTORY_KEY = "sirat-tasbih-history";
 const TARGETS_KEY = "sirat-tasbih-targets";
 const VIBRATE_KEY = "sirat-tasbih-vibrate";
+const CURRENT_KEY = "sirat-tasbih-current";
+
+function readCurrent(): { presetId: string; count: number } | null {
+  try {
+    const raw = localStorage.getItem(CURRENT_KEY);
+    if (!raw) return null;
+    const v = JSON.parse(raw);
+    return typeof v?.presetId === "string" && Number.isInteger(v?.count) && v.count >= 0 ? v : null;
+  } catch {
+    return null;
+  }
+}
 
 const TasbihPage = () => {
   const { t, i18n } = useTranslation();
   const isArabic = i18n.language === "ar";
   const { data: loadedPresets = presets } = useContent<DhikrPreset>("tasbihPresets", presets);
-  const [selectedPreset, setSelectedPreset] = useState(presets[0]);
-  const [count, setCount] = useState(0);
+  // The count in progress survives a reload.
+  const [selectedPreset, setSelectedPreset] = useState(
+    () => presets.find((p) => p.id === readCurrent()?.presetId) ?? presets[0]
+  );
+  const [count, setCount] = useState(() => readCurrent()?.count ?? 0);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CURRENT_KEY, JSON.stringify({ presetId: selectedPreset.id, count }));
+    } catch {
+      /* ignore */
+    }
+  }, [selectedPreset.id, count]);
 
   const presetLabel = (id: string, fallback?: string) =>
     t(`tasbih.presets.${id}.label`, { defaultValue: fallback || id });
@@ -50,10 +73,15 @@ const TasbihPage = () => {
     t(`tasbih.presets.${id}.translation`, { defaultValue: fallback || "" });
 
   useEffect(() => {
-    if (loadedPresets.length && !loadedPresets.find((p) => p.id === selectedPreset.id)) {
+    if (!loadedPresets.length) return;
+    const match = loadedPresets.find((p) => p.id === selectedPreset.id);
+    if (!match) {
       setSelectedPreset(loadedPresets[0]);
+      setCount(0);
+    } else if (match !== selectedPreset) {
+      setSelectedPreset(match);
     }
-  }, [loadedPresets, selectedPreset.id]);
+  }, [loadedPresets, selectedPreset]);
   const [targets, setTargets] = useState<Record<string, number>>({});
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [showHistory, setShowHistory] = useState(false);

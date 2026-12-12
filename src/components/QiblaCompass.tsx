@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Compass, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import LocationPicker, { useLocationLabel } from "@/components/LocationPicker";
 
 const KAABA_LAT = 21.4225;
 const KAABA_LNG = 39.8262;
@@ -14,36 +15,15 @@ function calculateQibla(lat: number, lng: number): number {
   const dLng = kaabaLngRad - lngRad;
   const x = Math.sin(dLng);
   const y = Math.cos(latRad) * Math.tan(kaabaLatRad) - Math.sin(latRad) * Math.cos(dLng);
-  let angle = (Math.atan2(x, y) * 180) / Math.PI;
+  const angle = (Math.atan2(x, y) * 180) / Math.PI;
   return (angle + 360) % 360;
 }
 
 const QiblaCompass = () => {
-  const [qiblaAngle, setQiblaAngle] = useState<number | null>(null);
-  const [city, setCity] = useState("");
-  const [error, setError] = useState(false);
   const { t } = useTranslation();
-
-  useEffect(() => {
-    setCity(t("qibla.locating"));
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const angle = calculateQibla(pos.coords.latitude, pos.coords.longitude);
-          setQiblaAngle(angle);
-          setCity("Your Location");
-        },
-        () => {
-          setQiblaAngle(calculateQibla(51.5074, -0.1278));
-          setCity("London (default)");
-        }
-      );
-    } else {
-      setQiblaAngle(calculateQibla(51.5074, -0.1278));
-      setCity("London (default)");
-      setError(true);
-    }
-  }, []);
+  const { label, approximate, location } = useLocationLabel();
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const qiblaAngle = location ? calculateQibla(location.lat, location.lon) : null;
 
   return (
     <motion.div
@@ -57,10 +37,21 @@ const QiblaCompass = () => {
           <Compass className="w-5 h-5" />
           <h3 className="font-display text-lg font-bold">{t("qibla.title")}</h3>
         </div>
-        <div className="flex items-center gap-1.5 text-sm opacity-80">
-          <MapPin className="w-3.5 h-3.5" />
-          <span>{city}</span>
-        </div>
+        <button
+          type="button"
+          onClick={() => setPickerOpen(true)}
+          className="flex items-center gap-1.5 text-sm opacity-90 hover:opacity-100 text-start"
+        >
+          <MapPin className="w-3.5 h-3.5 shrink-0" />
+          <span>
+            {label}
+            {approximate && <span className="opacity-75"> · {t("location.approximate")}</span>}
+          </span>
+          <span className="text-xs underline underline-offset-2 opacity-80">{t("location.change")}</span>
+        </button>
+        {approximate && (
+          <p className="mt-2 rounded-md bg-primary-foreground/10 px-2 py-1.5 text-xs">{t("qibla.approximateWarning")}</p>
+        )}
       </div>
 
       <div className="p-6 flex flex-col items-center">
@@ -103,15 +94,23 @@ const QiblaCompass = () => {
               </div>
             </div>
             <p className="font-display text-2xl font-bold text-foreground">{qiblaAngle.toFixed(1)}°</p>
-            <p className="text-xs text-muted-foreground mt-1 font-arabic">{t("qibla.arabic")}</p>
+            <p className="text-xs text-muted-foreground mt-1">{t("qibla.fromNorth")}</p>
           </>
         ) : (
           <div className="flex flex-col items-center gap-3 py-6">
-            <Compass className="w-10 h-10 text-muted-foreground animate-spin" />
-            <p className="text-sm text-muted-foreground">{t("qibla.calculating")}</p>
+            <Compass className="w-10 h-10 text-muted-foreground" />
+            <p className="text-sm text-muted-foreground">{t("qibla.needLocation")}</p>
+            <button
+              type="button"
+              onClick={() => setPickerOpen(true)}
+              className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+            >
+              {t("location.title")}
+            </button>
           </div>
         )}
       </div>
+      <LocationPicker open={pickerOpen} onOpenChange={setPickerOpen} />
     </motion.div>
   );
 };

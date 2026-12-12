@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
 import { Heart } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { visibleLinks } from "@/lib/hiddenSections";
+
+const CONTACT_EMAIL = (import.meta.env.VITE_CONTACT_EMAIL as string | undefined)?.trim() || "";
 
 const Footer = () => {
   const { t } = useTranslation();
@@ -27,6 +30,8 @@ const Footer = () => {
       { label: t("footer.animations"), path: "/animations" },
     ],
   };
+
+  for (const key of Object.keys(footerLinks)) footerLinks[key] = visibleLinks(footerLinks[key]);
 
   return (
     <footer className="bg-card border-t border-border islamic-geo-pattern relative">
@@ -83,6 +88,15 @@ const Footer = () => {
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">{t("footer.copyright")}</p>
+          <nav aria-label={t("legal.nav")} className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm">
+            <Link to="/privacy" className="text-muted-foreground hover:text-primary">{t("legal.privacy")}</Link>
+            <Link to="/terms" className="text-muted-foreground hover:text-primary">{t("legal.terms")}</Link>
+            {CONTACT_EMAIL ? (
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-muted-foreground hover:text-primary">{t("legal.contact")}</a>
+            ) : (
+              <Link to="/privacy#contact" className="text-muted-foreground hover:text-primary">{t("legal.contact")}</Link>
+            )}
+          </nav>
           <p className="text-sm text-muted-foreground flex items-center gap-1">
             {t("footer.madeWith")} <Heart className="w-4 h-4 text-accent fill-accent" /> {t("footer.forUmmah")}
           </p>

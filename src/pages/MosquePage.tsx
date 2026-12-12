@@ -3,6 +3,8 @@ import { motion } from "framer-motion";
 import { MapPin, Navigation, Loader2, Search, LocateFixed } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Layout from "@/components/Layout";
+import LocationPicker from "@/components/LocationPicker";
+import { getPrayerLocation, usePrayerLocation } from "@/lib/prayerLocation";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
@@ -178,8 +180,14 @@ async function fetchFromNominatim(lat: number, lon: number, radiusKm: number, un
 }
 
 const MosquePage = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const language = i18n.language?.startsWith("ar") ? "ar" : "en";
+  const { location: savedLocation } = usePrayerLocation(language);
   const [userPos, setUserPos] = useState<{ lat: number; lon: number } | null>(null);
+  const [posSource, setPosSource] = useState<"gps" | "saved" | null>(null);
+  const [notice, setNotice] = useState("");
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const pickerUsedRef = useRef(false);
   const [mosques, setMosques] = useState<Mosque[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -215,12 +223,29 @@ const MosquePage = () => {
     }
   };
 
+  /** GPS unavailable: use the place saved for prayer times, or ask the visitor to choose one. */
+  const fallBackToSavedLocation = (reason: string) => {
+    const saved = getPrayerLocation();
+    if (saved) {
+      const label = [saved.city, saved.country].filter(Boolean).join(", ");
+      setNotice(`${reason} ${t("mosque.showingNear", { place: label || `${saved.lat.toFixed(2)}, ${saved.lon.toFixed(2)}` })}`);
+      setUserPos({ lat: saved.lat, lon: saved.lon });
+      setPosSource("saved");
+      fetchMosques(saved.lat, saved.lon, searchRadius);
+    } else {
+      setLoading(false);
+      setNotice("");
+      setError(`${reason} ${t("mosque.chooseCity")}`);
+    }
+  };
+
   const locate = () => {
     setLoading(true);
+    setError("");
+    setNotice("");
 
     if (!navigator.geolocation) {
-      setError(t("mosque.noGeolocation"));
-      setLoading(false);
+      fallBackToSavedLocation(t("mosque.noGeolocation"));
       return;
     }
 
@@ -228,16 +253,29 @@ const MosquePage = () => {
       (pos) => {
         const loc = { lat: pos.coords.latitude, lon: pos.coords.longitude };
         setUserPos(loc);
+        setPosSource("gps");
         fetchMosques(loc.lat, loc.lon, searchRadius);
       },
-      () => {
-        setError(t("mosque.locationDenied"));
-        const fallback = { lat: 21.4225, lon: 39.8262 };
-        setUserPos(fallback);
-        fetchMosques(fallback.lat, fallback.lon, searchRadius);
-      }
+      () => fallBackToSavedLocation(t("mosque.locationDenied")),
+      // Without a timeout an unanswered permission prompt would leave the page searching forever.
+      { timeout: 10_000, maximumAge: 300_000 }
     );
   };
+
+  // A city picked in the location dialog (or found later) moves the search there.
+  useEffect(() => {
+    if (!savedLocation) return;
+    if (posSource === "gps" && !pickerUsedRef.current) return;
+    if (posSource === null && loading && !pickerUsedRef.current) return;
+    pickerUsedRef.current = false;
+    const label = [savedLocation.city, savedLocation.country].filter(Boolean).join(", ");
+    setError("");
+    setNotice(t("mosque.showingNear", { place: label }));
+    setUserPos({ lat: savedLocation.lat, lon: savedLocation.lon });
+    setPosSource("saved");
+    fetchMosques(savedLocation.lat, savedLocation.lon, searchRadius);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [savedLocation?.lat, savedLocation?.lon]);
 
   useEffect(() => {
     locate();
@@ -329,6 +367,16 @@ const MosquePage = () => {
               <LocateFixed className="w-4 h-4" />
               {t("mosque.relocate")}
             </button>
+            <button
+              onClick={() => {
+                pickerUsedRef.current = true;
+                setPickerOpen(true);
+              }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border bg-background text-foreground text-sm font-medium hover:bg-muted transition-colors"
+            >
+              <Search className="w-4 h-4" />
+              {t("mosque.chooseCityButton")}
+            </button>
 
             <div className="flex items-center gap-2">
               <label className="text-sm text-muted-foreground">{t("mosque.radius")}:</label>
@@ -352,7 +400,20 @@ const MosquePage = () => {
             </span>
           </div>
 
-          {error && <div className="text-sm text-destructive bg-destructive/10 rounded-lg p-3 mb-4">{error}</div>}
+          {error && (
+            <div className="text-sm text-destructive bg-destructive/10 rounded-lg p-3 mb-4" role="alert">
+              {error}
+            </div>
+          )}
+          {notice && !error && (
+            <div className="text-sm text-foreground bg-muted rounded-lg p-3 mb-4" role="status">
+              {notice}
+            </div>
+          )}
+          <LocationPicker
+            open={pickerOpen}
+            onOpenChange={setPickerOpen}
+          />
 
           <div className="grid lg:grid-cols-3 gap-4" style={{ minHeight: "500px" }}>
             <div className="lg:col-span-2 rounded-xl overflow-hidden border border-border shadow-sm" style={{ minHeight: "500px" }}>

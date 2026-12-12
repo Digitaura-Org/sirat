@@ -228,12 +228,24 @@ chown -R www:www /www/wwwroot/sirat
 
 5. Open **Conf** / **Config file** for that site.
 
-Set `root` to the `dist` folder. Remove any `include ... enable-php ...` line. Inside the `server { ... }` block, set the upload limit and forward API paths to Node. `proxy_pass` must **not** have a trailing slash or a path, or Nginx will strip `/api` and the API will 404.
+Set `root` to the `dist` folder. Remove any `include ... enable-php ...` line.
+
+**Also delete aaPanel's default static-file blocks** — the ones that look like `location ~ .*\.(gif|jpg|jpeg|png|bmp|swf)$ { expires 30d; ... }` and `location ~ .*\.(js|css)?$ { ... }`. Nginx gives regex locations priority over plain prefixes, so those blocks catch `/uploads/*.png` and look for the file in `dist/`, which returns 404. The `^~` prefixes below also stop that from happening.
+
+Inside the `server { ... }` block, set the upload limit and forward API paths to Node. `proxy_pass` must **not** have a trailing slash or a path, or Nginx will strip `/api` and the API will 404.
 
 ```nginx
 client_max_body_size 8m;
+server_tokens off;
 
-location /api/ {
+# Security headers for every response from this site.
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=(self)" always;
+
+# ^~ = no regex location may override these.
+location ^~ /api/ {
     proxy_pass http://127.0.0.1:4000;
     proxy_http_version 1.1;
     proxy_set_header Host $host;
@@ -243,7 +255,7 @@ location /api/ {
     proxy_set_header X-Forwarded-Host $host;
 }
 
-location /uploads/ {
+location ^~ /uploads/ {
     proxy_pass http://127.0.0.1:4000;
     proxy_http_version 1.1;
     proxy_set_header Host $host;
@@ -253,7 +265,7 @@ location /uploads/ {
     proxy_set_header X-Forwarded-Host $host;
 }
 
-location /share/ {
+location ^~ /share/ {
     proxy_pass http://127.0.0.1:4000;
     proxy_http_version 1.1;
     proxy_set_header Host $host;
@@ -263,12 +275,47 @@ location /share/ {
     proxy_set_header X-Forwarded-Host $host;
 }
 
+# Hashed build files never change: cache them for a year.
+location ^~ /assets/ {
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    add_header X-Content-Type-Options "nosniff" always;
+    try_files $uri =404;
+}
+
+# The service worker and manifest must always be re-checked.
+location = /sw.js {
+    add_header Cache-Control "no-cache";
+    try_files $uri =404;
+}
+location = /manifest.webmanifest {
+    default_type application/manifest+json;
+    add_header Cache-Control "no-cache";
+    try_files $uri =404;
+}
+
+# The old forum address now points at the private notes page.
+location = /forum { return 301 /notes; }
+
+# Routes with a path parameter, and the admin, use the app shell.
+location ^~ /kids/  { try_files $uri $uri/index.html /app.html; }
+location ^~ /quran/ { try_files $uri $uri/index.html /app.html; }
+location ^~ /admin  { try_files $uri $uri/index.html /app.html; }
+
+# Every other page is pre-rendered at build time (dist/<route>/index.html).
+# Anything else is a real 404: the app still renders its not-found page.
 location / {
-    try_files $uri $uri/ /index.html;
+    add_header Cache-Control "no-cache";
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    try_files $uri $uri/index.html =404;
 }
+error_page 404 /404.html;
 ```
 
-`try_files` sends React routes such as `/quran` and `/admin` to `index.html`. `client_max_body_size 8m` matches the API's share-image limit (the default Nginx limit is 1 MB).
+`npm run build` writes one HTML file per page (each with its own title and description), `app.html`, `404.html`, `sitemap.xml` and `robots.txt`. A page added to `src/App.tsx` must also be added to `src/lib/routeMeta.ts`, or it will 404 on a direct visit. `client_max_body_size 8m` leaves room above the API's 2 MB share-image limit (the default Nginx limit is 1 MB).
+
+Set `PUBLIC_URL` in `.env` before building: the sitemap, canonical links and share links use it.
 
 Save, then test and reload Nginx:
 
@@ -349,7 +396,8 @@ Run `npm run migrate` only when `server/schema.sql` changed. Do not run `npm run
 | `db:setup` says Access denied or CREATE command denied | `.env` is using the MySQL **root** password from the Databases page for this step. |
 | API log says `ECONNREFUSED` or `ER_ACCESS_DENIED` | MySQL is running. `MYSQL_USER`, `MYSQL_PASSWORD`, and `MYSQL_DATABASE=sirat` match the database you created. Then `pm2 restart sirat-api`. |
 | Homepage works, `/api/health` is 404 | The proxy locations are in the site config and `proxy_pass` is exactly `http://127.0.0.1:4000` with no path. `pm2 status` shows `sirat-api` online. |
-| Refreshing `/quran` or `/admin` returns 404 | `root` is `.../sirat/dist` and `location /` contains `try_files $uri $uri/ /index.html`. |
+| Refreshing `/quran` or `/admin` returns 404 | `root` is `.../sirat/dist`, `npm run build` finished (so `dist/quran/index.html` and `dist/app.html` exist), and the `location` blocks match step 8. |
+| Shared ayah images 404 | aaPanel's default `location ~ .*\.(gif|jpg|jpeg|png...)$` block is still in the site config. Delete it, or make sure `/uploads/` uses `location ^~`. |
 | Share or upload fails with 413 | `client_max_body_size 8m;` is inside the server block, then Nginx was reloaded. |
 | Share image URL uses `http://127.0.0.1:4000` | `PUBLIC_URL=https://example.com` is set and `pm2 restart sirat-api` was run. The proxy sends `X-Forwarded-Proto` and `X-Forwarded-Host`. |
 | Arabic text is stored as `?` | The database encoding is `utf8mb4`. Recreate `sirat` with that encoding only if it is still empty, then run `npm run db:setup` again. |

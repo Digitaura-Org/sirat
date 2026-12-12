@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { visibleLinks } from "@/lib/hiddenSections";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -11,7 +12,7 @@ import {
   Home,
   LayoutGrid,
   Map,
-  MessageCircle,
+  NotebookPen,
   Moon,
   MoreHorizontal,
   Sparkles,
@@ -46,7 +47,7 @@ const MobileQuickNav = () => {
     { label: t("nav.salah"), path: "/salah", icon: Clock },
   ];
 
-  const moreLinks = [
+  const moreLinks = visibleLinks([
     { label: t("nav.khatmah"), path: "/khatmah", icon: CalendarCheck },
     { label: t("nav.tasbih"), path: "/tasbih", icon: Hash },
     { label: t("nav.names"), path: "/names", icon: Star },
@@ -63,10 +64,10 @@ const MobileQuickNav = () => {
     { label: t("nav.zakat"), path: "/zakat", icon: Coins },
     { label: t("nav.tajweed"), path: "/tajweed", icon: BookOpen },
     { label: t("nav.mosques"), path: "/mosques", icon: Compass },
-    { label: t("nav.forum"), path: "/forum", icon: MessageCircle },
+    { label: t("nav.forum"), path: "/notes", icon: NotebookPen },
     { label: t("nav.dailyChallenges"), path: "/daily-challenges", icon: Trophy },
     { label: t("nav.historyMap"), path: "/history-map", icon: Map },
-  ];
+  ]);
 
   const isPrimaryActive = (path: string) =>
     path === "/"

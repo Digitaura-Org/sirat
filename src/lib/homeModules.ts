@@ -71,7 +71,7 @@ export const HOME_MODULE_PATHS: Record<HomeModuleKey, string> = {
   zakat: "/zakat",
   tajweed: "/tajweed",
   mosques: "/mosques",
-  forum: "/forum",
+  forum: "/notes",
   challenges: "/daily-challenges",
   historyMap: "/history-map",
 };

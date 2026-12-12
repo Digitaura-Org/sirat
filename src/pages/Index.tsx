@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
@@ -7,9 +8,11 @@ import { useTranslation } from "react-i18next";
 import Layout from "@/components/Layout";
 import HomeQuickActions from "@/components/HomeQuickActions";
 import PrayerSkyScene from "@/components/PrayerSkyScene";
+import LocationPicker, { useLocationLabel } from "@/components/LocationPicker";
 import kidsImg from "@/assets/kids-learning.png";
 import { useContent, useSettings } from "@/hooks/useContent";
 import { usePrayerHeroImage } from "@/hooks/usePrayerHeroImage";
+import { isHiddenPath } from "@/lib/hiddenSections";
 import { PRAYER_ARABIC } from "@/lib/prayerPeriod";
 import {
   DEFAULT_MODULE_IMAGES,
@@ -36,9 +39,11 @@ interface DailyItem {
 const Index = () => {
   const { t, i18n } = useTranslation();
   const isArabic = i18n.language?.startsWith("ar");
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const { label: locationLabel, approximate } = useLocationLabel();
   const {
     timings: prayerTimings,
-    locationLabel,
+    timezone: prayerTimezone,
     nextPrayer,
     nextPrayerTime,
     countdown,
@@ -54,7 +59,7 @@ const Index = () => {
     : "";
 
   const { data: siteSettings } = useSettings<SiteSettings>({});
-  const modules = HOME_MODULE_KEYS.map((key) => ({
+  const modules = HOME_MODULE_KEYS.filter((key) => !isHiddenPath(HOME_MODULE_PATHS[key])).map((key) => ({
     key,
     label: t(`nav.${HOME_MODULE_NAV_KEYS[key]}`),
     path: HOME_MODULE_PATHS[key],
@@ -74,7 +79,7 @@ const Index = () => {
       {/* Hero — background follows current prayer period */}
       <section className="relative overflow-hidden min-h-[35vh] flex items-center mx-3 my-4 sm:m-5 rounded-[2rem] sm:rounded-[2.5rem] shadow-xl">
         <div className="absolute inset-0">
-          <PrayerSkyScene times={prayerTimings} className="absolute inset-0" />
+          <PrayerSkyScene times={prayerTimings} timezone={prayerTimezone} className="absolute inset-0" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.38)_0%,rgba(0,0,0,0.12)_55%,transparent_80%)]" />
         </div>
         <div className="container mx-auto px-4 relative z-10 py-16">
@@ -92,6 +97,9 @@ const Index = () => {
               </div>
             ) : (
               <>
+                <p className="text-xs md:text-sm uppercase tracking-[0.2em] text-white/75 mb-1">
+                  {t("prayerTimes.nextPrayer")}
+                </p>
                 <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mb-3">
                   <h1
                     className={`text-4xl md:text-5xl font-bold tracking-tight ${isArabic ? "font-arabic" : "font-display"}`}
@@ -100,10 +108,17 @@ const Index = () => {
                   >
                     {nextPrayerLabel}
                   </h1>
-                  <span className="inline-flex items-center gap-1.5 text-sm md:text-base text-white/85">
+                  <button
+                    type="button"
+                    onClick={() => setPickerOpen(true)}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-black/20 px-3 py-1 text-sm md:text-base text-white/90 backdrop-blur-sm hover:bg-black/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    aria-label={`${t("location.change")}: ${locationLabel}`}
+                  >
                     <MapPin className="w-4 h-4 shrink-0" />
-                    {locationLabel || t("prayerTimes.locationUnavailable")}
-                  </span>
+                    <span>{locationLabel}</span>
+                    {approximate && <span className="text-xs text-white/70">· {t("location.approximate")}</span>}
+                    <span className="text-xs underline underline-offset-2 text-white/80">{t("location.change")}</span>
+                  </button>
                 </div>
 
                 <p className="font-mono text-5xl md:text-6xl font-semibold tabular-nums tracking-wide mb-3">
@@ -119,8 +134,8 @@ const Index = () => {
                 )}
 
                 {followingPrayer && (
-                  <p className="text-sm md:text-base text-white/75">
-                    {t("prayerTimes.nextPrayer")}:{" "}
+                  <p className="inline-block rounded-full bg-black/35 px-3 py-1 text-sm md:text-base text-white/85 backdrop-blur-sm">
+                    {t("prayerTimes.then")}:{" "}
                     <span
                       className={`font-semibold text-white ${isArabic ? "font-arabic" : ""}`}
                       dir={isArabic ? "rtl" : undefined}
@@ -138,6 +153,7 @@ const Index = () => {
           </motion.div>
         </div>
       </section>
+      <LocationPicker open={pickerOpen} onOpenChange={setPickerOpen} />
 
       <HomeQuickActions />
 

@@ -2,9 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>Sirat — Islamic Education Platform</title>
-    <meta name="description" content="Explore authentic Islamic knowledge — Quran, Hadith, Seerah, interactive quizzes, and animated stories for all ages." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Sirat — Quran, Prayer Times and Islamic Learning</title>
+    <meta name="description" content="Read the Quran with audio and translation, get prayer times and qibla for your city, and learn Islam through courses, hadith and stories for all ages." />
     <meta name="author" content="Sirat" />
     <meta name="theme-color" content="#127A9C" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -13,9 +13,11 @@
     <meta name="apple-mobile-web-app-title" content="Sirat" />
     <meta name="application-name" content="Sirat" />
 
-    <meta property="og:title" content="Sirat — Islamic Education Platform" />
-    <meta property="og:description" content="Explore authentic Islamic knowledge — Quran, Hadith, Seerah, interactive quizzes, and animated stories for all ages." />
+    <meta property="og:title" content="Sirat — Quran, Prayer Times and Islamic Learning" />
+    <meta property="og:description" content="Read the Quran with audio and translation, get prayer times and qibla for your city, and learn Islam through courses, hadith and stories for all ages." />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sirat" />
+    <meta property="og:image" content="/icons/pwa-512x512.png" />
 
     <meta name="twitter:card" content="summary" />
 
@@ -26,19 +28,6 @@
   <body>
     <script>
       (function(){var d=localStorage.getItem('sirat-dark-mode');if(d==='true'||(d===null&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark')})();
-    </script>
-    <script>
-      document.addEventListener("wheel", function (e) {
-        if (e.ctrlKey) e.preventDefault();
-      }, { passive: false });
-      document.addEventListener("keydown", function (e) {
-        if (!(e.ctrlKey || e.metaKey)) return;
-        var k = e.key;
-        if (k === "+" || k === "-" || k === "=" || k === "_" || k === "0") e.preventDefault();
-      });
-      ["gesturestart", "gesturechange", "gestureend"].forEach(function (type) {
-        document.addEventListener(type, function (e) { e.preventDefault(); });
-      });
     </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

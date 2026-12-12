@@ -44,7 +44,13 @@ const RadioMiniPlayer = () => {
               <span className="min-w-0">
                 <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-white/60">
                   {status === "playing" && <span className="h-1.5 w-1.5 rounded-full bg-red-400 animate-pulse" />}
-                  {status === "error" ? t("radio.streamError") : t("radio.liveRadio")}
+                  {status === "error"
+                    ? t("radio.streamError")
+                    : status === "loading"
+                      ? t("radio.connecting")
+                      : status === "paused"
+                        ? t("radio.paused")
+                        : t("radio.liveRadio")}
                 </span>
                 <span
                   className={`block truncate text-sm font-semibold ${isArabic ? "font-arabic text-base" : ""}`}
@@ -59,7 +65,7 @@ const RadioMiniPlayer = () => {
               type="button"
               onClick={toggle}
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-emerald shadow-md transition-transform active:scale-95"
-              aria-label={playing ? t("radio.pause") : t("radio.play")}
+              aria-label={playing || status === "loading" ? t("radio.pause") : status === "error" ? t("radio.retry") : t("radio.play")}
             >
               {status === "loading" ? (
                 <Loader2 className="h-5 w-5 animate-spin" />
