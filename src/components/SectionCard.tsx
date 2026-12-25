@@ -23,7 +23,7 @@ const SectionCard = ({ icon, title, description, link, delay = 0 }: SectionCardP
     >
       <Link to={link} className="block group">
         <div className="islamic-card p-6 hover-lift h-full">
-          <div className="w-12 h-12 rounded-lg gradient-hero flex items-center justify-center mb-4 text-white shadow-sm">
+          <div className="w-12 h-12 rounded-lg surface-brand flex items-center justify-center mb-4 text-white shadow-sm">
             {icon}
           </div>
           <h3 className="font-display text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">{title}</h3>

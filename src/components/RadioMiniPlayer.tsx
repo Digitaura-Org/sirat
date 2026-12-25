@@ -26,7 +26,7 @@ const RadioMiniPlayer = () => {
           role="region"
           aria-label={t("radio.nowPlaying")}
         >
-          <div className="gradient-night flex items-center gap-3 rounded-2xl border border-white/10 p-2.5 pe-2 text-white shadow-2xl">
+          <div className="surface-night flex items-center gap-3 rounded-2xl border border-white/10 p-2.5 pe-2 text-white shadow-2xl">
             <Link
               to="/radio"
               className="flex min-w-0 flex-1 items-center gap-3"

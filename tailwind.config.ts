@@ -66,7 +66,18 @@ export default {
         },
         cream: "hsl(var(--cream))",
         lantern: "hsl(var(--lantern))",
-        night: "hsl(var(--night))",
+        night: {
+          DEFAULT: "hsl(var(--night))",
+          2: "hsl(var(--night-2))",
+        },
+        brass: "hsl(var(--brass))",
+        clay: {
+          DEFAULT: "hsl(var(--accent))",
+          tint: "hsl(var(--clay-tint))",
+        },
+        teal: {
+          tint: "hsl(var(--teal-tint))",
+        },
         "warm-brown": "hsl(var(--warm-brown))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",

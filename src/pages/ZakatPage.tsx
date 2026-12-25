@@ -60,7 +60,7 @@ const ZakatPage = () => {
 
   return (
     <Layout>
-      <section className="gradient-hero py-16 text-center text-white">
+      <section className="surface-brand py-16 text-center text-white">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="container mx-auto px-4">
           <Calculator className="w-12 h-12 mx-auto mb-4 opacity-80" />
           <h1 className="font-display text-4xl md:text-5xl font-bold mb-3">{t("zakat.title")}</h1>

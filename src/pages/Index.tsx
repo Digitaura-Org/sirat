@@ -2,18 +2,17 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
-  Lightbulb, ArrowRight, MapPin, Timer,
+  ArrowRight, MapPin,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Layout from "@/components/Layout";
 import HomeQuickActions from "@/components/HomeQuickActions";
-import PrayerSkyScene from "@/components/PrayerSkyScene";
 import LocationPicker, { useLocationLabel } from "@/components/LocationPicker";
 import kidsImg from "@/assets/kids-learning.png";
 import { useContent, useSettings } from "@/hooks/useContent";
 import { usePrayerHeroImage } from "@/hooks/usePrayerHeroImage";
 import { isHiddenPath } from "@/lib/hiddenSections";
-import { PRAYER_ARABIC } from "@/lib/prayerPeriod";
+import { PRAYER_ARABIC, PRAYER_PERIODS, cleanPrayerTime } from "@/lib/prayerPeriod";
 import {
   DEFAULT_MODULE_IMAGES,
   HOME_MODULE_KEYS,
@@ -43,7 +42,6 @@ const Index = () => {
   const { label: locationLabel, approximate } = useLocationLabel();
   const {
     timings: prayerTimings,
-    timezone: prayerTimezone,
     nextPrayer,
     nextPrayerTime,
     countdown,
@@ -57,6 +55,15 @@ const Index = () => {
       ? PRAYER_ARABIC[followingPrayer]
       : followingPrayer
     : "";
+
+  const locale = isArabic ? "ar" : "en";
+  const today = new Date();
+  const gregorianDate = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).format(today);
+  const hijriDate = new Intl.DateTimeFormat(`${locale}-u-ca-islamic-umalqura`, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(today);
 
   const { data: siteSettings } = useSettings<SiteSettings>({});
   const modules = HOME_MODULE_KEYS.filter((key) => !isHiddenPath(HOME_MODULE_PATHS[key])).map((key) => ({
@@ -76,82 +83,94 @@ const Index = () => {
 
   return (
     <Layout>
-      {/* Hero — background follows current prayer period */}
-      <section className="relative overflow-hidden min-h-[35vh] flex items-center mx-3 my-4 sm:m-5 rounded-[2rem] sm:rounded-[2.5rem] shadow-xl">
-        <div className="absolute inset-0">
-          <PrayerSkyScene times={prayerTimings} timezone={prayerTimezone} className="absolute inset-0" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.38)_0%,rgba(0,0,0,0.12)_55%,transparent_80%)]" />
-        </div>
-        <div className="container mx-auto px-4 relative z-10 py-16">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="max-w-xl mx-auto text-center text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.45)]"
-          >
-            {prayerLoading ? (
-              <div className="space-y-3">
-                <div className="h-8 w-56 mx-auto rounded bg-white/15 animate-pulse" />
-                <div className="h-12 w-36 mx-auto rounded bg-white/15 animate-pulse" />
-                <div className="h-6 w-28 mx-auto rounded bg-white/15 animate-pulse" />
-              </div>
-            ) : (
-              <>
-                <p className="text-xs md:text-sm uppercase tracking-[0.2em] text-white/75 mb-1">
-                  {t("prayerTimes.nextPrayer")}
-                </p>
-                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mb-3">
+      {/* Today — next prayer and the day's five times on one flat night panel */}
+      <section className="container mx-auto px-4 pt-4 pb-4">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="surface-night rounded-3xl p-5 md:p-7"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-sm font-medium text-white/85">{gregorianDate}</p>
+              <p className="text-xs text-brass-on-night">{hijriDate}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setPickerOpen(true)}
+              className="inline-flex min-w-0 max-w-[45%] items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/85 transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              aria-label={`${t("location.change")}: ${locationLabel}`}
+            >
+              <MapPin className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">{locationLabel}</span>
+              {approximate && <span className="hidden shrink-0 text-white/60 sm:inline">· {t("location.approximate")}</span>}
+            </button>
+          </div>
+
+          {prayerLoading ? (
+            <div className="mt-6 space-y-3" aria-busy="true">
+              <div className="h-4 w-24 rounded bg-white/10 animate-pulse" />
+              <div className="h-10 w-48 rounded bg-white/10 animate-pulse" />
+              <div className="h-14 w-full rounded-2xl bg-white/10 animate-pulse" />
+            </div>
+          ) : (
+            <>
+              <div className="mt-5 flex items-end justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-white/70">{t("prayerTimes.nextPrayer")}</p>
                   <h1
-                    className={`text-4xl md:text-5xl font-bold tracking-tight ${isArabic ? "font-arabic" : "font-display"}`}
+                    className={`mt-0.5 text-4xl md:text-5xl font-bold leading-none ${isArabic ? "font-arabic" : "font-display"}`}
                     dir={isArabic ? "rtl" : undefined}
                     lang={isArabic ? "ar" : undefined}
                   >
                     {nextPrayerLabel}
                   </h1>
-                  <button
-                    type="button"
-                    onClick={() => setPickerOpen(true)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-black/20 px-3 py-1 text-sm md:text-base text-white/90 backdrop-blur-sm hover:bg-black/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                    aria-label={`${t("location.change")}: ${locationLabel}`}
-                  >
-                    <MapPin className="w-4 h-4 shrink-0" />
-                    <span>{locationLabel}</span>
-                    {approximate && <span className="text-xs text-white/70">· {t("location.approximate")}</span>}
-                    <span className="text-xs underline underline-offset-2 text-white/80">{t("location.change")}</span>
-                  </button>
                 </div>
+                <div className="text-end">
+                  <p className="text-3xl md:text-4xl font-semibold tabular-nums leading-none" dir="ltr">
+                    {nextPrayerTime || "--:--"}
+                  </p>
+                  {countdown && (
+                    <p className="mt-1.5 text-xs text-lantern">
+                      {t("prayerTimes.remaining")}{" "}
+                      <span className="font-semibold tabular-nums" dir="ltr">{countdown}</span>
+                    </p>
+                  )}
+                </div>
+              </div>
 
-                <p className="font-mono text-5xl md:text-6xl font-semibold tabular-nums tracking-wide mb-3">
-                  {nextPrayerTime || "--:--"}
+              {prayerTimings && (
+                <ol className="mt-5 grid grid-cols-5 gap-1 rounded-2xl bg-white/[0.06] p-1">
+                  {PRAYER_PERIODS.map((p) => {
+                    const active = p === nextPrayer;
+                    return (
+                      <li
+                        key={p}
+                        aria-current={active ? "true" : undefined}
+                        className={`rounded-xl px-1 py-2 text-center ${active ? "bg-lantern text-night" : "text-white/80"}`}
+                      >
+                        <span className={`block text-[11px] leading-tight ${active ? "font-semibold" : ""} ${isArabic ? "font-arabic text-sm" : ""}`}>
+                          {isArabic ? PRAYER_ARABIC[p] : p}
+                        </span>
+                        <span className="mt-0.5 block text-xs font-semibold tabular-nums" dir="ltr">
+                          {cleanPrayerTime(prayerTimings[p] ?? "")}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ol>
+              )}
+
+              {followingPrayer && !prayerTimings && (
+                <p className="mt-4 text-sm text-white/75">
+                  {t("prayerTimes.then")}: <span className="font-semibold text-white">{followingPrayerLabel}</span>
+                  {followingPrayerTime && <span className="ms-2 tabular-nums" dir="ltr">{followingPrayerTime}</span>}
                 </p>
-
-                {countdown && (
-                  <p className="inline-flex items-center gap-2 text-lg md:text-xl text-white/90 mb-6">
-                    <Timer className="w-5 h-5" />
-                    <span className="opacity-80">{t("prayerTimes.remaining")}</span>
-                    <span className="font-mono tabular-nums font-semibold">{countdown}</span>
-                  </p>
-                )}
-
-                {followingPrayer && (
-                  <p className="inline-block rounded-full bg-black/35 px-3 py-1 text-sm md:text-base text-white/85 backdrop-blur-sm">
-                    {t("prayerTimes.then")}:{" "}
-                    <span
-                      className={`font-semibold text-white ${isArabic ? "font-arabic" : ""}`}
-                      dir={isArabic ? "rtl" : undefined}
-                      lang={isArabic ? "ar" : undefined}
-                    >
-                      {followingPrayerLabel}
-                    </span>
-                    {followingPrayerTime && (
-                      <span className="font-mono ms-2 tabular-nums">{followingPrayerTime}</span>
-                    )}
-                  </p>
-                )}
-              </>
-            )}
-          </motion.div>
-        </div>
+              )}
+            </>
+          )}
+        </motion.div>
       </section>
       <LocationPicker open={pickerOpen} onOpenChange={setPickerOpen} />
 
@@ -206,79 +225,47 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Kids Preview */}
-      <section className="py-20 bg-secondary islamic-stars-pattern">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <span className="text-accent font-semibold text-sm uppercase tracking-wider">{t("kids.forYoungMinds")}</span>
-              <h2 className="font-display text-4xl font-bold text-foreground mt-2 mb-4">{t("kids.title")}</h2>
-              <p className="text-muted-foreground leading-relaxed mb-6">{t("kids.description")}</p>
-              <Link
-                to="/kids"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity shadow-md"
-              >
-                {t("kids.enterKidsZone")} <ArrowRight className="w-5 h-5 rtl:rotate-180" />
-              </Link>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="flex justify-center"
-            >
-              <img src={kidsImg} alt="Kids learning Islam" className="w-80 animate-float drop-shadow-xl" />
-            </motion.div>
+      {/* Kids */}
+      <section className="container mx-auto px-4 pb-6">
+        <Link
+          to="/kids"
+          className="group flex items-center gap-4 rounded-3xl border border-border bg-secondary p-4 md:p-6 transition-colors hover:border-primary/40"
+        >
+          <img src={kidsImg} alt="" className="h-20 w-20 md:h-28 md:w-28 shrink-0 object-contain" loading="lazy" />
+          <div className="min-w-0 flex-1">
+            <h2 className="font-display text-xl md:text-2xl font-bold text-foreground">{t("kids.title")}</h2>
+            <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{t("kids.description")}</p>
+            <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+              {t("kids.enterKidsZone")}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
+            </span>
           </div>
-        </div>
+        </Link>
       </section>
 
       {/* Daily Knowledge */}
-      <section className="py-20 islamic-geo-pattern">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <Lightbulb className="w-8 h-8 text-accent mx-auto mb-3" />
-            <h2 className="font-display text-4xl font-bold text-foreground mb-3">{t("dailyKnowledge.title")}</h2>
-            <div className="ornamental-divider max-w-xs mx-auto">
-              <span className="text-accent text-sm">✦</span>
-            </div>
-          </motion.div>
-          <div className="grid sm:grid-cols-3 gap-6">
-            {dailyKnowledge.map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.15 }}
-                className="islamic-card p-6 text-center group hover-lift"
-              >
-                <span className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4">
-                  {isArabic ? item.categoryAr || item.category : item.category}
-                </span>
-                {item.arabic ? (
-                  <p className="font-arabic text-xl text-accent mb-3 leading-relaxed" dir="rtl" lang="ar">
-                    {item.arabic}
-                  </p>
-                ) : null}
-                {!isArabic || !item.arabic ? (
-                  <p className="font-display text-base text-foreground leading-relaxed mb-3">{item.text}</p>
-                ) : item.text ? (
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-3">{item.text}</p>
-                ) : null}
-                <p className="text-sm text-muted-foreground">— {item.source}</p>
-              </motion.div>
-            ))}
-          </div>
+      <section className="container mx-auto px-4 pb-10">
+        <h2 className="font-display text-xl md:text-2xl font-bold text-foreground">{t("dailyKnowledge.title")}</h2>
+        <div className="rule-brass mt-3 mb-4" />
+        <div className="grid gap-3 sm:grid-cols-3">
+          {dailyKnowledge.map((item, i) => (
+            <article key={i} className="flex flex-col rounded-2xl border border-border bg-card p-5">
+              <span className="self-start rounded-full bg-teal-tint px-2.5 py-0.5 text-xs font-semibold text-primary">
+                {isArabic ? item.categoryAr || item.category : item.category}
+              </span>
+              {item.arabic ? (
+                <p className="mt-3 font-arabic text-xl leading-loose text-foreground" dir="rtl" lang="ar">
+                  {item.arabic}
+                </p>
+              ) : null}
+              {!isArabic || !item.arabic ? (
+                <p className="mt-2 text-sm leading-relaxed text-foreground/85">{item.text}</p>
+              ) : item.text ? (
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+              ) : null}
+              <p className="mt-auto pt-3 text-xs font-medium text-brass">{item.source}</p>
+            </article>
+          ))}
         </div>
       </section>
     </Layout>

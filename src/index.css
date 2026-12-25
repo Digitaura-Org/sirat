@@ -45,10 +45,14 @@
     --emerald-light: 188 62% 44%;
     --cream: 37 57% 97%;
     --warm-brown: 18 35% 28%;
-    --night: 203 55% 13%;
+    --night: 197 49% 12%;
+    --night-2: 197 47% 18%;
     --lantern: 30 90% 78%;
+    --brass: 38 48% 44%;
+    --teal-tint: 195 45% 93%;
+    --clay-tint: 22 63% 92%;
 
-    --shadow-soft: 0 1px 2px hsl(203 29% 15% / 0.04), 0 8px 24px -12px hsl(195 79% 20% / 0.18);
+    --shadow-soft: 0 1px 2px hsl(203 29% 15% / 0.05), 0 6px 16px -10px hsl(203 29% 15% / 0.14);
 
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 203 29% 15%;
@@ -98,10 +102,14 @@
     --emerald-light: 190 60% 46%;
     --cream: 199 35% 7%;
     --warm-brown: 25 30% 74%;
-    --night: 203 55% 5%;
+    --night: 198 40% 13%;
+    --night-2: 198 36% 18%;
     --lantern: 30 90% 76%;
+    --brass: 41 52% 63%;
+    --teal-tint: 195 40% 16%;
+    --clay-tint: 18 35% 17%;
 
-    --shadow-soft: 0 1px 2px hsl(0 0% 0% / 0.3), 0 10px 30px -12px hsl(0 0% 0% / 0.6);
+    --shadow-soft: 0 1px 2px hsl(0 0% 0% / 0.3), 0 8px 20px -12px hsl(0 0% 0% / 0.55);
 
     --sidebar-background: 201 37% 10%;
     --sidebar-foreground: 35 30% 92%;
@@ -138,8 +146,13 @@
     }
   }
 
+  ::selection {
+    background-color: hsl(var(--primary) / 0.2);
+  }
+
   body {
     @apply bg-background text-foreground font-sans;
+    caret-color: hsl(var(--primary));
     touch-action: manipulation;
   }
 
@@ -165,69 +178,66 @@
   }
 
   .islamic-border {
-    border-image: repeating-linear-gradient(
-      90deg,
-      hsl(var(--gold)) 0px,
-      hsl(var(--gold)) 4px,
-      transparent 4px,
-      transparent 8px,
-      hsl(var(--emerald)) 8px,
-      hsl(var(--emerald)) 12px,
-      transparent 12px,
-      transparent 16px
-    ) 4;
+    border-bottom: 1px solid hsl(var(--brass) / 0.55);
   }
 
-  .gradient-hero {
-    background: linear-gradient(
-      135deg,
-      hsl(var(--emerald)) 0%,
-      hsl(var(--emerald-light)) 50%,
-      hsl(var(--gold)) 100%
-    );
+  /* Flat surfaces — solid colour fields only, no gradients */
+  .surface-brand {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
   }
 
-  .gradient-gold {
-    background: linear-gradient(
-      135deg,
-      hsl(var(--gold)) 0%,
-      hsl(var(--gold-light)) 100%
-    );
+  .surface-clay {
+    background-color: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
   }
 
-  .text-gradient-gold {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(
-      135deg,
-      hsl(var(--gold)) 0%,
-      hsl(12 62% 42%) 100%
-    );
+  /* Night panel with a faint eight-point zellige line pattern */
+  .surface-night {
+    background-color: hsl(var(--night));
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%23F3C892' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M24 4 L30 18 L44 24 L30 30 L24 44 L18 30 L4 24 L18 18 Z'/%3E%3Crect x='12' y='12' width='24' height='24' transform='rotate(45 24 24)'/%3E%3Crect x='12' y='12' width='24' height='24'/%3E%3C/g%3E%3C/svg%3E");
+    color: hsl(37 40% 94%);
+  }
+  .dark .surface-night {
+    box-shadow: inset 0 0 0 1px hsl(var(--border));
   }
 
-  .text-gradient-emerald {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(
-      135deg,
-      hsl(var(--emerald)) 0%,
-      hsl(var(--emerald-light)) 100%
-    );
+  /* Brass that stays legible on the night panel in both themes */
+  .text-brass-on-night {
+    color: hsl(39 55% 70%);
+  }
+
+  /* Thin brass rule */
+  .rule-brass {
+    height: 1px;
+    background-color: hsl(var(--brass) / 0.6);
+  }
+
+  /* Eight-point star frame used for surah and step numbers */
+  .star-badge {
+    @apply relative inline-flex items-center justify-center shrink-0 text-xs font-semibold tabular-nums text-primary;
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .star-badge::before,
+  .star-badge::after {
+    content: '';
+    position: absolute;
+    inset: 18%;
+    border: 1.25px solid hsl(var(--brass));
+    border-radius: 3px;
+  }
+  .star-badge::after {
+    transform: rotate(45deg);
   }
 
   .glass-card {
-    @apply backdrop-blur-xl border border-border/70;
-    background: hsl(var(--card) / 0.78);
+    @apply border border-border;
+    background-color: hsl(var(--card));
   }
 
   .shadow-soft {
     box-shadow: var(--shadow-soft);
-  }
-
-  /* Deep night gradient used by the radio player & feature banners */
-  .gradient-night {
-    background:
-      radial-gradient(120% 120% at 100% 0%, hsl(var(--gold) / 0.22) 0%, transparent 45%),
-      radial-gradient(90% 90% at 0% 100%, hsl(var(--emerald-light) / 0.35) 0%, transparent 55%),
-      linear-gradient(160deg, hsl(var(--emerald)) 0%, hsl(var(--night)) 100%);
   }
 
   /* Animated equalizer bars for "now playing" */
@@ -259,12 +269,7 @@
     content: '';
     flex: 1;
     height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      hsl(var(--gold) / 0.5),
-      transparent
-    );
+    background-color: hsl(var(--brass) / 0.5);
   }
 
   /* Quranic text styling */
@@ -280,46 +285,22 @@
     position: relative;
     box-shadow: var(--shadow-soft);
   }
-  .islamic-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: linear-gradient(
-      90deg,
-      hsl(var(--emerald)),
-      hsl(var(--gold)),
-      hsl(var(--emerald))
-    );
-  }
 
   /* Gold accent line */
   .gold-line {
-    height: 2px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      hsl(var(--gold)),
-      transparent
-    );
+    height: 1px;
+    background-color: hsl(var(--brass) / 0.6);
   }
 
   /* Glowing accent for active/featured items */
   .glow-accent {
-    box-shadow: 0 0 20px hsl(var(--gold) / 0.15),
-                0 0 40px hsl(var(--gold) / 0.05);
+    box-shadow: 0 0 0 1px hsl(var(--brass) / 0.55);
   }
 
   /* Crescent decoration */
   .crescent-badge {
     @apply inline-flex items-center justify-center;
     position: relative;
-  }
-  .crescent-badge::after {
-    content: '☪';
-    @apply text-accent ml-1.5 text-xs;
   }
 }
 
@@ -329,7 +310,7 @@
   }
   .hover-lift:hover {
     @apply -translate-y-1;
-    box-shadow: 0 12px 40px -12px hsl(var(--emerald) / 0.2);
+    box-shadow: 0 10px 24px -14px hsl(var(--foreground) / 0.25);
   }
 
   .no-scrollbar { scrollbar-width: none; }
@@ -337,14 +318,8 @@
 
   /* Shimmer for loading states */
   .shimmer-gold {
-    background: linear-gradient(
-      110deg,
-      transparent 33%,
-      hsl(var(--gold) / 0.1) 50%,
-      transparent 67%
-    );
-    background-size: 200% 100%;
-    animation: shimmer 2s linear infinite;
+    background-color: hsl(var(--muted));
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   }
 }
 

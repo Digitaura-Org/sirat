@@ -41,7 +41,7 @@ const BOOKS: IslamicBook[] = [
     pages: 604,
     language: "English / Arabic",
     pdfUrl: "https://archive.org/download/TheNobleQuran-English/Quran-English.pdf",
-    coverColor: "from-emerald-600 to-emerald-800",
+    coverColor: "bg-primary",
   },
   {
     id: "riyadh-saliheen",
@@ -56,7 +56,7 @@ const BOOKS: IslamicBook[] = [
     pages: 800,
     language: "Arabic / English",
     pdfUrl: "https://archive.org/download/RiyadUs-saliheen/Riyad-us-Saliheen.pdf",
-    coverColor: "from-amber-600 to-amber-800",
+    coverColor: "bg-accent",
   },
   {
     id: "sahih-bukhari",
@@ -71,7 +71,7 @@ const BOOKS: IslamicBook[] = [
     pages: 1500,
     language: "Arabic / English",
     pdfUrl: "https://archive.org/download/SahihAlBukhariVol.317732702702/Sahih%20Al-Bukhari%20Vol.%201%20-%201-875.pdf",
-    coverColor: "from-blue-600 to-blue-800",
+    coverColor: "surface-night",
   },
   {
     id: "fortress-muslim",
@@ -86,7 +86,7 @@ const BOOKS: IslamicBook[] = [
     pages: 160,
     language: "Arabic / English",
     pdfUrl: "https://archive.org/download/HisnulMuslimFortressOfTheMuslim/Hisnul%20Muslim%20-%20Fortress%20of%20the%20Muslim.pdf",
-    coverColor: "from-teal-600 to-teal-800",
+    coverColor: "bg-night-2",
   },
   {
     id: "sealed-nectar",
@@ -101,7 +101,7 @@ const BOOKS: IslamicBook[] = [
     pages: 500,
     language: "English",
     pdfUrl: "https://archive.org/download/TheSealedNectar-Ar-raheequl-makhtum/TheSealedNectar-Ar-RaheequlMakhtum.pdf",
-    coverColor: "from-purple-600 to-purple-800",
+    coverColor: "bg-primary",
   },
   {
     id: "forty-nawawi",
@@ -116,7 +116,7 @@ const BOOKS: IslamicBook[] = [
     pages: 120,
     language: "Arabic / English",
     pdfUrl: "https://archive.org/download/AnNawawiFortyHadiths/An-Nawawi%20Forty%20Hadiths.pdf",
-    coverColor: "from-rose-600 to-rose-800",
+    coverColor: "bg-accent",
   },
   {
     id: "tafsir-ibn-kathir",
@@ -131,7 +131,7 @@ const BOOKS: IslamicBook[] = [
     pages: 2000,
     language: "English",
     pdfUrl: "https://archive.org/download/TafsirIbnKathirenglish114SurahsPdf/TafsirIbnKathir.pdf",
-    coverColor: "from-indigo-600 to-indigo-800",
+    coverColor: "surface-night",
   },
   {
     id: "purification-heart",
@@ -146,7 +146,7 @@ const BOOKS: IslamicBook[] = [
     pages: 240,
     language: "English",
     pdfUrl: "https://archive.org/download/PurificationOfTheHeart/Purification%20of%20the%20Heart.pdf",
-    coverColor: "from-cyan-600 to-cyan-800",
+    coverColor: "bg-night-2",
   },
 ];
 
@@ -216,7 +216,7 @@ const BooksPage = () => {
     <Layout>
       {/* Hero */}
       <section className="relative py-10 md:py-16 lg:py-24 overflow-hidden">
-        <div className="absolute inset-0 gradient-hero opacity-90" />
+        <div className="absolute inset-0 surface-brand opacity-90" />
         <div className="absolute inset-0 islamic-pattern opacity-10" />
         <div className="container mx-auto px-3 md:px-4 relative z-10 text-center">
           <motion.div
@@ -390,7 +390,7 @@ const BookCard = ({ book, isAr, isSaved, onToggleSave, onShare, onView }: BookCa
   <div className="group rounded-xl border border-border bg-card overflow-hidden hover:shadow-lg transition-all duration-300">
     {/* Cover */}
     <div
-      className={`relative h-36 md:h-44 bg-gradient-to-br ${book.coverColor} flex items-center justify-center p-4 md:p-6 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary`}
+      className={`relative h-36 md:h-44 ${book.coverColor} flex items-center justify-center p-4 md:p-6 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary`}
       role="button"
       tabIndex={0}
       aria-label={isAr ? book.titleAr : book.title}

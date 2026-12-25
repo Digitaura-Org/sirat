@@ -331,16 +331,32 @@ const QuranPage = () => {
     return () => window.clearTimeout(id);
   }, [highlightAyah]);
 
-  const quranSecondary = [
-    { id: "browse" as const, label: t("quranPage.browseTab"), icon: List },
-    { id: "read" as const, label: t("quranPage.readTab"), icon: BookOpen },
-    { id: "search" as const, label: t("quranPage.searchTab"), icon: Search },
-    { id: "saved" as const, label: t("quranPage.savedTab"), icon: Bookmark },
+  const showQuran = (tab: QuranTab, mode?: BrowseMode) => {
+    setPrimary("quran");
+    setQuranTab(tab);
+    if (mode) setBrowseMode(mode);
+  };
+  const sectionNav = [
+    { id: "surahs", label: t("quranPage.surahListTab"), icon: List, active: primary === "quran" && quranTab === "browse" && browseMode === "surah", onSelect: () => showQuran("browse", "surah") },
+    { id: "juz", label: t("quranPage.juzTab"), icon: Layers, active: primary === "quran" && quranTab === "browse" && browseMode === "juz", onSelect: () => showQuran("browse", "juz") },
+    { id: "read", label: t("quranPage.readTab"), icon: BookOpen, active: primary === "quran" && quranTab === "read", onSelect: () => showQuran("read") },
+    { id: "search", label: t("quranPage.searchTab"), icon: Search, active: primary === "quran" && quranTab === "search", onSelect: () => showQuran("search") },
+    { id: "saved", label: t("quranPage.savedTab"), icon: Bookmark, active: primary === "quran" && quranTab === "saved", onSelect: () => showQuran("saved"), badge: bookmarks.length || 0 },
+    {
+      id: "hadith",
+      label: t("quranPage.hadithTab"),
+      icon: BookMarked,
+      active: primary === "hadith",
+      onSelect: () => {
+        setPrimary("hadith");
+        setSelectedHadith(null);
+      },
+    },
   ];
 
   return (
     <Layout>
-      <section className="py-6 md:py-10 islamic-pattern min-h-screen">
+      <section className="py-5 md:py-10 min-h-screen">
         <div className="container mx-auto px-4">
           <IslamicHeader
             compact
@@ -350,47 +366,53 @@ const QuranPage = () => {
             className="mb-5"
           />
 
-          {/* Primary: Quran | Hadith */}
-          <div className="mx-auto mb-4 flex max-w-md rounded-xl border border-border bg-muted/60 p-1">
-            <button
-              type="button"
-              onClick={() => setPrimary("quran")}
-              className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-semibold transition-all ${
-                primary === "quran"
-                  ? "bg-card text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <BookOpen className="h-4 w-4" />
-              {t("quranPage.quranTab")}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setPrimary("hadith");
-                setSelectedHadith(null);
-              }}
-              className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-semibold transition-all ${
-                primary === "hadith"
-                  ? "bg-card text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <BookMarked className="h-4 w-4" />
-              {t("quranPage.hadithTab")}
-            </button>
+          {/* One row of sections: Surahs · Juz · Read · Search · Saved · Hadith */}
+          <div
+            role="tablist"
+            aria-label={t("quranPage.title")}
+            className="-mx-4 mb-4 flex gap-1.5 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:px-0"
+          >
+            {sectionNav.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={item.active}
+                  onClick={item.onSelect}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors ${
+                    item.active
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-card text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                  {item.label}
+                  {item.badge ? (
+                    <span
+                      className={`flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[10px] font-bold ${
+                        item.active ? "bg-primary-foreground/20 text-primary-foreground" : "bg-accent text-accent-foreground"
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
+                  ) : null}
+                </button>
+              );
+            })}
           </div>
 
           {primary === "quran" && (
             <>
               {/* Continue reading — always when progress exists */}
-              {readingProgress && (
+              {readingProgress && quranTab === "browse" && (
                 <motion.button
                   type="button"
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
                   onClick={() => openSurah(readingProgress.surahNumber, readingProgress.ayahNumber)}
-                  className="mb-4 flex w-full max-w-3xl mx-auto items-center gap-3 rounded-xl border border-primary/20 bg-primary/10 px-4 py-2.5 text-start transition-all hover:border-primary/40 hover:bg-primary/15 group"
+                  className="mb-4 flex w-full items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-start transition-colors hover:border-primary/40 group"
                 >
                   <PlayCircle className="h-7 w-7 shrink-0 text-primary" />
                   <div className="min-w-0 flex-1">
@@ -406,72 +428,9 @@ const QuranPage = () => {
                 </motion.button>
               )}
 
-              {/* Secondary Quran tabs */}
-              <div className="mb-6 flex justify-center">
-                <div className="grid w-full grid-cols-4 gap-1 rounded-xl border border-border bg-card p-1 sm:inline-flex sm:w-auto sm:gap-1.5">
-                  {quranSecondary.map((tab) => {
-                    const Icon = tab.icon;
-                    const active = quranTab === tab.id;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => setQuranTab(tab.id)}
-                        aria-pressed={active}
-                        className={`relative inline-flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1.5 text-xs font-medium transition-all sm:shrink-0 sm:flex-row sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-sm ${
-                          active
-                            ? "bg-primary text-primary-foreground shadow-sm"
-                            : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                        }`}
-                      >
-                        <Icon className="h-4 w-4" />
-                        <span>{tab.label}</span>
-                        {tab.id === "saved" && bookmarks.length > 0 && (
-                          <span
-                            className={`ms-0.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[10px] font-bold ${
-                              active
-                                ? "bg-primary-foreground/20 text-primary-foreground"
-                                : "bg-accent text-accent-foreground"
-                            }`}
-                          >
-                            {bookmarks.length}
-                          </span>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
               {/* Browse */}
               {quranTab === "browse" && (
                 <div className="space-y-4">
-                  <div className="mx-auto flex max-w-xs rounded-lg border border-border bg-muted/50 p-1">
-                    <button
-                      type="button"
-                      onClick={() => setBrowseMode("surah")}
-                      className={`flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-all ${
-                        browseMode === "surah"
-                          ? "bg-card text-foreground shadow-sm"
-                          : "text-muted-foreground hover:text-foreground"
-                      }`}
-                    >
-                      <List className="h-3.5 w-3.5" />
-                      {t("quranPage.surahListTab")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setBrowseMode("juz")}
-                      className={`flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-all ${
-                        browseMode === "juz"
-                          ? "bg-card text-foreground shadow-sm"
-                          : "text-muted-foreground hover:text-foreground"
-                      }`}
-                    >
-                      <Layers className="h-3.5 w-3.5" />
-                      {t("quranPage.juzTab")}
-                    </button>
-                  </div>
                   {browseMode === "surah" ? (
                     <SurahListView onSelect={openSurah} />
                   ) : (

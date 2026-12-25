@@ -51,12 +51,12 @@ const LearnPage = () => {
   const [quizFinished, setQuizFinished] = useState(false);
 
   const categories: { key: ModuleKey; icon: React.ReactNode; title: string; description: string; color: string }[] = [
-    { key: "pillarsIslam", icon: <Shield className="w-8 h-8" />, title: t("learn.pillarsIslam"), description: t("learn.pillarsIslamDesc"), color: "from-primary to-emerald-light" },
-    { key: "pillarsIman", icon: <Heart className="w-8 h-8" />, title: t("learn.pillarsIman"), description: t("learn.pillarsImanDesc"), color: "from-accent to-gold-light" },
-    { key: "fiqh", icon: <Scale className="w-8 h-8" />, title: t("learn.fiqh"), description: t("learn.fiqhDesc"), color: "from-emerald-light to-primary" },
-    { key: "seerah", icon: <Users className="w-8 h-8" />, title: t("learn.seerah"), description: t("learn.seerahDesc"), color: "from-warm-brown to-accent" },
-    { key: "ethics", icon: <Compass className="w-8 h-8" />, title: t("learn.ethics"), description: t("learn.ethicsDesc"), color: "from-primary to-accent" },
-    { key: "tafsir", icon: <BookOpen className="w-8 h-8" />, title: t("learn.tafsir"), description: t("learn.tafsirDesc"), color: "from-accent to-emerald-light" },
+    { key: "pillarsIslam", icon: <Shield className="w-8 h-8" />, title: t("learn.pillarsIslam"), description: t("learn.pillarsIslamDesc"), color: "bg-primary" },
+    { key: "pillarsIman", icon: <Heart className="w-8 h-8" />, title: t("learn.pillarsIman"), description: t("learn.pillarsImanDesc"), color: "bg-accent" },
+    { key: "fiqh", icon: <Scale className="w-8 h-8" />, title: t("learn.fiqh"), description: t("learn.fiqhDesc"), color: "bg-night-2" },
+    { key: "seerah", icon: <Users className="w-8 h-8" />, title: t("learn.seerah"), description: t("learn.seerahDesc"), color: "surface-night" },
+    { key: "ethics", icon: <Compass className="w-8 h-8" />, title: t("learn.ethics"), description: t("learn.ethicsDesc"), color: "bg-primary" },
+    { key: "tafsir", icon: <BookOpen className="w-8 h-8" />, title: t("learn.tafsir"), description: t("learn.tafsirDesc"), color: "bg-accent" },
   ];
 
   const getLessons = (key: ModuleKey): Lesson[] => t(lessonKeys[key], { returnObjects: true }) as Lesson[];
@@ -232,7 +232,7 @@ const LearnPage = () => {
                 {t("learn.backToModules")}
               </Button>
               <div className="flex items-center gap-3 mb-3">
-                <div className={`w-8 h-8 md:w-10 md:h-10 rounded-lg bg-gradient-to-br ${cat.color} flex items-center justify-center text-primary-foreground shrink-0`}>
+                <div className={`w-8 h-8 md:w-10 md:h-10 rounded-lg ${cat.color} flex items-center justify-center text-primary-foreground shrink-0`}>
                   {cat.icon}
                 </div>
                 <div className="min-w-0">
@@ -271,7 +271,6 @@ const LearnPage = () => {
                 <AnimatePresence mode="wait">
                   <motion.div key={currentLesson} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }}>
                     <div className="islamic-card border-2 border-border rounded-xl md:rounded-2xl overflow-hidden">
-                      <div className={`h-1.5 bg-gradient-to-r ${cat.color}`} />
                       <div className="p-4 md:p-6 lg:p-8">
                         <div className="flex items-start justify-between gap-2 md:gap-3 mb-3 md:mb-4">
                           <h3 className="font-display text-lg md:text-2xl font-bold text-foreground">{lesson.title}</h3>
@@ -299,8 +298,9 @@ const LearnPage = () => {
                             ))}
                           </ul>
                         </div>
-                        <div className="bg-muted rounded-lg p-2.5 md:p-3 text-xs md:text-sm text-muted-foreground italic border-s-4 border-accent/40">
-                          📖 {lesson.reference}
+                        <div className="flex items-start gap-2 rounded-lg border border-border bg-muted p-2.5 md:p-3 text-xs md:text-sm text-muted-foreground">
+                          <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-brass" aria-hidden />
+                          <span>{lesson.reference}</span>
                         </div>
                       </div>
                     </div>
@@ -382,7 +382,7 @@ const LearnPage = () => {
                       }}
                       onClick={() => { openModule(cat.key); setCurrentLesson(bm.lessonIdx); setShowBookmarks(false); }}>
                       <div className="flex items-start gap-3">
-                        <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${cat.color} flex items-center justify-center text-primary-foreground shrink-0 text-sm`}>
+                        <div className={`w-8 h-8 rounded-lg ${cat.color} flex items-center justify-center text-primary-foreground shrink-0 text-sm`}>
                           {cat.icon}
                         </div>
                         <div className="flex-1 min-w-0">
@@ -409,7 +409,6 @@ const LearnPage = () => {
               return (
                 <motion.div key={cat.key} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}>
                   <button type="button" className={`group islamic-card overflow-hidden hover-lift h-full w-full flex flex-col text-start cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${isModDone ? "ring-2 ring-primary/30" : ""}`} onClick={() => openModule(cat.key)}>
-                    <div className={`h-1.5 bg-gradient-to-r ${cat.color}`} />
                     <div className="p-6 flex-1 flex flex-col">
                       <div className="flex items-start justify-between mb-4">
                         <div className="w-14 h-14 rounded-xl bg-muted flex items-center justify-center text-primary group-hover:bg-primary/10 transition-colors">
