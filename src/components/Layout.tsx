@@ -18,7 +18,7 @@ const Layout = ({ children }: LayoutProps) => {
   // Leave room for the floating radio bar so it never covers page content.
   const bottomPad = station ? "pb-40 lg:pb-24" : "pb-20 lg:pb-0";
   return (
-    <div className={`min-h-screen flex flex-col ${bottomPad} ${isAr ? "font-arabic" : ""}`} dir={isAr ? "rtl" : "ltr"}>
+    <div className={`min-h-screen flex flex-col overflow-x-clip ${bottomPad} ${isAr ? "font-arabic" : ""}`} dir={isAr ? "rtl" : "ltr"}>
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
