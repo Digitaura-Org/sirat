@@ -57,8 +57,7 @@ const HomeQuickActions = () => {
 
         {/* Live radio */}
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-          <div className="gradient-night relative flex h-full flex-col justify-between gap-3 overflow-hidden rounded-2xl p-4 text-white shadow-soft">
-            <span className="islamic-geo-pattern pointer-events-none absolute inset-0 opacity-50" aria-hidden />
+          <div className="surface-night relative flex h-full flex-col justify-between gap-3 overflow-hidden rounded-2xl p-4 text-white shadow-soft">
             <div className="relative flex items-start justify-between">
               <Link
                 to="/radio"

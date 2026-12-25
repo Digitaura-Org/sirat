@@ -100,7 +100,7 @@ const ScholarsPage = () => {
                 transition={{ delay: i * 0.1 }}
                 className="islamic-card overflow-hidden hover-lift group"
               >
-                <div className="h-1.5 gradient-hero" />
+                <div className="h-1.5 surface-brand" />
                 <div className="p-4 md:p-6">
                   {!isArabic && scholar.arabic ? (
                     <p

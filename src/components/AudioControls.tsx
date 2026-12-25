@@ -35,7 +35,7 @@ const AudioControls = ({
       <button
         type="button"
         onClick={onTogglePlay}
-        className="w-9 h-9 rounded-full gradient-hero flex items-center justify-center text-white hover:opacity-90 transition-opacity shrink-0"
+        className="w-9 h-9 rounded-full surface-brand flex items-center justify-center text-white hover:opacity-90 transition-opacity shrink-0"
         aria-label={isPlaying ? "Pause" : "Play"}
       >
         {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ms-0.5" />}
@@ -53,7 +53,7 @@ const AudioControls = ({
       <div className="flex-1 min-w-0">
         <div className="h-1.5 rounded-full bg-muted overflow-hidden">
           <div
-            className="h-full rounded-full gradient-hero transition-all duration-200"
+            className="h-full rounded-full surface-brand transition-all duration-200"
             style={{ width: `${progress}%` }}
           />
         </div>

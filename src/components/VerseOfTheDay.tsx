@@ -78,7 +78,7 @@ const VerseOfTheDay = () => {
       viewport={{ once: true }}
       className="islamic-card overflow-hidden"
     >
-      <div className="gradient-gold p-5 text-accent-foreground">
+      <div className="surface-clay p-5 text-accent-foreground">
         <div className="flex items-center justify-between mb-1">
           <div className="flex items-center gap-2">
             <BookOpen className="w-5 h-5" />

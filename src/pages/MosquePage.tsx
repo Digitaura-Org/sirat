@@ -349,7 +349,7 @@ const MosquePage = () => {
 
   return (
     <Layout>
-      <section className="gradient-hero py-12 text-center text-white">
+      <section className="surface-brand py-12 text-center text-white">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="container mx-auto px-4">
           <MapPin className="w-10 h-10 mx-auto mb-3 opacity-80" />
           <h1 className="font-display text-3xl md:text-4xl font-bold mb-2">{t("mosque.title")}</h1>

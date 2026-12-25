@@ -277,7 +277,7 @@ const KhatmahPage = () => {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="gradient-night relative overflow-hidden rounded-[2rem] p-6 text-white shadow-xl sm:p-8"
+          className="surface-night relative overflow-hidden rounded-[2rem] p-6 text-white shadow-xl sm:p-8"
         >
           <div className="islamic-geo-pattern pointer-events-none absolute inset-0 opacity-60" aria-hidden />
           <div className="relative flex flex-col items-center gap-6 sm:flex-row">

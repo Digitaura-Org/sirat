@@ -88,7 +88,7 @@ const AdminLayout = () => {
     <>
       <div className="px-4 py-5 border-b border-border">
         <Link to="/admin" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <div className="w-8 h-8 rounded-full gradient-hero flex items-center justify-center font-arabic text-sm text-white">
+          <div className="w-8 h-8 rounded-full surface-brand flex items-center justify-center font-arabic text-sm text-white">
             س
           </div>
           <div>

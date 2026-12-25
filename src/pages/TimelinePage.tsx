@@ -28,11 +28,11 @@ const TimelinePage = () => {
           <div className="relative">
             {/* Desktop center line */}
             <div className="absolute left-1/2 transform -translate-x-px top-0 bottom-0 w-0.5 hidden md:block"
-              style={{ background: 'linear-gradient(to bottom, hsl(var(--gold)), hsl(var(--emerald)), hsl(var(--gold)))' }}
+              style={{ backgroundColor: 'hsl(var(--brass) / 0.5)' }}
             />
             {/* Mobile left line */}
             <div className="absolute left-4 top-0 bottom-0 w-0.5 md:hidden"
-              style={{ background: 'linear-gradient(to bottom, hsl(var(--gold)), hsl(var(--emerald)), hsl(var(--gold)))' }}
+              style={{ backgroundColor: 'hsl(var(--brass) / 0.5)' }}
             />
             <div className="space-y-8 md:space-y-12">
               {eras.map((era, i) => (

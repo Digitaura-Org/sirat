@@ -95,17 +95,12 @@ const Navbar = () => {
 
   return (
     <>
-      <div className="gradient-night text-white text-center py-1.5 text-sm">
-        <span className="font-arabic text-base" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</span>
-      </div>
-
-      <nav className="sticky top-0 z-50 glass-card border-b">
-        <div className="gold-line" />
+      <nav className="sticky top-0 z-50 bg-background/95 supports-[backdrop-filter]:bg-background/85 supports-[backdrop-filter]:backdrop-blur border-b border-border">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-16">
-            <Link to="/" className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl gradient-hero flex items-center justify-center shadow-md">
-                <span className="text-white font-arabic font-bold text-xl">س</span>
+            <Link to="/" className="flex items-center gap-2.5" aria-label="Sirat">
+              <div className="w-10 h-10 rounded-xl surface-night flex items-center justify-center">
+                <span className="text-brass font-arabic font-bold text-xl leading-none" aria-hidden>س</span>
               </div>
               <div className="flex flex-col">
                 <span className="font-display text-2xl font-bold text-foreground leading-tight">Sirat</span>

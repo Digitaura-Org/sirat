@@ -118,7 +118,7 @@ const NamesOfAllahPage = () => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             onClick={() => setSelected(todayName.number)}
-            className="gradient-night relative mx-auto mb-8 flex w-full max-w-3xl flex-col items-center gap-2 overflow-hidden rounded-[2rem] p-6 text-center text-white shadow-xl sm:flex-row sm:gap-6 sm:text-start"
+            className="surface-night relative mx-auto mb-8 flex w-full max-w-3xl flex-col items-center gap-2 overflow-hidden rounded-[2rem] p-6 text-center text-white shadow-xl sm:flex-row sm:gap-6 sm:text-start"
           >
             <span className="islamic-geo-pattern pointer-events-none absolute inset-0 opacity-60" aria-hidden />
             <span className="relative font-arabic text-5xl leading-tight text-lantern sm:text-6xl" lang="ar" dir="rtl">
@@ -173,7 +173,7 @@ const NamesOfAllahPage = () => {
             <span className="tabular-nums">{memorized.length} / {names.length || 99}</span>
           </div>
           <div className="h-2 overflow-hidden rounded-full bg-muted">
-            <motion.div className="h-full rounded-full bg-gradient-to-r from-primary to-accent" animate={{ width: `${pct}%` }} />
+            <motion.div className="h-full rounded-full bg-primary" animate={{ width: `${pct}%` }} />
           </div>
         </div>
 
@@ -244,7 +244,7 @@ const NamesOfAllahPage = () => {
               exit={{ y: 40, opacity: 0 }}
               transition={{ type: "spring", stiffness: 360, damping: 30 }}
               onClick={(e) => e.stopPropagation()}
-              className="gradient-night relative w-full max-w-md overflow-hidden rounded-[2rem] p-6 pb-5 text-center text-white shadow-2xl"
+              className="surface-night relative w-full max-w-md overflow-hidden rounded-[2rem] p-6 pb-5 text-center text-white shadow-2xl"
             >
               <span className="islamic-geo-pattern pointer-events-none absolute inset-0 opacity-60" aria-hidden />
               <button

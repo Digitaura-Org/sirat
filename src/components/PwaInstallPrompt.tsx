@@ -65,7 +65,7 @@ const PwaInstallPrompt = () => {
       aria-label={t("pwa.installTitle")}
     >
       <div className="glass-card border shadow-lg rounded-2xl p-4 flex items-start gap-3">
-        <div className="w-11 h-11 rounded-xl gradient-hero flex items-center justify-center shrink-0 shadow-md">
+        <div className="w-11 h-11 rounded-xl surface-brand flex items-center justify-center shrink-0 shadow-md">
           <span className="text-primary-foreground font-arabic font-bold text-xl">س</span>
         </div>
         <div className="flex-1 min-w-0">

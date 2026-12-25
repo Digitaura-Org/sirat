@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 interface IslamicHeaderProps {
   title: string;
@@ -8,44 +8,51 @@ interface IslamicHeaderProps {
   compact?: boolean;
 }
 
+/**
+ * Page title block: start-aligned, compact, with the Arabic name set on the
+ * opposite side and a thin brass rule underneath. No gradients or ornaments,
+ * so the page content begins near the top of the screen.
+ */
 const IslamicHeader = ({ title, subtitle, arabicText, className = "", compact = false }: IslamicHeaderProps) => {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      className={`text-center ${className}`}
-    >
-      {!compact && (
-        <div className="flex justify-center mb-4">
-          <svg width="120" height="24" viewBox="0 0 120 24" className="text-accent">
-            <path d="M0 12 Q15 0 30 12 Q45 24 60 12 Q75 0 90 12 Q105 24 120 12" fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.5" />
-            <circle cx="60" cy="12" r="3" fill="currentColor" opacity="0.6" />
-            <circle cx="30" cy="12" r="2" fill="currentColor" opacity="0.4" />
-            <circle cx="90" cy="12" r="2" fill="currentColor" opacity="0.4" />
-          </svg>
-        </div>
-      )}
+  const { i18n } = useTranslation();
+  const isAr = i18n.language === "ar";
+  // In Arabic the title is already Arabic, so the extra line would repeat it.
+  const showArabic = Boolean(arabicText) && !isAr;
+  // Short names sit beside the title; longer ayat get their own line.
+  const arabicInline = showArabic && (arabicText?.length ?? 0) <= 18;
 
-      {arabicText && (
-        <p className={`font-arabic text-accent/80 mb-2 ${compact ? "text-xl" : "text-2xl"}`} dir="rtl" lang="ar">
+  return (
+    <header className={`text-start ${className}`}>
+      <div className="flex items-end justify-between gap-4">
+        <div className="min-w-0">
+          <h1
+            className={`font-display font-bold text-foreground leading-tight text-balance ${
+              compact ? "text-2xl md:text-3xl" : "text-3xl md:text-4xl"
+            }`}
+          >
+            {title}
+          </h1>
+          {subtitle && (
+            <p className="mt-1.5 text-sm md:text-base text-muted-foreground max-w-2xl text-pretty">{subtitle}</p>
+          )}
+        </div>
+        {arabicInline && (
+          <p
+            className={`font-arabic text-brass shrink-0 leading-none pb-1 ${compact ? "text-xl md:text-2xl" : "text-2xl md:text-3xl"}`}
+            dir="rtl"
+            lang="ar"
+          >
+            {arabicText}
+          </p>
+        )}
+      </div>
+      {showArabic && !arabicInline && (
+        <p className="mt-2 font-arabic text-xl md:text-2xl text-brass leading-relaxed text-start" dir="rtl" lang="ar">
           {arabicText}
         </p>
       )}
-
-      <h1 className={`font-display font-bold text-foreground ${compact ? "text-3xl md:text-4xl mb-2" : "text-4xl md:text-5xl mb-3"}`}>
-        {title}
-      </h1>
-
-      {subtitle && (
-        <p className={`text-muted-foreground max-w-lg mx-auto ${compact ? "text-sm" : ""}`}>{subtitle}</p>
-      )}
-
-      {!compact && (
-        <div className="ornamental-divider max-w-xs mx-auto mt-6">
-          <span className="text-accent text-lg">✦</span>
-        </div>
-      )}
-    </motion.div>
+      <div className="rule-brass mt-4" />
+    </header>
   );
 };
 

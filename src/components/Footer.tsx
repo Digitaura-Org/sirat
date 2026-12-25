@@ -50,8 +50,8 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="space-y-4">
             <Link to="/" className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl gradient-hero flex items-center justify-center shadow-md">
-                <span className="text-white font-arabic font-bold text-xl">س</span>
+              <div className="w-10 h-10 rounded-xl surface-night flex items-center justify-center">
+                <span className="text-brass font-arabic font-bold text-xl leading-none" aria-hidden>س</span>
               </div>
               <div className="flex flex-col">
                 <span className="font-display text-2xl font-bold text-foreground leading-tight">Sirat</span>
