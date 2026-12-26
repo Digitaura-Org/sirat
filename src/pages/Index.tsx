@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
-  ArrowRight, MapPin,
+  ArrowRight, MapPin, Target, Flame,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Layout from "@/components/Layout";
@@ -12,6 +12,7 @@ import kidsImg from "@/assets/kids-learning.png";
 import { useContent, useSettings } from "@/hooks/useContent";
 import { usePrayerHeroImage } from "@/hooks/usePrayerHeroImage";
 import { isHiddenPath } from "@/lib/hiddenSections";
+import { getDay, prayerStreak, prayersDone, useTracker } from "@/lib/tracker";
 import { PRAYER_ARABIC, PRAYER_PERIODS, cleanPrayerTime } from "@/lib/prayerPeriod";
 import {
   DEFAULT_MODULE_IMAGES,
@@ -56,6 +57,9 @@ const Index = () => {
       : followingPrayer
     : "";
 
+  const [tracker] = useTracker();
+  const todayLog = getDay(tracker);
+  const streak = prayerStreak(tracker);
   const locale = isArabic ? "ar" : "en";
   const today = new Date();
   const gregorianDate = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }).format(today);
@@ -173,6 +177,30 @@ const Index = () => {
         </motion.div>
       </section>
       <LocationPicker open={pickerOpen} onOpenChange={setPickerOpen} />
+
+      {/* Today's goals */}
+      <section className="container mx-auto px-4 pb-3">
+        <Link
+          to="/tracker"
+          className="flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 transition-colors hover:border-primary/40"
+        >
+          <Target className="h-5 w-5 shrink-0 text-primary" aria-hidden />
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold text-foreground">{t("tracker.homeTitle")}</p>
+            <p className="truncate text-xs text-muted-foreground tabular-nums">
+              {t("tracker.homePrayers", { done: prayersDone(todayLog) })} ·{" "}
+              {t("tracker.homePages", { done: todayLog.pages, goal: tracker.goals.pages })}
+            </p>
+          </div>
+          {streak > 0 && (
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-clay-tint px-2.5 py-1 text-xs font-semibold text-accent tabular-nums">
+              <Flame className="h-3.5 w-3.5" aria-hidden />
+              {t("tracker.days", { count: streak })}
+            </span>
+          )}
+          <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden />
+        </Link>
+      </section>
 
       <HomeQuickActions />
 

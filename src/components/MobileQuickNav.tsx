@@ -162,7 +162,7 @@ const MobileQuickNav = () => {
       </AnimatePresence>
 
       <nav
-        className="fixed inset-x-0 bottom-0 z-[80] border-t border-border bg-card/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
+        className="quick-nav fixed inset-x-0 bottom-0 z-[80] border-t border-border bg-card/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
         aria-label={t("nav.quickNav")}
       >
         <div className="grid h-16 grid-cols-5">

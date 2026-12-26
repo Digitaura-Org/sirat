@@ -111,7 +111,7 @@ const StationRow = ({
         type="button"
         onClick={() => toggleFavorite(station.id)}
         className={`rounded-full p-2 transition-colors ${
-          fav ? "text-rose-500" : "text-muted-foreground/60 hover:text-rose-500"
+          fav ? "text-accent" : "text-muted-foreground/60 hover:text-accent"
         }`}
         aria-pressed={fav}
         aria-label={fav ? t("radio.removeFavorite") : t("radio.addFavorite")}
@@ -167,21 +167,20 @@ const RadioPage = () => {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="surface-night relative overflow-hidden rounded-[2rem] p-6 text-white shadow-xl sm:p-8"
+          className="surface-night relative overflow-hidden rounded-3xl p-5 text-white sm:p-8"
         >
-          <div className="islamic-geo-pattern pointer-events-none absolute inset-0 opacity-60" aria-hidden />
           <div className="relative flex flex-col gap-6 md:flex-row md:items-center">
             <div className="flex items-center gap-5 md:flex-1">
               <div className="relative flex h-24 w-24 shrink-0 items-center justify-center sm:h-28 sm:w-28">
                 <span
-                  className={`absolute inset-0 rounded-full border border-lantern/40 ${playing ? "animate-ping [animation-duration:2.5s]" : ""}`}
+                  className={`absolute inset-0 rounded-full border ${playing ? "border-lantern" : "border-white/20"} transition-colors`}
                   aria-hidden
                 />
-                <span className="absolute inset-2 rounded-full bg-white/10 ring-1 ring-white/20" aria-hidden />
+                <span className="absolute inset-2 rounded-full bg-white/[0.06]" aria-hidden />
                 <button
                   type="button"
                   onClick={() => (station ? radio.toggle() : current && radio.play(current))}
-                  className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white text-emerald shadow-lg transition-transform hover:scale-105 active:scale-95 sm:h-20 sm:w-20"
+                  className="relative flex h-16 w-16 items-center justify-center rounded-full bg-lantern text-night transition-transform active:scale-95 sm:h-20 sm:w-20"
                   aria-label={playing ? t("radio.pause") : t("radio.play")}
                 >
                   {status === "loading" ? (
@@ -194,11 +193,11 @@ const RadioPage = () => {
                 </button>
               </div>
               <div className="min-w-0">
-                <p className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-lantern">
+                <p className="mb-1 flex items-center gap-2 text-xs font-semibold text-brass-on-night">
                   <Radio className="h-3.5 w-3.5" />
                   {t("radio.title")}
                   {playing && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-red-500/90 px-2 py-0.5 text-[10px] tracking-wider text-white">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-white">
                       <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
                       {t("radio.live")}
                     </span>
@@ -263,7 +262,7 @@ const RadioPage = () => {
                       className="rounded-full p-1.5 text-white/80 hover:bg-white/10 hover:text-white"
                       aria-label={radio.isFavorite(station.id) ? t("radio.removeFavorite") : t("radio.addFavorite")}
                     >
-                      <Heart className={`h-5 w-5 ${radio.isFavorite(station.id) ? "fill-rose-400 text-rose-400" : ""}`} />
+                      <Heart className={`h-5 w-5 ${radio.isFavorite(station.id) ? "fill-lantern text-lantern" : ""}`} />
                     </button>
                     <button
                       type="button"
@@ -280,7 +279,7 @@ const RadioPage = () => {
                 <p className="mb-2 flex items-center gap-1.5 text-xs font-medium text-white/70">
                   <Moon className="h-3.5 w-3.5" />
                   {t("radio.sleepTimer")}
-                  {sleepLeft && <span className="ms-auto font-mono tabular-nums text-lantern">{sleepLeft}</span>}
+                  {sleepLeft && <span className="ms-auto tabular-nums text-lantern">{sleepLeft}</span>}
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {SLEEP_OPTIONS.map((m) => (
@@ -320,12 +319,11 @@ const RadioPage = () => {
                   key={s.id}
                   type="button"
                   onClick={() => (active ? radio.toggle() : radio.play(s))}
-                  className={`relative flex w-40 shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl p-4 text-start text-white shadow-soft transition-transform hover:-translate-y-0.5 ${
-                    ["bg-emerald", "bg-[hsl(205_45%_22%)]", "bg-[hsl(32_60%_36%)]", "bg-[hsl(172_40%_28%)]", "bg-[hsl(260_25%_32%)]", "bg-[hsl(190_45%_26%)]"][i % 6]
+                  className={`relative flex w-40 shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl p-4 text-start text-white transition-transform hover:-translate-y-0.5 ${
+                    ["bg-primary", "surface-night", "bg-accent", "bg-night-2"][i % 4]
                   } ${active ? "ring-2 ring-accent ring-offset-2 ring-offset-background" : ""}`}
                   style={{ minHeight: "7.5rem" }}
                 >
-                  <span className="islamic-geo-pattern absolute inset-0 opacity-70" aria-hidden />
                   <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-white/20">
                     {active && status === "playing" ? (
                       <span className="eq-bars" aria-hidden><span /><span /><span /></span>
@@ -399,8 +397,8 @@ const RadioPage = () => {
                 onClick={() => setFilter(f)}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
                   filter === f
-                    ? "bg-primary text-primary-foreground shadow-sm"
-                    : "bg-muted text-muted-foreground hover:text-foreground"
+                    ? "border border-primary bg-primary text-primary-foreground"
+                    : "border border-border bg-card text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {f === "favorites" && <Heart className="h-3.5 w-3.5" />}

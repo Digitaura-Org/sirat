@@ -1,3 +1,4 @@
+import { fetchJsonWithOffline } from "@/lib/offlineQuran";
 export interface Surah {
   number: number;
   name: string;
@@ -105,14 +106,12 @@ export function defaultEditionForLanguage(lang: "en" | "ar"): string {
 const BASE_URL = "https://api.alquran.cloud/v1";
 
 export async function fetchSurahList(): Promise<Surah[]> {
-  const res = await fetch(`${BASE_URL}/surah`);
-  const data = await res.json();
+  const data = await fetchJsonWithOffline<{ data: Surah[] }>(`${BASE_URL}/surah`);
   return data.data;
 }
 
 export async function fetchSurah(surahNumber: number, reciter: string = "ar.alafasy"): Promise<SurahData> {
-  const res = await fetch(`${BASE_URL}/surah/${surahNumber}/${reciter}`);
-  const data = await res.json();
+  const data = await fetchJsonWithOffline<{ data: SurahData }>(`${BASE_URL}/surah/${surahNumber}/${reciter}`);
   return data.data;
 }
 
@@ -123,8 +122,7 @@ export async function fetchJuz(juzNumber: number, edition: string = "quran-uthma
 }
 
 export async function fetchTranslation(surahNumber: number, edition: string = "en.asad"): Promise<TranslationAyah[]> {
-  const res = await fetch(`${BASE_URL}/surah/${surahNumber}/${edition}`);
-  const data = await res.json();
+  const data = await fetchJsonWithOffline<{ data: { ayahs: TranslationAyah[] } }>(`${BASE_URL}/surah/${surahNumber}/${edition}`);
   return data.data.ayahs;
 }
 

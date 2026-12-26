@@ -482,3 +482,67 @@ export async function clearCollection(name) {
   const table = tableFor(name);
   await db.execute(`DELETE FROM \`${table}\``);
 }
+
+/* ---------- User accounts and synced data ---------- */
+
+export async function getUserByEmail(email) {
+  const db = await getPool();
+  const [rows] = await db.execute(
+    "SELECT id, email, password_hash AS passwordHash, display_name AS displayName FROM users WHERE email = :email LIMIT 1",
+    { email }
+  );
+  return rows[0] || null;
+}
+
+export async function getUserById(id) {
+  const db = await getPool();
+  const [rows] = await db.execute(
+    "SELECT id, email, display_name AS displayName, created_at AS createdAt FROM users WHERE id = :id LIMIT 1",
+    { id }
+  );
+  return rows[0] || null;
+}
+
+export async function createUser({ email, passwordHash, displayName }) {
+  const db = await getPool();
+  const id = randomUUID();
+  await db.execute(
+    "INSERT INTO users (id, email, password_hash, display_name) VALUES (:id, :email, :passwordHash, :displayName)",
+    { id, email, passwordHash, displayName: displayName || null }
+  );
+  return { id, email, displayName: displayName || null };
+}
+
+export async function deleteUser(id) {
+  const db = await getPool();
+  await db.execute("DELETE FROM users WHERE id = :id", { id });
+}
+
+export async function getUserData(userId) {
+  const db = await getPool();
+  const [rows] = await db.execute(
+    "SELECT data_key AS dataKey, value, updated_at AS updatedAt FROM user_data WHERE user_id = :userId",
+    { userId }
+  );
+  const out = {};
+  for (const row of rows) {
+    out[row.dataKey] = { value: parseJson(row.value, null), updatedAt: Number(row.updatedAt) };
+  }
+  return out;
+}
+
+/** Save items, keeping whichever copy of each key is newer. Returns the stored state. */
+export async function putUserData(userId, items) {
+  const db = await getPool();
+  for (const [dataKey, { value, updatedAt }] of Object.entries(items)) {
+    await db.execute(
+      `INSERT INTO user_data (user_id, data_key, value, updated_at)
+       VALUES (:userId, :dataKey, :value, :updatedAt)
+       ON DUPLICATE KEY UPDATE
+         value = IF(VALUES(updated_at) >= updated_at, VALUES(value), value),
+         updated_at = GREATEST(updated_at, VALUES(updated_at))`,
+      { userId, dataKey, value: JSON.stringify(value), updatedAt }
+    );
+  }
+  return getUserData(userId);
+}

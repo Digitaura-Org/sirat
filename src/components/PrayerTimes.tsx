@@ -1,11 +1,13 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Clock, MapPin, RefreshCw, Bell, BellOff, Timer, Settings2 } from "lucide-react";
+import { MapPin, RefreshCw, Bell, BellOff, Settings2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import LocationPicker, { useLocationLabel } from "@/components/LocationPicker";
 import { usePrayerDay, zonedNow } from "@/lib/prayerLocation";
 import { formatCountdown, getNextPrayerPeriod, getSecondsUntilPrayer } from "@/lib/prayerPeriod";
 import { formatHijri, toHijri } from "@/lib/hijri";
+import AdhanSettingsDialog from "@/components/AdhanSettingsDialog";
+import { useAdhanSettings } from "@/lib/adhan";
 
 interface PrayerTime {
   name: string;
@@ -29,10 +31,8 @@ const PrayerTimes = () => {
   const { data, loading, error, refetch, location } = usePrayerDay(language);
   const { label: locationLabel, approximate } = useLocationLabel();
   const [pickerOpen, setPickerOpen] = useState(false);
-  const [notificationsEnabled, setNotificationsEnabled] = useState(() => {
-    return localStorage.getItem("sirat-adhan-notify") === "true";
-  });
-  const notifiedRef = useRef<Set<string>>(new Set());
+  const [adhanOpen, setAdhanOpen] = useState(false);
+  const [adhan] = useAdhanSettings();
   const timezone = data?.timezone ?? location?.timezone;
 
   const prayers: PrayerTime[] = PRAYER_NAMES.map((p) => ({
@@ -54,157 +54,105 @@ const PrayerTimes = () => {
   const countdown = seconds !== null ? formatCountdown(seconds) : "";
   const hijriDate = formatHijri(toHijri(new Date(), timezone), isArabic);
 
-  useEffect(() => {
-    if (!notificationsEnabled || !nextPrayer || seconds === null) return;
-    const key = `${now.toDateString()}-${nextPrayer}`;
-    if (seconds <= 1 && !notifiedRef.current.has(key)) {
-      notifiedRef.current.add(key);
-      sendNotification(nextPrayer);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seconds, nextPrayer, notificationsEnabled]);
-
-  const sendNotification = (prayerName: string) => {
-    if ("Notification" in window && Notification.permission === "granted") {
-      new Notification(`🕌 ${prayerName} Prayer Time`, {
-        body: `It's time for ${prayerName} prayer. May Allah accept your worship.`,
-        icon: "/favicon.ico",
-      });
-    }
-    // Play a short beep as adhan alert
-    try {
-      const ctx = new AudioContext();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.frequency.value = 600;
-      gain.gain.value = 0.3;
-      osc.start();
-      osc.stop(ctx.currentTime + 0.5);
-    } catch {
-      /* audio unavailable */
-    }
-  };
-
-  const toggleNotifications = async () => {
-    if (!notificationsEnabled) {
-      if ("Notification" in window) {
-        const perm = await Notification.requestPermission();
-        if (perm === "granted") {
-          setNotificationsEnabled(true);
-          localStorage.setItem("sirat-adhan-notify", "true");
-        }
-      }
-    } else {
-      setNotificationsEnabled(false);
-      localStorage.setItem("sirat-adhan-notify", "false");
-    }
-  };
+  const nextInfo = PRAYER_NAMES.find((p) => p.name === nextPrayer);
+  const iconBtn = "rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground";
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className="islamic-card overflow-hidden"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="overflow-hidden rounded-3xl border border-border bg-card"
     >
-      <div className="surface-brand p-5 text-white">
-        <div className="flex items-center justify-between mb-1">
-          <div className="flex items-center gap-2">
-            <Clock className="w-5 h-5" />
-            <h3 className="font-display text-lg font-bold">{t("prayerTimes.title")}</h3>
-          </div>
-          <div className="flex items-center gap-1">
+      {/* Next prayer */}
+      <div className="bg-clay-tint p-5">
+        <div className="flex items-start justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => setPickerOpen(true)}
+            className="flex min-w-0 items-center gap-1.5 text-start text-sm text-foreground/80 hover:text-foreground"
+            aria-label={`${t("location.change")}: ${locationLabel}`}
+          >
+            <MapPin className="h-4 w-4 shrink-0 text-accent" />
+            <span className="truncate">{locationLabel}</span>
+            {approximate && <span className="shrink-0 text-xs text-muted-foreground">· {t("location.approximate")}</span>}
+          </button>
+          <div className="-me-2 -mt-1 flex shrink-0 items-center">
             <button
-              onClick={toggleNotifications}
-              className="p-1.5 rounded-md hover:bg-primary-foreground/10 transition-colors"
-              aria-label={t("prayerTimes.notifications")}
-              aria-pressed={notificationsEnabled}
-              title={notificationsEnabled ? t("prayerTimes.notificationsOn") : t("prayerTimes.notificationsOff")}
+              type="button"
+              onClick={() => setAdhanOpen(true)}
+              className={iconBtn}
+              aria-label={t("adhan.settingsTitle")}
+              title={adhan.enabled ? t("prayerTimes.notificationsOn") : t("prayerTimes.notificationsOff")}
             >
-              {notificationsEnabled ? <Bell className="w-4 h-4" /> : <BellOff className="w-4 h-4 opacity-60" />}
+              {adhan.enabled ? <Bell className="h-4 w-4 text-accent" /> : <BellOff className="h-4 w-4" />}
             </button>
-            <button
-              onClick={() => setPickerOpen(true)}
-              className="p-1.5 rounded-md hover:bg-primary-foreground/10 transition-colors"
-              aria-label={t("location.title")}
-              title={t("location.title")}
-            >
-              <Settings2 className="w-4 h-4" />
+            <button type="button" onClick={() => setPickerOpen(true)} className={iconBtn} aria-label={t("location.title")}>
+              <Settings2 className="h-4 w-4" />
             </button>
-            <button
-              onClick={() => refetch()}
-              className="p-1.5 rounded-md hover:bg-primary-foreground/10 transition-colors"
-              aria-label={t("prayerTimes.refresh")}
-            >
-              <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
+            <button type="button" onClick={() => refetch()} className={iconBtn} aria-label={t("prayerTimes.refresh")}>
+              <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             </button>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={() => setPickerOpen(true)}
-          className="flex items-center gap-1.5 text-sm opacity-90 hover:opacity-100 text-start"
-        >
-          <MapPin className="w-3.5 h-3.5 shrink-0" />
-          <span>
-            {locationLabel}
-            {approximate && <span className="opacity-75"> · {t("location.approximate")}</span>}
-          </span>
-          <span className="text-xs underline underline-offset-2 opacity-80">{t("location.change")}</span>
-        </button>
-        {error && <p className="text-xs mt-1.5 opacity-80">{t("prayerTimes.error")}</p>}
-        {hijriDate && (
-          <p className={`text-xs mt-1.5 opacity-70 ${isArabic ? "font-arabic" : ""}`}>{hijriDate}</p>
-        )}
-        {countdown && nextPrayer && !loading && (
-          <div className="flex items-center gap-1.5 mt-2 text-sm">
-            <Timer className="w-3.5 h-3.5" />
-            <span className="font-mono text-xs opacity-90">{countdown}</span>
+
+        {loading ? (
+          <div className="mt-4 space-y-2" aria-busy="true">
+            <div className="h-4 w-24 rounded bg-foreground/10 animate-pulse" />
+            <div className="h-9 w-40 rounded bg-foreground/10 animate-pulse" />
           </div>
-        )}
+        ) : nextInfo ? (
+          <div className="mt-4 flex items-end justify-between gap-4">
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-muted-foreground">{t("prayerTimes.nextPrayer")}</p>
+              <p className={`text-3xl font-bold leading-tight text-foreground ${isArabic ? "font-arabic" : "font-display"}`}>
+                {isArabic ? nextInfo.arabic : nextInfo.name}
+              </p>
+            </div>
+            {countdown && (
+              <div className="text-end">
+                <p className="text-xs text-muted-foreground">{t("prayerTimes.remaining")}</p>
+                <p className="text-2xl font-semibold tabular-nums text-accent" dir="ltr">
+                  {countdown}
+                </p>
+              </div>
+            )}
+          </div>
+        ) : null}
+        {error && <p className="mt-2 text-xs text-destructive">{t("prayerTimes.error")}</p>}
+        {hijriDate && <p className={`mt-2 text-xs text-muted-foreground ${isArabic ? "font-arabic text-sm" : ""}`}>{hijriDate}</p>}
       </div>
 
-      <div className="divide-y divide-border">
+      {/* Day's times */}
+      <ul className="space-y-0.5 p-2">
         {loading
           ? Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="flex items-center justify-between p-3.5 px-5">
-                <div className="h-4 w-20 bg-muted animate-pulse rounded" />
-                <div className="h-4 w-14 bg-muted animate-pulse rounded" />
-              </div>
+              <li key={i} className="flex items-center justify-between rounded-xl px-3 py-3">
+                <div className="h-4 w-20 rounded bg-muted animate-pulse" />
+                <div className="h-4 w-14 rounded bg-muted animate-pulse" />
+              </li>
             ))
-          : prayers.map((p) => (
-              <div
-                key={p.name}
-                className={`flex items-center justify-between p-3.5 px-5 transition-colors ${
-                  nextPrayer === p.name
-                    ? "bg-accent/10 border-s-2 border-s-accent"
-                    : "hover:bg-muted/50"
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <span className="font-medium text-foreground text-sm">{p.name}</span>
-                  <span className="font-arabic text-xs text-muted-foreground">{p.arabic}</span>
-                </div>
-                <span className={`font-mono text-sm ${nextPrayer === p.name ? "text-accent font-bold" : "text-muted-foreground"}`}>
-                  {p.time}
-                </span>
-              </div>
-            ))}
-      </div>
+          : prayers.map((p) => {
+              const isNext = nextPrayer === p.name;
+              return (
+                <li
+                  key={p.name}
+                  aria-current={isNext ? "true" : undefined}
+                  className={`flex items-center justify-between rounded-xl px-3 py-3 ${isNext ? "bg-primary text-primary-foreground" : ""}`}
+                >
+                  <span className="flex items-baseline gap-3">
+                    <span className={`text-sm font-medium ${isNext ? "" : "text-foreground"}`}>{p.name}</span>
+                    <span className={`font-arabic text-sm ${isNext ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{p.arabic}</span>
+                  </span>
+                  <span className={`text-sm tabular-nums ${isNext ? "font-semibold" : "text-muted-foreground"}`} dir="ltr">
+                    {p.time}
+                  </span>
+                </li>
+              );
+            })}
+      </ul>
 
-      {nextPrayer && !loading && (
-        <div className="p-3 px-5 bg-muted/30 text-center">
-          <p className="text-xs text-muted-foreground">
-            {t("prayerTimes.nextPrayer")}:{" "}
-            <span className={`font-semibold text-accent ${isArabic ? "font-arabic" : ""}`}>
-              {isArabic ? PRAYER_NAMES.find((p) => p.name === nextPrayer)?.arabic : nextPrayer}
-            </span>
-          </p>
-        </div>
-      )}
       <LocationPicker open={pickerOpen} onOpenChange={setPickerOpen} />
+      <AdhanSettingsDialog open={adhanOpen} onOpenChange={setAdhanOpen} />
     </motion.div>
   );
 };

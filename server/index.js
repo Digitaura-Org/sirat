@@ -11,8 +11,14 @@ import {
   updateSettings,
   getStats,
   getPool,
+  getUserByEmail,
+  getUserById,
+  createUser,
+  deleteUser,
+  getUserData,
+  putUserData,
 } from "./db.js";
-import { authMiddleware, login } from "./auth.js";
+import { authMiddleware, login, userAuthMiddleware, signUserToken, hashPassword, checkPassword } from "./auth.js";
 import {
   HttpError,
   UPLOADS_DIR,
@@ -261,6 +267,138 @@ app.get("/share/:id", (req, res) => {
   res.set("Content-Security-Policy", "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'");
   res.type("html").send(renderSharePage(share.meta, requestOrigin(req)));
 });
+
+
+/* ---------- User accounts (optional, for syncing personal data) ---------- */
+
+// Only these items can be synced; each must stay small.
+const SYNC_KEYS = new Set([
+  "sirat-ayah-bookmarks",
+  "sirat-bookmarks",
+  "sirat-reading-progress",
+  "sirat-khatmah-plan",
+  "sirat-hifz",
+  "sirat-tracker",
+  "sirat-adhan-settings",
+  "sirat-names-memorized",
+  "sirat-notes",
+  "sirat-ramadan-tracker",
+  "sirat-ramadan-quran-goal",
+  "sirat-tasbih-history",
+  "sirat-tasbih-targets",
+  "sirat-radio-favorites",
+  "sirat-saved-books",
+  "sirat-prayer-settings",
+  "daily-challenge-progress",
+]);
+const MAX_ITEM_BYTES = 256 * 1024;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const publicUser = (u) => ({ id: u.id, email: u.email, displayName: u.displayName || null });
+
+app.post(
+  "/api/user/register",
+  rateLimit({ windowMs: 60 * 60 * 1000, max: 10 }),
+  asyncHandler(async (req, res) => {
+    const email = String(req.body?.email || "").trim().toLowerCase();
+    const password = String(req.body?.password || "");
+    const displayName = String(req.body?.displayName || "").trim().slice(0, 120);
+    if (!EMAIL_RE.test(email) || email.length > 255) return res.status(400).json({ error: "Enter a valid email address." });
+    if (password.length < 8 || password.length > 200) {
+      return res.status(400).json({ error: "Use a password of at least 8 characters." });
+    }
+    if (await getUserByEmail(email)) return res.status(409).json({ error: "An account with this email already exists." });
+    const user = await createUser({ email, passwordHash: await hashPassword(password), displayName });
+    res.status(201).json({ token: signUserToken(user), user: publicUser(user) });
+  })
+);
+
+app.post(
+  "/api/user/login",
+  rateLimit({ windowMs: 15 * 60 * 1000, max: 20 }),
+  asyncHandler(async (req, res) => {
+    const email = String(req.body?.email || "").trim().toLowerCase();
+    const password = String(req.body?.password || "");
+    const user = email && password ? await getUserByEmail(email) : null;
+    if (!user || !(await checkPassword(password, user.passwordHash))) {
+      return res.status(401).json({ error: "Email or password is incorrect." });
+    }
+    res.json({ token: signUserToken(user), user: publicUser(user) });
+  })
+);
+
+app.get(
+  "/api/user/me",
+  userAuthMiddleware,
+  asyncHandler(async (req, res) => {
+    const user = await getUserById(req.user.sub);
+    if (!user) return res.status(401).json({ error: "Account not found" });
+    res.json({ user: publicUser(user) });
+  })
+);
+
+app.delete(
+  "/api/user/me",
+  userAuthMiddleware,
+  asyncHandler(async (req, res) => {
+    await deleteUser(req.user.sub);
+    res.json({ ok: true });
+  })
+);
+
+app.get(
+  "/api/user/data",
+  userAuthMiddleware,
+  asyncHandler(async (req, res) => {
+    res.json({ items: await getUserData(req.user.sub) });
+  })
+);
+
+app.put(
+  "/api/user/data",
+  userAuthMiddleware,
+  asyncHandler(async (req, res) => {
+    const items = req.body?.items;
+    if (!items || typeof items !== "object" || Array.isArray(items)) {
+      return res.status(400).json({ error: "items object required" });
+    }
+    const clean = {};
+    for (const [key, entry] of Object.entries(items)) {
+      if (!SYNC_KEYS.has(key)) continue;
+      const updatedAt = Number(entry?.updatedAt);
+      if (!Number.isFinite(updatedAt) || updatedAt <= 0) continue;
+      if (Buffer.byteLength(JSON.stringify(entry?.value ?? null)) > MAX_ITEM_BYTES) {
+        return res.status(413).json({ error: `${key} is too large to sync` });
+      }
+      // Don't accept timestamps from the future (bad device clocks would win every merge).
+      clean[key] = { value: entry.value ?? null, updatedAt: Math.min(updatedAt, Date.now() + 60_000) };
+    }
+    res.json({ items: await putUserData(req.user.sub, clean) });
+  })
+);
+
+
+/* ---------- Quran audio passthrough (for offline downloads) ---------- */
+// The audio CDN sends no CORS headers, so the browser can't save files it fetches directly.
+// Only Quran ayah files from that CDN are allowed through.
+app.get(
+  "/api/quran-audio/:bitrate/:edition/:file",
+  rateLimit({ windowMs: 10 * 60 * 1000, max: 3000 }),
+  asyncHandler(async (req, res) => {
+    const { bitrate, edition, file } = req.params;
+    if (!/^\d{2,3}$/.test(bitrate) || !/^[a-z]{2}\.[a-z0-9]+$/i.test(edition) || !/^\d{1,4}\.mp3$/.test(file)) {
+      return res.status(400).json({ error: "Invalid audio path" });
+    }
+    const upstream = await fetch(`https://cdn.islamic.network/quran/audio/${bitrate}/${edition}/${file}`);
+    if (!upstream.ok || !upstream.body) return res.status(upstream.status || 502).json({ error: "Audio unavailable" });
+    res.set("Content-Type", "audio/mpeg");
+    res.set("Cache-Control", "public, max-age=604800, immutable");
+    const len = upstream.headers.get("content-length");
+    if (len) res.set("Content-Length", len);
+    const { Readable } = await import("stream");
+    Readable.fromWeb(upstream.body).pipe(res);
+  })
+);
 
 app.use("/api", (_req, res) => {
   res.status(404).json({ error: "Not found" });

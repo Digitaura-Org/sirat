@@ -134,7 +134,6 @@ export default defineConfig(({ mode }) => {
         start_url: "/",
         scope: "/",
         lang: "en",
-        dir: "auto",
         categories: ["education", "books", "lifestyle"],
         icons: [
           {
@@ -156,10 +155,23 @@ export default defineConfig(({ mode }) => {
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,ico,png,svg,woff2,woff,webp}", "app.html"],
+        // App shell only. Photos and illustrations load on demand and are cached at runtime,
+        // so installing the app doesn't download every image up front.
+        globPatterns: ["**/*.{js,css,ico,woff2,woff}", "icons/*.png", "app.html"],
         navigateFallback: "app.html",
         navigateFallbackDenylist: [/^\/api/, /^\/uploads/, /^\/share/],
         runtimeCaching: [
+          {
+            urlPattern: ({ request, sameOrigin }) => sameOrigin && request.destination === "image",
+            handler: "CacheFirst",
+            options: {
+              cacheName: "images",
+              expiration: {
+                maxEntries: 150,
+                maxAgeSeconds: 60 * 60 * 24 * 60,
+              },
+            },
+          },
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
             handler: "CacheFirst",

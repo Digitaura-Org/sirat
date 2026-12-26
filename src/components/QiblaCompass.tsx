@@ -30,17 +30,17 @@ const QiblaCompass = () => {
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="islamic-card overflow-hidden"
+      className="overflow-hidden rounded-3xl border border-border bg-card"
     >
-      <div className="bg-primary p-5 text-primary-foreground">
+      <div className="border-b border-border p-5">
         <div className="flex items-center gap-2 mb-1">
-          <Compass className="w-5 h-5" />
-          <h3 className="font-display text-lg font-bold">{t("qibla.title")}</h3>
+          <Compass className="w-5 h-5 text-primary" />
+          <h3 className="font-display text-lg font-bold text-foreground">{t("qibla.title")}</h3>
         </div>
         <button
           type="button"
           onClick={() => setPickerOpen(true)}
-          className="flex items-center gap-1.5 text-sm opacity-90 hover:opacity-100 text-start"
+          className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground text-start"
         >
           <MapPin className="w-3.5 h-3.5 shrink-0" />
           <span>
@@ -50,7 +50,7 @@ const QiblaCompass = () => {
           <span className="text-xs underline underline-offset-2 opacity-80">{t("location.change")}</span>
         </button>
         {approximate && (
-          <p className="mt-2 rounded-md bg-primary-foreground/10 px-2 py-1.5 text-xs">{t("qibla.approximateWarning")}</p>
+          <p className="mt-2 rounded-lg bg-clay-tint px-2.5 py-1.5 text-xs text-foreground">{t("qibla.approximateWarning")}</p>
         )}
       </div>
 

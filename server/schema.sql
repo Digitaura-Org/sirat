@@ -148,3 +148,22 @@ CREATE TABLE IF NOT EXISTS forum_posts (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   INDEX idx_forum_category (category)
 ) ENGINE=InnoDB;
+
+-- Optional user accounts, used only to sync personal data between devices.
+CREATE TABLE IF NOT EXISTS users (
+  id VARCHAR(64) PRIMARY KEY,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  display_name VARCHAR(120) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- One row per synced item (bookmarks, reading progress, tracker, ...), last write wins.
+CREATE TABLE IF NOT EXISTS user_data (
+  user_id VARCHAR(64) NOT NULL,
+  data_key VARCHAR(64) NOT NULL,
+  value JSON NOT NULL,
+  updated_at BIGINT NOT NULL,
+  PRIMARY KEY (user_id, data_key),
+  CONSTRAINT fk_user_data_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;

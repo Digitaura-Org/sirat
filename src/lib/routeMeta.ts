@@ -44,6 +44,24 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     description: "Listen to live Quran recitation and Islamic radio stations.",
     descriptionAr: "استمع إلى تلاوات القرآن والإذاعات الإسلامية مباشرة.",
   },
+  "/account": {
+    title: "Account and Sync",
+    titleAr: "الحساب والمزامنة",
+    description: "Sign in to keep bookmarks, reading progress and plans in step across your devices.",
+    descriptionAr: "سجّل الدخول لمزامنة العلامات وتقدّم القراءة والخطط بين أجهزتك.",
+  },
+  "/tracker": {
+    title: "Daily Worship Tracker",
+    titleAr: "متابعة العبادات اليومية",
+    description: "Log your prayers, Quran pages and adhkar, keep a streak, and count missed prayers and fasts to make up.",
+    descriptionAr: "سجّل صلواتك وورد القرآن والأذكار، وحافظ على الاستمرار، واحسب ما عليك من صلوات وصيام للقضاء.",
+  },
+  "/hifz": {
+    title: "Quran Memorisation (Hifz)",
+    titleAr: "حفظ القرآن",
+    description: "Repeat ayahs, test yourself with hidden text and track the ayahs you have memorised.",
+    descriptionAr: "كرّر الآيات واختبر حفظك بإخفاء النص وتابع ما حفظته.",
+  },
   "/khatmah": {
     title: "Khatmah Planner",
     titleAr: "مخطط الختمة",
