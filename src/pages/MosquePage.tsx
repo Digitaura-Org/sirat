@@ -76,15 +76,32 @@ function buildOverpassQuery(lat: number, lon: number, radiusKm: number) {
   `;
 }
 
+interface OverpassElement {
+  id: number;
+  lat?: number;
+  lon?: number;
+  center?: { lat: number; lon: number };
+  tags?: Record<string, string>;
+}
+
+interface NominatimPlace {
+  place_id?: number | string;
+  lat: string;
+  lon: string;
+  display_name?: string;
+  name?: string;
+  address?: Record<string, string>;
+}
+
 function parseOverpassElements(
-  elements: any[],
+  elements: OverpassElement[],
   lat: number,
   lon: number,
   unknownName: string
 ): Mosque[] {
   const seen = new Set<string>();
   return (elements || [])
-    .map((el: any) => {
+    .map((el) => {
       const elLat = el.lat || el.center?.lat;
       const elLon = el.lon || el.center?.lon;
       if (!elLat || !elLon) return null;
@@ -100,11 +117,11 @@ function parseOverpassElements(
         distance: getDistance(lat, lon, elLat, elLon),
       } as Mosque;
     })
-    .filter(Boolean)
-    .sort((a: Mosque, b: Mosque) => (a.distance || 0) - (b.distance || 0));
+    .filter((m): m is Mosque => m !== null)
+    .sort((a, b) => (a.distance || 0) - (b.distance || 0));
 }
 
-async function fetchFromOverpass(lat: number, lon: number, radiusKm: number): Promise<any[]> {
+async function fetchFromOverpass(lat: number, lon: number, radiusKm: number): Promise<OverpassElement[]> {
   const body = `data=${encodeURIComponent(buildOverpassQuery(lat, lon, radiusKm))}`;
   let lastError: unknown;
 
@@ -160,7 +177,7 @@ async function fetchFromNominatim(lat: number, lon: number, radiusKm: number, un
   if (!Array.isArray(data)) return [];
 
   return data
-    .map((item: any, index: number) => {
+    .map((item: NominatimPlace, index: number) => {
       const elLat = Number(item.lat);
       const elLon = Number(item.lon);
       if (!Number.isFinite(elLat) || !Number.isFinite(elLon)) return null;
@@ -175,8 +192,8 @@ async function fetchFromNominatim(lat: number, lon: number, radiusKm: number, un
         distance,
       } as Mosque;
     })
-    .filter(Boolean)
-    .sort((a: Mosque, b: Mosque) => (a.distance || 0) - (b.distance || 0));
+    .filter((m): m is Mosque => m !== null)
+    .sort((a, b) => (a.distance || 0) - (b.distance || 0));
 }
 
 const MosquePage = () => {

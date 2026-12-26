@@ -68,15 +68,15 @@ const AyahCard = ({ ayah, translation, index, isActive, isBookmarked, surahName,
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: Math.min(index * 0.03, 0.5) }}
-      className={`group rounded-xl border p-5 transition-all duration-300 ${
+      className={`group rounded-2xl border p-5 transition-colors duration-300 ${
         isActive
-          ? "bg-primary/5 border-primary/30 shadow-md"
-          : "bg-card border-border hover:border-primary/20"
+          ? "bg-clay-tint border-accent/40"
+          : "bg-card border-border hover:border-primary/25"
       }`}
     >
       <div className="flex items-start justify-between gap-4 mb-4">
         <div className="flex items-center gap-2">
-          <span className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">
+          <span className="star-badge" aria-label={`${ayah.numberInSurah}`}>
             {ayah.numberInSurah}
           </span>
           {isActive && (

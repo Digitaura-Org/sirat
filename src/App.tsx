@@ -8,6 +8,10 @@ import ScrollToTop from "./components/ScrollToTop";
 import RouteMetaSync from "./components/RouteMetaSync";
 import Index from "./pages/Index";
 import { RadioProvider } from "./contexts/RadioContext";
+import AdhanScheduler from "./components/AdhanScheduler";
+import { startAutoSync } from "./lib/sync";
+
+startAutoSync();
 import { isHiddenPath } from "./lib/hiddenSections";
 
 // Every page but the home page loads on demand, so the first visit downloads only what it shows.
@@ -33,6 +37,9 @@ const DailyChallengePage = lazy(() => import("./pages/DailyChallengePage"));
 const HistoryMapPage = lazy(() => import("./pages/HistoryMapPage"));
 const RadioPage = lazy(() => import("./pages/RadioPage"));
 const KhatmahPage = lazy(() => import("./pages/KhatmahPage"));
+const HifzPage = lazy(() => import("./pages/HifzPage"));
+const TrackerPage = lazy(() => import("./pages/TrackerPage"));
+const AccountPage = lazy(() => import("./pages/AccountPage"));
 const NamesOfAllahPage = lazy(() => import("./pages/NamesOfAllahPage"));
 const LegalPage = lazy(() => import("./pages/LegalPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -60,6 +67,7 @@ const App = () => (
       <BrowserRouter>
         <ScrollToTop />
         <RouteMetaSync />
+        <AdhanScheduler />
         <Suspense fallback={<PageFallback />}>
         <Routes>
           <Route path="/" element={<Index />} />
@@ -89,6 +97,9 @@ const App = () => (
           <Route path="/history-map" element={<HistoryMapPage />} />
           <Route path="/radio" element={<RadioPage />} />
           <Route path="/khatmah" element={<KhatmahPage />} />
+          <Route path="/hifz" element={<HifzPage />} />
+          <Route path="/tracker" element={<TrackerPage />} />
+          <Route path="/account" element={<AccountPage />} />
           <Route path="/names" element={<NamesOfAllahPage />} />
           <Route path="/privacy" element={<LegalPage kind="privacy" />} />
           <Route path="/terms" element={<LegalPage kind="terms" />} />

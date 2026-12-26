@@ -10,17 +10,19 @@ export function useContent<T = Record<string, unknown>>(
     queryKey: ["content", collection, category],
     queryFn: () => api.list<T>(collection, category),
     staleTime: 60_000,
-    placeholderData: fallback,
+    placeholderData: () => fallback,
     retry: 1,
   });
 }
 
 export function useSettings<T = Record<string, unknown>>(fallback?: T) {
-  return useQuery({
+  return useQuery<T, Error, T, string[]>({
     queryKey: ["settings"],
     queryFn: () => api.getSettings() as Promise<T>,
     staleTime: 60_000,
-    placeholderData: fallback,
+    // Settings are plain objects. React Query can't prove a generic T isn't a function
+    // (it would treat one as an updater), so the cast only skips that check.
+    placeholderData: fallback as never,
     retry: 1,
   });
 }

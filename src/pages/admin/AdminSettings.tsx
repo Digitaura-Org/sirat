@@ -63,10 +63,10 @@ const AdminSettings = () => {
       .then((data) =>
         setSettings({
           ...defaultSettings,
-          ...(data as SettingsState),
+          ...(data as unknown as Partial<SettingsState>),
           moduleImages: {
             ...defaultSettings.moduleImages,
-            ...((data as SettingsState).moduleImages || {}),
+            ...((data as unknown as Partial<SettingsState>).moduleImages || {}),
           },
         })
       )
@@ -125,10 +125,10 @@ const AdminSettings = () => {
       const updated = await api.updateSettings(settings as unknown as Record<string, unknown>);
       setSettings({
         ...defaultSettings,
-        ...(updated as SettingsState),
+        ...(updated as unknown as Partial<SettingsState>),
         moduleImages: {
           ...defaultSettings.moduleImages,
-          ...((updated as SettingsState).moduleImages || {}),
+          ...((updated as unknown as Partial<SettingsState>).moduleImages || {}),
         },
       });
       await queryClient.invalidateQueries({ queryKey: ["settings"] });

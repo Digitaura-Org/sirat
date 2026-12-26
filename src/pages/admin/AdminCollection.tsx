@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import { FormEvent, ReactNode, useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import {
@@ -128,7 +129,7 @@ function fromFormValues(
   return data;
 }
 
-function fieldLabel(field: FieldConfig, t: (k: string, o?: object) => string) {
+function fieldLabel(field: FieldConfig, t: TFunction) {
   return t(`admin.fields.${field.key}`, { defaultValue: field.label });
 }
 
@@ -217,6 +218,13 @@ const AdminCollection = () => {
     });
   }, [items, query, config, isArabic]);
 
+  const groupedFields = useMemo(() => {
+    const en = fields.filter((f) => (f.group || "en") === "en");
+    const ar = fields.filter((f) => f.group === "ar");
+    const meta = fields.filter((f) => f.group === "meta");
+    return { en, ar, meta };
+  }, [fields]);
+
   if (!config) {
     return <p className="text-muted-foreground">{t("admin.unknownCollection")}</p>;
   }
@@ -279,13 +287,6 @@ const AdminCollection = () => {
   const removeAnswer = (index: number) => {
     setForm({ ...form, answers: answers.filter((_, i) => i !== index) });
   };
-
-  const groupedFields = useMemo(() => {
-    const en = fields.filter((f) => (f.group || "en") === "en");
-    const ar = fields.filter((f) => f.group === "ar");
-    const meta = fields.filter((f) => f.group === "meta");
-    return { en, ar, meta };
-  }, [fields]);
 
   const renderField = (field: FieldConfig) => {
     if (field.type === "answers") {

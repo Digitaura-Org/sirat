@@ -8,6 +8,7 @@ import {
   Bookmark,
   Trash2,
   Layers,
+  CloudDownload,
   PlayCircle,
   Search,
   Settings2,
@@ -16,6 +17,7 @@ import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import Layout from "@/components/Layout";
 import IslamicHeader from "@/components/IslamicHeader";
+import OfflineQuranView from "@/components/OfflineQuranView";
 import SurahSelector from "@/components/SurahSelector";
 import AudioControls from "@/components/AudioControls";
 import AyahCard from "@/components/AyahCard";
@@ -48,7 +50,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Button } from "@/components/ui/button";
 
 type PrimaryMode = "quran" | "hadith";
-type QuranTab = "browse" | "read" | "search" | "saved";
+type QuranTab = "browse" | "read" | "search" | "saved" | "downloads";
 type BrowseMode = "surah" | "juz";
 
 interface AyahListProps {
@@ -342,6 +344,7 @@ const QuranPage = () => {
     { id: "read", label: t("quranPage.readTab"), icon: BookOpen, active: primary === "quran" && quranTab === "read", onSelect: () => showQuran("read") },
     { id: "search", label: t("quranPage.searchTab"), icon: Search, active: primary === "quran" && quranTab === "search", onSelect: () => showQuran("search") },
     { id: "saved", label: t("quranPage.savedTab"), icon: Bookmark, active: primary === "quran" && quranTab === "saved", onSelect: () => showQuran("saved"), badge: bookmarks.length || 0 },
+    { id: "downloads", label: t("offline.tab"), icon: CloudDownload, active: primary === "quran" && quranTab === "downloads", onSelect: () => showQuran("downloads") },
     {
       id: "hadith",
       label: t("quranPage.hadithTab"),
@@ -440,6 +443,10 @@ const QuranPage = () => {
               )}
 
               {/* Search */}
+              {quranTab === "downloads" && (
+                <OfflineQuranView reciter={reciter} translation={tafsirEdition} onOpenSurah={(n) => openSurah(n)} />
+              )}
+
               {quranTab === "search" && <QuranSearchView key={searchQuery} initialQuery={searchQuery} onSelectAyah={openSurah} translationEdition={tafsirEdition} />}
 
               {/* Saved */}
@@ -540,7 +547,7 @@ const QuranPage = () => {
               {/* Read */}
               {quranTab === "read" && (
                 <div className="mx-auto max-w-3xl space-y-4">
-                  <div data-reader-toolbar className="sticky top-16 z-30 -mx-1 space-y-2 rounded-2xl border border-border/80 bg-background/90 p-2 shadow-sm backdrop-blur-md">
+                  <div data-reader-toolbar className="sticky top-16 z-30 -mx-1 space-y-2 rounded-2xl border border-border bg-background p-2">
                     <div className="flex items-start gap-2">
                       <div className="min-w-0 flex-1">
                         <SurahSelector selectedSurah={selectedSurah} onSelect={(n) => openSurah(n)} />
@@ -584,13 +591,35 @@ const QuranPage = () => {
                     )}
                   </div>
 
-                  {surahData && !loading && selectedSurah !== 1 && selectedSurah !== 9 && (
-                    <div className="py-3 text-center">
-                      <p className="font-arabic text-3xl text-accent" dir="rtl" lang="ar">
-                        بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
-                      </p>
-                      <div className="gold-line mx-auto mt-3 max-w-48" />
-                    </div>
+                  {surahData && !loading && (
+                    <header className="rounded-2xl border-2 border-brass/60 bg-card p-1.5">
+                      <div className="rounded-xl border border-brass/40 px-4 py-5 text-center">
+                        <p className="font-arabic text-3xl leading-snug text-foreground" dir="rtl" lang="ar">
+                          {surahData.name}
+                        </p>
+                        <p className="mt-1 text-sm text-muted-foreground">
+                          {isArabic ? null : (
+                            <>
+                              <span className="font-semibold text-foreground">{surahData.englishName}</span>
+                              {" · "}
+                              {surahData.englishNameTranslation}
+                              {" · "}
+                            </>
+                          )}
+                          <span className="tabular-nums">
+                            {surahData.numberOfAyahs} {t("quranPage.ayahs")}
+                          </span>
+                        </p>
+                        {selectedSurah !== 1 && selectedSurah !== 9 && (
+                          <>
+                            <div className="rule-brass mx-auto my-4 max-w-40" />
+                            <p className="font-arabic text-2xl text-accent" dir="rtl" lang="ar">
+                              بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
+                            </p>
+                          </>
+                        )}
+                      </div>
+                    </header>
                   )}
 
                   {loading && (
@@ -627,7 +656,7 @@ const QuranPage = () => {
                 onBack={() => setSelectedHadith(null)}
               />
             ) : (
-              <div className="mx-auto grid max-w-3xl gap-6 sm:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-2">
                 {HADITH_COLLECTIONS.map((h, i) => (
                   <motion.button
                     type="button"
@@ -637,7 +666,7 @@ const QuranPage = () => {
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1 }}
                     onClick={() => setSelectedHadith(h)}
-                    className="islamic-card group cursor-pointer p-6 text-start hover-lift"
+                    className="group cursor-pointer rounded-2xl border border-border bg-card p-6 text-start transition-colors hover:border-primary/40"
                   >
                     <h3
                       className={`font-display mb-1 text-xl font-bold text-foreground transition-colors group-hover:text-primary ${

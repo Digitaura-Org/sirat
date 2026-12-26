@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { Ayah } from "@/lib/quranApi";
 import { announcePlayback, onOtherPlayback } from "@/lib/mediaBus";
+import { resolveAudioSrc } from "@/lib/offlineQuran";
 
 export function useAudioPlayer(ayahs: Ayah[]) {
   const [currentAyah, setCurrentAyah] = useState<number | null>(null);
@@ -41,7 +42,7 @@ export function useAudioPlayer(ayahs: Ayah[]) {
       releaseAudio();
       clearInterval_();
 
-      const audio = new Audio(ayah.audio);
+      const audio = new Audio();
       audioRef.current = audio;
       loadedSrcRef.current = ayah.audio;
       setCurrentAyah(ayahIndex);
@@ -51,8 +52,13 @@ export function useAudioPlayer(ayahs: Ayah[]) {
       intervalRef.current = window.setInterval(updateProgress, 100);
 
       announcePlayback("quran");
-      audio.play().catch(() => {
-        // Playback was interrupted, usually because the reciter changed.
+      // Downloaded ayahs play from the offline cache; others stream.
+      resolveAudioSrc(ayah.audio).then((src) => {
+        if (audioRef.current !== audio) return;
+        audio.src = src;
+        audio.play().catch(() => {
+          // Playback was interrupted, usually because the reciter changed.
+        });
       });
 
       audio.onended = () => {
